@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POP:SPOT | 전국 팝업·전시 예매 오픈 레이더</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Inter Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-slate-900 selection:text-white">
+
+    <!-- ==================== 1. 상단 네비게이션 헤더 ==================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-5">
+            <!-- 브랜드 로고 -->
+            <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="resetAllFilters()">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white font-black text-base tracking-tighter shadow-xs">
+                    P:S
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-black text-lg tracking-tight text-slate-900">POP:SPOT</span>
+                        <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/80">NATIONWIDE</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 hidden md:block leading-none mt-0.5">전국 팝업·전시 예매 오픈 & 주차·지도 레이더</p>
+                </div>
+            </div>
+
+            <!-- 실시간 통합 검색바 -->
+            <div class="flex-1 max-w-md relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="팝업명, 브랜드, 동성로, 센텀, 성수, 도로명주소 검색..." 
+                    class="w-full pl-10 pr-8 py-2 bg-slate-100 hover:bg-slate-200/60 focus:bg-white border border-transparent focus:border-slate-900 rounded-xl text-sm transition-all outline-none"
+                    oninput="handleSearch(this.value)"
+                >
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- 우측 액션 영역 -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <!-- 매일 업데이트 큐레이션 상태 배지 -->
+                <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-extrabold select-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>DAILY UPDATED · 매일 업데이트 (2026.12.02 기준)</span>
+                </div>
+
+                <!-- 관심 북마크 필터 -->
+                <button 
+                    id="savedFilterBtn"
+                    onclick="toggleSavedOnly()"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all"
+                    title="저장한 관심 일정만 보기"
+                >
+                    <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                    <span>관심 일정</span>
+                    <span id="savedCountBadge" class="px-1.5 py-0.2 rounded-md bg-slate-100 text-slate-800 text-[11px] font-extrabold">2</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. 오늘·이번 주 예매 오픈 레이더 티커 ==================== -->
+    <div class="bg-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3 overflow-x-auto no-scrollbar">
+            <div class="flex items-center gap-1.5 shrink-0 bg-rose-500/20 border border-rose-500/40 text-rose-300 px-2.5 py-1 rounded-lg text-[11px] font-extrabold">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
+                <span>오늘·이번 주 예매 오픈 레이더</span>
+            </div>
+            <div id="urgentTickerContainer" class="flex items-center gap-2.5 text-xs shrink-0">
+                <!-- JS 동적 렌더링 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. 2단계 전국 지역 + 카테고리 + 실용 퀵 필터 ==================== -->
+    <section class="bg-white border-b border-slate-200 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+            
+            <!-- 1단계: 광역 시·도 탭 -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider w-16 shrink-0">광역 지역</span>
+                <div id="regionTabContainer" class="flex items-center gap-1.5">
+                    <!-- JS 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 2단계: 선택된 시·도의 세부 상권 태그 (전체가 아닐 때 또는 항상 노출) -->
+            <div id="subAreaRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider w-16 shrink-0">세부 상권</span>
+                <div id="subAreaContainer" class="flex items-center gap-1.5">
+                    <!-- JS 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 3단계: 카테고리 & 실용 조건 토글 (현장 웨이팅, 주차 가능, 오픈 임박) -->
+            <div class="pt-2 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- 카테고리 필터 -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider w-16 shrink-0">카테고리</span>
+                    <div id="categoryContainer" class="flex items-center gap-1.5">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- 실용 퀵 필터 토글 필 -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                    <button id="toggleWalkInBtn" onclick="toggleQuickFilter('walkInOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
+                        <i data-lucide="footprints" class="w-3.5 h-3.5 text-slate-400"></i>
+                        <span>현장 웨이팅 가능만</span>
+                    </button>
+
+                    <button id="toggleParkingBtn" onclick="toggleQuickFilter('parkingOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
+                        <i data-lucide="car" class="w-3.5 h-3.5 text-slate-400"></i>
+                        <span>주차 가능만</span>
+                    </button>
+
+                    <button id="toggleUrgentBtn" onclick="toggleQuickFilter('urgentOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+                        <span>사전예약 오픈임박</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 메인 콘텐츠 보드 ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- 결과 요약 및 뷰 전환 바 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-2">
+                <h1 id="boardHeading" class="text-base sm:text-lg font-black text-slate-900">전국 전체 팝업·전시 예매 보드</h1>
+                <span id="resultCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200/80 text-slate-800">12곳</span>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2.5">
+                <button onclick="resetAllFilters()" id="resetFilterChip" class="hidden text-xs font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition-colors">
+                    필터 초기화 ↺
+                </button>
+
+                <!-- 뷰 전환 스위치 -->
+                <div class="flex items-center bg-slate-200/80 p-1 rounded-xl">
+                    <button id="btnViewGrid" onclick="switchView('grid')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition-all">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                        <span>카드 보드</span>
+                    </button>
+                    <button id="btnViewTimeline" onclick="switchView('timeline')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                        <span>오픈 날짜순</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- [뷰 1] 카드 그리드 보드 -->
+        <div id="gridBoardContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 fade-in">
+            <!-- JS 동적 렌더링 -->
+        </div>
+
+        <!-- [뷰 2] 오픈 날짜순 타임라인 보드 -->
+        <div id="timelineBoardContainer" class="hidden space-y-6 fade-in">
+            <!-- JS 동적 렌더링 -->
+        </div>
+
+        <!-- 검색/필터 결과 없음 안내 -->
+        <div id="emptyStateBox" class="hidden bg-white rounded-2xl border border-slate-200 p-14 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                <i data-lucide="map-pin-off" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">선택한 조건에 맞는 팝업·전시가 없습니다</h3>
+            <p class="text-xs text-slate-500 mb-4">지역 범위나 주차/웨이팅 필터 조건을 조금 넓혀서 확인해 보세요.</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors">
+                전체 조건 초기화
+            </button>
+        </div>
+
+        <!-- 하단 데이터 안내 푸터 -->
+        <footer class="mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-bold text-[10px]">DAILY CURATED</span>
+                <span>전국 주요 상권의 공식 팝업·전시 예매 오픈 일정과 도로명주소·주차 정보를 매일 정제하여 업데이트합니다.</span>
+            </div>
+            <div class="shrink-0">POP:SPOT Korea · 2026.12.02 Updated</div>
+        </footer>
+    </main>
+
+    <!-- ==================== 5. 상세 정보 모달 ==================== -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDetailModal(event)">
+        <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
+            <!-- 모달 헤더 -->
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-2" id="modalBadges">
+                        <!-- 동적 배지 -->
+                    </div>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-slate-900 leading-snug">
+                        팝업 타이틀
+                    </h3>
+                    <p id="modalBrand" class="text-xs font-semibold text-slate-500 mt-1">주최 / 브랜드</p>
+                </div>
+                <button onclick="closeDetailModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 모달 본문 -->
+            <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <!-- 예매 오픈 하이라이트 카드 -->
+                <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">예매 오픈 일시 & 예매처</span>
+                        <p id="modalOpenInfo" class="text-sm font-extrabold mt-0.5">2026-12-02 18:00 · 네이버 예약</p>
+                    </div>
+                    <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-500 text-white shrink-0">
+                        오늘 오픈
+                    </span>
+                </div>
+
+                <!-- 도로명주소 & 네이버 지도 원클릭 블록 -->
+                <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-extrabold text-emerald-900 flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            장소 및 도로명주소
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="modalCopyAddrBtn" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-700 transition-colors">
+                                주소 복사
+                            </button>
+                            <a id="modalNaverMapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#03C75A] hover:bg-[#02b351] text-white text-[11px] font-extrabold transition-colors shadow-2xs">
+                                <span>네이버 지도 ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                    <p id="modalVenueName" class="text-xs font-extrabold text-slate-900 mt-1">더현대 대구 지하 2층 팝업스테이지</p>
+                    <p id="modalRoadAddress" class="text-xs text-slate-600 mt-0.5">대구 중구 달구벌대로 2077</p>
+                </div>
+
+                <!-- 상세 정보 리스트 (운영기간, 주차 안내, 현장 웨이팅) -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-3 text-xs">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="car" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-800">주차 안내</span>
+                                <span id="modalParkingPill"></span>
+                            </div>
+                            <p id="modalParkingNote" class="text-slate-600 mt-0.5">주차 세부 안내 문구</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-2 border-t border-slate-200/60">
+                        <i data-lucide="footprints" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-bold text-slate-800 block">현장 웨이팅 및 입장 방식</span>
+                            <p id="modalWalkInPolicy" class="text-slate-600 mt-0.5">현장 웨이팅 안내 문구</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-2 border-t border-slate-200/60">
+                        <i data-lucide="calendar" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-bold text-slate-800 block">전체 운영 기간</span>
+                            <p id="modalPeriod" class="text-slate-600 mt-0.5">2026.12.10 ~ 12.25</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 방문 꿀팁 -->
+                <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950 flex items-start gap-2.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                    <p id="modalTip" class="leading-relaxed font-medium">방문 꿀팁</p>
+                </div>
+
+                <!-- 하단 버튼 2개 -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-800 transition-all">
+                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                        <span>관심 일정 저장</span>
+                    </button>
+                    <button onclick="downloadICS()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-all">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>일정 저장 (.ics)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 6. 토스트 컨테이너 ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT 데이터 및 로직 ==================== -->
+    <script>
+        // 1. 광역 지역 & 세부 상권 마스터 정의
+        const REGIONS = [
+            { id: 'all', label: '전체', subAreas: ['성수', '여의도', '홍대/연남', '한남', '잠실', '수원', '판교/분당', '하남', '송도', '해운대/센텀', '서면', '전포', '동성로', '반월당/현대백화점', '둔산', '상무/충장'] },
+            { id: 'seoul', label: '서울', subAreas: ['성수', '여의도', '홍대/연남', '한남', '잠실'] },
+            { id: 'gyeonggi', label: '경기·인천', subAreas: ['수원', '판교/분당', '하남', '송도'] },
+            { id: 'busan', label: '부산', subAreas: ['해운대/센텀', '서면', '전포'] },
+            { id: 'daegu', label: '대구', subAreas: ['동성로', '반월당/현대백화점'] },
+            { id: 'daejeon_gwangju', label: '대전·광주', subAreas: ['둔산', '상무/충장'] }
+        ];
+
+        const CATEGORIES = [
+            { id: 'all', label: '전체', badgeClass: 'bg-slate-100 text-slate-700' },
+            { id: 'fnb', label: '주류·미식', badgeClass: 'bg-amber-50 text-amber-800 border border-amber-200/80' },
+            { id: 'fashion', label: '패션·뷰티', badgeClass: 'bg-indigo-50 text-indigo-700 border border-indigo-200/80' },
+            { id: 'character', label: '캐릭터·굿즈', badgeClass: 'bg-pink-50 text-pink-700 border border-pink-200/80' },
+            { id: 'exhibition', label: '전시·페스티벌', badgeClass: 'bg-violet-50 text-violet-700 border border-violet-200/80' }
+        ];
+
+        const TODAY_STR = '2026-12-02';
+
+        // 2. 전국 주요 상권 팝업·전시 큐레이션 샘플 데이터 (도로명주소 + 주차 정보 완비)
+        let EVENTS = [
+            {
+                id: 1,
+                title: '연말 싱글몰트 & 하이볼 테이스팅 하우스 성수',
+                brand: 'GLEN & OAK KOREA',
+                region: 'seoul',
+                subArea: '성수',
+                category: 'fnb',
+                openDate: '2026-12-02',
+                openTime: '18:00',
+                platform: '캐치테이블',
+                walkIn: true,
+                walkInPolicy: '매일 13:00 입구 태블릿 현장 웨이팅 등록 (타임당 10명 워크인)',
+                parking: 'none',
+                parkingNote: '전용 주차장 없음 (성수2가1동 공영주차장 또는 대중교통 권장)',
+                venueName: '성수 오크 하우스 1층',
+                roadAddress: '서울 성동구 성수이로7가길 22',
+                period: '2026.12.11 ~ 12.27 (13:00 - 21:00)',
+                tip: '사전예약 방문 시 웰컴 하이볼 1잔과 한정판 글렌캐런 미니 잔을 증정합니다.'
+            },
+            {
+                id: 2,
+                title: '더현대 서울 2026 홀리데이 빌리지 & 유러피안 디저트 마켓',
+                brand: 'HYUNDAI DEPARTMENT STORE',
+                region: 'seoul',
+                subArea: '여의도',
+                category: 'fnb',
+                openDate: '2026-12-02',
+                openTime: '19:30',
+                platform: '카카오톡 예약하기',
+                walkIn: true,
+                walkInPolicy: '오전 10:30 백화점 오픈 직후 5층 현장 QR 웨이팅 등록 가능',
+                parking: 'free',
+                parkingNote: '더현대 서울 지하주차장 이용 (현대백화점 앱 무료주차권 2시간 지원)',
+                venueName: '더현대 서울 5층 사운즈 포레스트',
+                roadAddress: '서울 영등포구 여의대로 108',
+                period: '2026.12.05 ~ 12.31 (10:30 - 20:30)',
+                tip: '주말에는 현장 QR 웨이팅이 정오 전후로 조기 마감되므로 사전예약이 유리합니다.'
+            },
+            {
+                id: 3,
+                title: '윈터 쿼카 & 스노우 베어 홀리데이 굿즈 팝업스토어',
+                brand: 'STUDIO FLUFFY',
+                region: 'seoul',
+                subArea: '성수',
+                category: 'character',
+                openDate: '2026-12-03',
+                openTime: '14:00',
+                platform: '네이버 예약',
+                walkIn: false,
+                walkInPolicy: '안전 관리상 100% 네이버 사전예약제 운영 (현장 웨이팅 불가)',
+                parking: 'paid',
+                parkingNote: '인근 성수역 공영/민영 유료주차장 이용 (10분당 1,000원)',
+                venueName: '스튜디오 플러피 성수 플래그십',
+                roadAddress: '서울 성동구 연무장길 58',
+                period: '2026.12.12 ~ 12.28 (11:00 - 20:00)',
+                tip: '한정판 산타 키링은 1인 2개 구매 제한이 있으며 주말 회차는 오픈 직후 마감됩니다.'
+            },
+            {
+                id: 4,
+                title: '더현대 대구 윈터 아트 토이 & 캐릭터 컬렉션 팝업',
+                brand: 'ART TOY COLLECTIVE',
+                region: 'daegu',
+                subArea: '반월당/현대백화점',
+                category: 'character',
+                openDate: '2026-12-02',
+                openTime: '20:00',
+                platform: '네이버 예약',
+                walkIn: true,
+                walkInPolicy: '사전예약 우선 입장 후 오후 2시부터 현장 키오스크 대기 순차 입장',
+                parking: 'free',
+                parkingNote: '더현대 대구 지하주차장 이용 (구매 금액별 최대 4시간 무료 주차 지원)',
+                venueName: '더현대 대구 지하 2층 팝업스테이지',
+                roadAddress: '대구 중구 달구벌대로 2077',
+                period: '2026.12.06 ~ 12.25 (10:30 - 20:00)',
+                tip: '반월당역 지하 연결통로로 바로 진입 가능하며 주말에는 외부 제휴 주차장도 운영합니다.'
+            },
+            {
+                id: 5,
+                title: '대구 동성로 크래프트 진 & 로컬 로스터리 테이스팅 팝업',
+                brand: 'DAEGU CRAFT LAB',
+                region: 'daegu',
+                subArea: '동성로',
+                category: 'fnb',
+                openDate: '2026-12-04',
+                openTime: '15:00',
+                platform: '캐치테이블',
+                walkIn: true,
+                walkInPolicy: '스탠딩 테이스팅 바는 예약 없이 상시 현장 워크인 입장 가능',
+                parking: 'paid',
+                parkingNote: '동성로 2·28기념중앙공원 지하 공영주차장 유료 이용 권장',
+                venueName: '동성로 아카이브 홀 1~2층',
+                roadAddress: '대구 중구 동성로2길 50-15',
+                period: '2026.12.11 ~ 12.22 (13:00 - 21:00)',
+                tip: '음주 시음 프로그램 참여 시 대중교통 이용을 권장합니다.'
+            },
+            {
+                id: 6,
+                title: '신세계 센텀시티 윈터 니치 퍼퓸 & 캐시미어 팝업 부티크',
+                brand: 'MAISON LUMIERE',
+                region: 'busan',
+                subArea: '해운대/센텀',
+                category: 'fashion',
+                openDate: '2026-12-03',
+                openTime: '11:00',
+                platform: '카카오톡 예약하기',
+                walkIn: true,
+                walkInPolicy: '사전예약 시향 클래스 운영 / 일반 쇼핑은 현장 대기 후 입장 가능',
+                parking: 'free',
+                parkingNote: '신세계백화점 센텀시티점 지하주차장 이용 (3만원 이상 1시간, 10만원 이상 3시간 무료)',
+                venueName: '신세계백화점 센텀시티점 지하 1층 이벤트홀',
+                roadAddress: '부산 해운대구 센텀남대로 35',
+                period: '2026.12.07 ~ 12.26 (10:30 - 20:30)',
+                tip: '카카오톡 사전예약 방문객에게 퍼퓸 미니어처 3종 디스커버리 키트를 증정합니다.'
+            },
+            {
+                id: 7,
+                title: '부산 전포 카페거리 인디 일러스트 & 문구 플리마켓 팝업',
+                brand: 'JEONPO CREATORS',
+                region: 'busan',
+                subArea: '전포',
+                category: 'exhibition',
+                openDate: '2026-12-05',
+                openTime: '12:00',
+                platform: '현장 웨이팅 전용',
+                walkIn: true,
+                walkInPolicy: '온라인 사전예약 없이 오전 11:30부터 입구 현장 웨이팅 등록 순 입장',
+                parking: 'none',
+                parkingNote: '전포 카페거리 골목 내 주차 불가 (전포역 인근 유료주차장 이용)',
+                venueName: '전포 사잇길 복합문화공간 2층',
+                roadAddress: '부산 부산진구 전포대로209번길 26',
+                period: '2026.12.12 ~ 12.20 (11:30 - 19:30)',
+                tip: '부산 로컬 일러스트 작가 24팀의 연말 한정 엽서와 캘린더를 한자리에서 볼 수 있습니다.'
+            },
+            {
+                id: 8,
+                title: '스타필드 수원 홀리데이 레고 & 패밀리 윈터 빌리지',
+                brand: 'STARFIELD SUWON',
+                region: 'gyeonggi',
+                subArea: '수원',
+                category: 'character',
+                openDate: '2026-12-02',
+                openTime: '17:00',
+                platform: '네이버 예약',
+                walkIn: true,
+                walkInPolicy: '체험 존은 네이버 사전예약제 / 굿즈 스토어는 현장 웨이팅 입장 가능',
+                parking: 'free',
+                parkingNote: '스타필드 수원 지하주차장 6시간 무료 주차 지원',
+                venueName: '스타필드 수원 1층 타워 아트리움',
+                roadAddress: '경기 수원시 장안구 수성로 175',
+                period: '2026.12.05 ~ 2027.01.03 (10:00 - 22:00)',
+                tip: '자차 방문객이 몰리는 주말 오후 1~4시에는 화서역 방면 진입로 혼잡에 유의하세요.'
+            },
+            {
+                id: 9,
+                title: '현대백화점 판교점 윈터 내추럴 와인 & 치즈 페어링 셀러',
+                brand: 'PANGYO WINE CLUB',
+                region: 'gyeonggi',
+                subArea: '판교/분당',
+                category: 'fnb',
+                openDate: '2026-12-04',
+                openTime: '16:00',
+                platform: '캐치테이블',
+                walkIn: true,
+                walkInPolicy: '보틀 숍은 상시 워크인 가능 / 페어링 바 좌석은 캐치테이블 사전예약 필수',
+                parking: 'free',
+                parkingNote: '현대백화점 판교점 지하주차장 이용 (H.Point 앱 무료주차권 및 구매별 지원)',
+                venueName: '현대백화점 판교점 지하 1층 대행사장',
+                roadAddress: '경기 성남시 분당구 판교역로146번길 20',
+                period: '2026.12.11 ~ 12.24 (10:30 - 20:30)',
+                tip: '신분증 지참이 필수이며, 보틀 2병 이상 구매 시 전용 칠링백을 증정합니다.'
+            },
+            {
+                id: 10,
+                title: '스타필드 하남 스노우 아웃도어 & 윈터 기어 체험 팝업',
+                brand: 'NORDIC TRAIL',
+                region: 'gyeonggi',
+                subArea: '하남',
+                category: 'fashion',
+                openDate: '2026-12-01',
+                openTime: '10:00',
+                platform: '네이버 예약',
+                walkIn: true,
+                walkInPolicy: '상시 현장 방문 가능 (주말 럭키드로우 이벤트만 네이버 예약 인증 필요)',
+                parking: 'free',
+                parkingNote: '스타필드 하남 전면 무료 주차 가능',
+                venueName: '스타필드 하남 1층 센트럴 아트리움',
+                roadAddress: '경기 하남시 미사대로 750',
+                period: '2026.12.01 ~ 12.20 (10:00 - 22:00)',
+                tip: '주차가 완전 무료라 주말 가족·드라이브 코스로 방문하기 좋습니다.'
+            },
+            {
+                id: 11,
+                title: '대전 신세계 Art&Science 연말 미디어 아트 & 오케스트라 전시',
+                brand: 'DAEJEON ART LAB',
+                region: 'daejeon_gwangju',
+                subArea: '둔산',
+                category: 'exhibition',
+                openDate: '2026-12-03',
+                openTime: '10:00',
+                platform: 'NOL / 인터파크',
+                walkIn: true,
+                walkInPolicy: '온라인 시간대별 예매 및 현장 키오스크 티켓 발권 동시 운영',
+                parking: 'free',
+                parkingNote: '대전 신세계 Art&Science 지하주차장 (전시 티켓 소지 시 3시간 무료 주차)',
+                venueName: '대전 신세계 Art&Science 6층 갤러리',
+                roadAddress: '대전 유성구 엑스포로 1',
+                period: '2026.12.10 ~ 2027.01.18 (10:30 - 20:00)',
+                tip: '평일 오후 5시 이후 입장 시 야간 도슨트 해설 프로그램에 무료 참여할 수 있습니다.'
+            },
+            {
+                id: 12,
+                title: '광주 충장로 윈터 빈티지 바이닐(LP) & 로컬 디저트 팝업',
+                brand: 'CHUNGJANG SOUND',
+                region: 'daejeon_gwangju',
+                subArea: '상무/충장',
+                category: 'exhibition',
+                openDate: '2026-12-06',
+                openTime: '13:00',
+                platform: '네이버 예약',
+                walkIn: false,
+                walkInPolicy: '청음 부스 정원제로 100% 네이버 사전예약제 운영 (현장 대기 불가)',
+                parking: 'paid',
+                parkingNote: '금남로 지하상가 공영주차장 또는 인근 유료주차장 이용',
+                venueName: '충장로 사운드 아카이브 3층',
+                roadAddress: '광주 동구 충장로안길 18',
+                period: '2026.12.13 ~ 12.27 (12:00 - 20:00)',
+                tip: '사전예약자에게는 광주 로컬 로스터리 드립백 2종을 웰컴 기프트로 제공합니다.'
+            }
+        ];
+
+        // 3. 애플리케이션 상태
+        let state = {
+            region: 'all',
+            subArea: 'all',
+            category: 'all',
+            walkInOnly: false,
+            parkingOnly: false,
+            urgentOnly: false,
+            savedOnly: false,
+            searchQuery: '',
+            viewMode: 'grid', // 'grid' | 'timeline'
+            savedIds: [2, 4],
+            activeModalId: null
+        };
+
+        // 4. 초기 실행
+        function init() {
+            renderUrgentTicker();
+            renderFilterUI();
+            renderBoard();
+            lucide.createIcons();
+        }
+
+        // 헬퍼 함수들
+        function getRegionObj(id) {
+            return REGIONS.find(r => r.id === id) || REGIONS[0];
+        }
+
+        function getCategoryObj(id) {
+            return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+        }
+
+        function getNaverMapUrl(roadAddress) {
+            return `https://map.naver.com/v5/search/${encodeURIComponent(roadAddress)}`;
+        }
+
+        function isUrgentEvent(ev) {
+            // 오늘(12/2)부터 3일 이내(12/5까지) 오픈 예정인 사전예약 이벤트
+            return ev.openDate >= TODAY_STR && ev.openDate <= '2026-12-05' && ev.platform !== '현장 웨이팅 전용';
+        }
+
+        function getReservationBadgeHtml(ev) {
+            if (ev.platform === '현장 웨이팅 전용') {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-800 text-white">현장 방문 전용</span>`;
+            }
+            if (ev.openDate === TODAY_STR) {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white">오늘 ${ev.openTime} 오픈</span>`;
+            }
+            if (ev.openDate > TODAY_STR) {
+                const diff = Math.ceil((new Date(ev.openDate) - new Date(TODAY_STR)) / (1000 * 60 * 60 * 24));
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white">D-${diff} · ${ev.openTime}</span>`;
+            }
+            return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-600 text-white">예약 진행중</span>`;
+        }
+
+        function getParkingBadgeHtml(parking) {
+            if (parking === 'free') {
+                return `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                        <i data-lucide="car" class="w-3 h-3"></i>
+                        주차 가능 (무료/지원)
+                    </span>
+                `;
+            }
+            if (parking === 'paid') {
+                return `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
+                        <i data-lucide="car" class="w-3 h-3"></i>
+                        유료 주차
+                    </span>
+                `;
+            }
+            return `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200/80">
+                    주차 불가
+                </span>
+            `;
+        }
+
+        function getWalkInBadgeHtml(walkIn) {
+            if (walkIn) {
+                return `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200/80">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                        현장 웨이팅 가능
+                    </span>
+                `;
+            }
+            return `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80">
+                    100% 사전예약제
+                </span>
+            `;
+        }
+
+        // 5. 필터링된 이벤트 목록 반환
+        function getFilteredEvents() {
+            return EVENTS.filter(ev => {
+                if (state.region !== 'all' && ev.region !== state.region) return false;
+                if (state.subArea !== 'all' && ev.subArea !== state.subArea) return false;
+                if (state.category !== 'all' && ev.category !== state.category) return false;
+                if (state.walkInOnly && !ev.walkIn) return false;
+                if (state.parkingOnly && ev.parking === 'none') return false;
+                if (state.urgentOnly && !isUrgentEvent(ev)) return false;
+                if (state.savedOnly && !state.savedIds.includes(ev.id)) return false;
+
+                if (state.searchQuery.trim() !== '') {
+                    const q = state.searchQuery.toLowerCase();
+                    const regLabel = getRegionObj(ev.region).label.toLowerCase();
+                    const catLabel = getCategoryObj(ev.category).label.toLowerCase();
+                    const match = ev.title.toLowerCase().includes(q) ||
+                                  ev.brand.toLowerCase().includes(q) ||
+                                  ev.venueName.toLowerCase().includes(q) ||
+                                  ev.roadAddress.toLowerCase().includes(q) ||
+                                  ev.subArea.toLowerCase().includes(q) ||
+                                  ev.platform.toLowerCase().includes(q) ||
+                                  regLabel.includes(q) ||
+                                  catLabel.includes(q);
+                    if (!match) return false;
+                }
+                return true;
+            }).sort((a, b) => (a.openDate + a.openTime).localeCompare(b.openDate + b.openTime));
+        }
+
+        // ==================== 렌더링 함수들 ====================
+
+        // 상단 오픈 레이더 티커
+        function renderUrgentTicker() {
+            const urgentItems = EVENTS.filter(e => e.openDate >= TODAY_STR && e.openDate <= '2026-12-04' && e.platform !== '현장 웨이팅 전용')
+                                      .sort((a, b) => (a.openDate + a.openTime).localeCompare(b.openDate + b.openTime));
+
+            document.getElementById('urgentTickerContainer').innerHTML = urgentItems.map(ev => {
+                const dayLabel = ev.openDate === TODAY_STR ? '오늘' : (ev.openDate === '2026-12-03' ? '내일' : ev.openDate.slice(5));
+                const regLabel = getRegionObj(ev.region).label;
+                return `
+                    <button onclick="openDetailModal(${ev.id})" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 transition-colors text-left">
+                        <span class="text-amber-400 font-extrabold">${dayLabel} ${ev.openTime}</span>
+                        <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-700 text-slate-200 font-bold">${regLabel}·${ev.subArea}</span>
+                        <span class="text-slate-100 font-semibold truncate max-w-[180px] sm:max-w-[230px]">${ev.title}</span>
+                        <span class="text-[10px] text-emerald-400 font-bold">${ev.platform}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 필터 바 전체 렌더링
+        function renderFilterUI() {
+            // 1) 광역 지역 탭
+            document.getElementById('regionTabContainer').innerHTML = REGIONS.map(reg => {
+                const active = state.region === reg.id;
+                return `
+                    <button onclick="selectRegion('${reg.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all shrink-0
+                        ${active ? 'bg-slate-900 text-white shadow-2xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'}">
+                        ${reg.label}
+                    </button>
+                `;
+            }).join('');
+
+            // 2) 세부 상권 태그 (선택된 광역 지역 기준)
+            const currentRegionObj = getRegionObj(state.region);
+            const subAreas = ['all', ...currentRegionObj.subAreas];
+            document.getElementById('subAreaContainer').innerHTML = subAreas.map(sub => {
+                const active = state.subArea === sub;
+                const label = sub === 'all' ? `${currentRegionObj.label === '전체' ? '전국 주요 상권' : currentRegionObj.label + ' 전체'}` : sub;
+                return `
+                    <button onclick="selectSubArea('${sub}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all shrink-0
+                        ${active ? 'bg-indigo-50 border-indigo-600 text-indigo-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+
+            // 3) 카테고리 필터
+            document.getElementById('categoryContainer').innerHTML = CATEGORIES.map(cat => {
+                const active = state.category === cat.id;
+                return `
+                    <button onclick="selectCategory('${cat.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0
+                        ${active ? 'bg-slate-900 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                        ${cat.label}
+                    </button>
+                `;
+            }).join('');
+
+            // 4) 실용 퀵 필터 버튼 스타일 업데이트
+            updateQuickToggleBtn('toggleWalkInBtn', state.walkInOnly, 'sky');
+            updateQuickToggleBtn('toggleParkingBtn', state.parkingOnly, 'emerald');
+            updateQuickToggleBtn('toggleUrgentBtn', state.urgentOnly, 'rose');
+
+            // 5) 북마크 카운트 & 상태
+            document.getElementById('savedCountBadge').textContent = state.savedIds.length;
+            const savedBtn = document.getElementById('savedFilterBtn');
+            savedBtn.className = state.savedOnly
+                ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-900 bg-slate-900 text-white transition-all'
+                : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all';
+        }
+
+        function updateQuickToggleBtn(btnId, isActive, colorName) {
+            const btn = document.getElementById(btnId);
+            const activeStyles = {
+                sky: 'border-sky-600 bg-sky-50 text-sky-800',
+                emerald: 'border-emerald-600 bg-emerald-50 text-emerald-800',
+                rose: 'border-rose-600 bg-rose-50 text-rose-800'
+            };
+            btn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
+                isActive ? activeStyles[colorName] : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            }`;
+        }
+
+        // 메인 보드 렌더링
+        function renderBoard() {
+            const filtered = getFilteredEvents();
+            const regLabel = getRegionObj(state.region).label;
+            const subLabel = state.subArea !== 'all' ? ` · ${state.subArea}` : '';
+
+            document.getElementById('boardHeading').textContent = `${regLabel}${subLabel} 팝업·전시 예매 보드`;
+            document.getElementById('resultCountBadge').textContent = `${filtered.length}곳`;
+
+            // 필터 초기화 칩 노출 여부
+            const isFiltered = state.region !== 'all' || state.subArea !== 'all' || state.category !== 'all' ||
+                               state.walkInOnly || state.parkingOnly || state.urgentOnly || state.savedOnly || state.searchQuery !== '';
+            document.getElementById('resetFilterChip').classList.toggle('hidden', !isFiltered);
+
+            const gridEl = document.getElementById('gridBoardContainer');
+            const timelineEl = document.getElementById('timelineBoardContainer');
+            const emptyEl = document.getElementById('emptyStateBox');
+
+            if (filtered.length === 0) {
+                gridEl.classList.add('hidden');
+                timelineEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+
+            if (state.viewMode === 'grid') {
+                timelineEl.classList.add('hidden');
+                gridEl.classList.remove('hidden');
+                gridEl.innerHTML = filtered.map(ev => createEventCardHtml(ev)).join('');
+            } else {
+                gridEl.classList.add('hidden');
+                timelineEl.classList.remove('hidden');
+                renderTimelineView(filtered);
+            }
+
+            lucide.createIcons();
+        }
+
+        // 개별 이벤트 카드 HTML 생성 (도로명주소 + 네이버 지도 + 주차 배지 포함)
+        function createEventCardHtml(ev) {
+            const regObj = getRegionObj(ev.region);
+            const catObj = getCategoryObj(ev.category);
+            const isSaved = state.savedIds.includes(ev.id);
+            const naverMapUrl = getNaverMapUrl(ev.roadAddress);
+
+            return `
+                <article onclick="openDetailModal(${ev.id})" class="group bg-white hover:bg-slate-50/60 border border-slate-200 hover:border-slate-400 rounded-2xl p-5 flex flex-col justify-between transition-all cursor-pointer shadow-2xs hover:shadow-sm">
+                    <div>
+                        <!-- 상단 상태 및 지역 배지 -->
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${getReservationBadgeHtml(ev)}
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-800">
+                                    ${regObj.label} · ${ev.subArea}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${catObj.badgeClass}">
+                                    ${catObj.label}
+                                </span>
+                            </div>
+
+                            <button 
+                                onclick="event.stopPropagation(); toggleBookmark(${ev.id})"
+                                class="p-2 rounded-xl border transition-all shrink-0
+                                ${isSaved ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-900'}"
+                                title="관심 일정 저장"
+                            >
+                                <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-white' : ''}"></i>
+                            </button>
+                        </div>
+
+                        <!-- 타이틀 & 장소명 -->
+                        <h3 class="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug mb-1.5">
+                            ${ev.title}
+                        </h3>
+                        <p class="text-xs font-bold text-slate-600 mb-3">${ev.venueName}</p>
+
+                        <!-- 도로명주소 + 네이버 지도 바로가기 버튼 박스 -->
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 mb-3 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+                            <div class="min-w-0 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                                <span class="text-xs text-slate-600 truncate" title="${ev.roadAddress}">${ev.roadAddress}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button 
+                                    onclick="copyText('${ev.roadAddress}', '도로명주소가 복사되었습니다.')"
+                                    class="p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 transition-colors"
+                                    title="도로명주소 복사"
+                                >
+                                    <i data-lucide="copy" class="w-3 h-3"></i>
+                                </button>
+                                <a 
+                                    href="${naverMapUrl}" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#03C75A] hover:bg-[#02b351] text-white text-[11px] font-extrabold transition-colors"
+                                >
+                                    <span>네이버 지도 ↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 하단 실용 정보 (예매처, 현장 웨이팅, 주차 가능 여부) -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${getWalkInBadgeHtml(ev.walkIn)}
+                            ${getParkingBadgeHtml(ev.parking)}
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-slate-500">
+                            <span>예매처: <strong class="text-slate-900">${ev.platform}</strong></span>
+                            <span class="text-[11px] font-medium">${ev.period.split('(')[0]}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // 오픈 날짜순 타임라인 뷰 렌더링
+        function renderTimelineView(events) {
+            const container = document.getElementById('timelineBoardContainer');
+            const groups = {};
+
+            events.forEach(ev => {
+                const key = ev.openDate < TODAY_STR ? 'ongoing' : ev.openDate;
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(ev);
+            });
+
+            const sortedKeys = Object.keys(groups).sort((a, b) => {
+                if (a === 'ongoing') return 1;
+                if (b === 'ongoing') return -1;
+                return a.localeCompare(b);
+            });
+
+            const weekDays = ['일', '월', '화', '수', '목', '금', '토'];
+
+            container.innerHTML = sortedKeys.map(key => {
+                let heading = '현재 예매 진행중 · 상시 오픈';
+                if (key !== 'ongoing') {
+                    const d = new Date(key + 'T00:00:00');
+                    const tag = key === TODAY_STR ? ' · 오늘 오픈' : (key === '2026-12-03' ? ' · 내일 오픈' : '');
+                    heading = `${d.getMonth() + 1}월 ${d.getDate()}일 (${weekDays[d.getDay()]})${tag}`;
+                }
+
+                const cardsHtml = groups[key].map(ev => createEventCardHtml(ev)).join('');
+                return `
+                    <section>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-2 h-2 rounded-full ${key === TODAY_STR ? 'bg-rose-500 animate-pulse' : 'bg-slate-900'}"></span>
+                            <h2 class="text-sm sm:text-base font-black text-slate-900">${heading}</h2>
+                            <span class="text-xs font-bold text-slate-400">${groups[key].length}건</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${cardsHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        // ==================== 인터랙션 핸들러 ====================
+
+        function selectRegion(regionId) {
+            state.region = regionId;
+            state.subArea = 'all';
+            renderFilterUI();
+            renderBoard();
+        }
+
+        function selectSubArea(subArea) {
+            state.subArea = subArea;
+            renderFilterUI();
+            renderBoard();
+        }
+
+        function selectCategory(catId) {
+            state.category = catId;
+            renderFilterUI();
+            renderBoard();
+        }
+
+        function toggleQuickFilter(key) {
+            state[key] = !state[key];
+            renderFilterUI();
+            renderBoard();
+        }
+
+        function toggleSavedOnly() {
+            state.savedOnly = !state.savedOnly;
+            renderFilterUI();
+            renderBoard();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim().length === 0);
+            renderBoard();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleSearch('');
+        }
+
+        function switchView(mode) {
+            state.viewMode = mode;
+            const gBtn = document.getElementById('btnViewGrid');
+            const tBtn = document.getElementById('btnViewTimeline');
+
+            if (mode === 'grid') {
+                gBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition-all';
+                tBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            } else {
+                tBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs transition-all';
+                gBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            }
+            renderBoard();
+        }
+
+        function toggleBookmark(id) {
+            const idx = state.savedIds.indexOf(id);
+            if (idx > -1) {
+                state.savedIds.splice(idx, 1);
+                showToast('관심 일정에서 제외되었습니다.');
+            } else {
+                state.savedIds.push(id);
+                showToast('관심 일정에 저장되었습니다.');
+            }
+            renderFilterUI();
+            renderBoard();
+            if (state.activeModalId === id) {
+                updateModalBookmarkBtn();
+            }
+        }
+
+        function resetAllFilters() {
+            state.region = 'all';
+            state.subArea = 'all';
+            state.category = 'all';
+            state.walkInOnly = false;
+            state.parkingOnly = false;
+            state.urgentOnly = false;
+            state.savedOnly = false;
+            state.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderFilterUI();
+            renderBoard();
+        }
+
+        // ==================== 상세 모달 & ICS 내보내기 ====================
+
+        function openDetailModal(id) {
+            const ev = EVENTS.find(e => e.id === id);
+            if (!ev) return;
+
+            state.activeModalId = id;
+            const regObj = getRegionObj(ev.region);
+            const catObj = getCategoryObj(ev.category);
+
+            document.getElementById('modalBadges').innerHTML = `
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-800">${regObj.label} · ${ev.subArea}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${catObj.badgeClass}">${catObj.label}</span>
+                ${getWalkInBadgeHtml(ev.walkIn)}
+            `;
+
+            document.getElementById('modalTitle').textContent = ev.title;
+            document.getElementById('modalBrand').textContent = ev.brand;
+            document.getElementById('modalOpenInfo').textContent = `${ev.openDate} (${ev.openTime}) · ${ev.platform}`;
+
+            const statusBadge = document.getElementById('modalStatusBadge');
+            if (ev.platform === '현장 웨이팅 전용') {
+                statusBadge.textContent = '현장 방문';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-700 text-white shrink-0';
+            } else if (ev.openDate === TODAY_STR) {
+                statusBadge.textContent = '오늘 오픈';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-500 text-white shrink-0';
+            } else if (ev.openDate > TODAY_STR) {
+                statusBadge.textContent = '오픈 예정';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-500 text-white shrink-0';
+            } else {
+                statusBadge.textContent = '예약 진행중';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-white shrink-0';
+            }
+
+            document.getElementById('modalVenueName').textContent = ev.venueName;
+            document.getElementById('modalRoadAddress').textContent = ev.roadAddress;
+            document.getElementById('modalNaverMapLink').href = getNaverMapUrl(ev.roadAddress);
+            document.getElementById('modalCopyAddrBtn').onclick = () => copyText(ev.roadAddress, '도로명주소가 복사되었습니다.');
+
+            document.getElementById('modalParkingPill').innerHTML = getParkingBadgeHtml(ev.parking);
+            document.getElementById('modalParkingNote').textContent = ev.parkingNote;
+            document.getElementById('modalWalkInPolicy').textContent = ev.walkInPolicy;
+            document.getElementById('modalPeriod').textContent = ev.period;
+            document.getElementById('modalTip').textContent = ev.tip;
+
+            updateModalBookmarkBtn();
+            document.getElementById('detailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function updateModalBookmarkBtn() {
+            const btn = document.getElementById('modalBookmarkBtn');
+            const isSaved = state.savedIds.includes(state.activeModalId);
+            if (isSaved) {
+                btn.className = 'flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-indigo-50 border border-indigo-200 text-indigo-700 transition-all';
+                btn.innerHTML = `<i data-lucide="bookmark-check" class="w-4 h-4"></i><span>관심 일정 저장됨</span>`;
+            } else {
+                btn.className = 'flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-800 transition-all';
+                btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4"></i><span>관심 일정 저장</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function toggleModalBookmark() {
+            if (state.activeModalId) toggleBookmark(state.activeModalId);
+        }
+
+        function downloadICS() {
+            const ev = EVENTS.find(e => e.id === state.activeModalId);
+            if (!ev) return;
+
+            const dateClean = ev.openDate.replace(/-/g, '');
+            const timeClean = ev.openTime.replace(':', '') + '00';
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//POP:SPOT Korea//KR',
+                'BEGIN:VEVENT',
+                `DTSTART:${dateClean}T${timeClean}`,
+                `DTEND:${dateClean}T${timeClean}`,
+                `SUMMARY:[POP:SPOT] ${ev.title} (${ev.platform})`,
+                `LOCATION:${ev.venueName} (${ev.roadAddress})`,
+                `DESCRIPTION:예매처: ${ev.platform} / 주차: ${ev.parkingNote}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `POPSPOT_${ev.subArea}_${dateClean}.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('캘린더 일정(.ics) 파일이 다운로드되었습니다.');
+        }
+
+        function closeDetailModal(e) {
+            if (!e || e.target.id === 'detailModal') {
+                document.getElementById('detailModal').classList.add('hidden');
+                state.activeModalId = null;
+            }
+        }
+
+        // 클립보드 복사 및 토스트 유틸리티
+        function copyText(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {}
+            document.body.removeChild(textarea);
+            showToast(successMsg);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = 'bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 fade-in';
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${msg}</span>`;
+            container.appendChild(el);
+
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 2500);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
