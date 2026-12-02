@@ -525,10 +525,10 @@
 
         // 3. 운영 상태 탭
         const STATUS_TABS = [
+            { id: 'all', label: '전체' },
             { id: 'active', label: '오늘 진행중' },
             { id: 'upcoming', label: '오픈예정' },
-            { id: 'ended', label: '종료됨' },
-            { id: 'all', label: '전체' }
+            { id: 'ended', label: '종료됨' }
         ];
 
         // 4. 전국 32개 검증 팝업·전시·페스티벌 데이터 (실제 접속 가능한 공식 URL 및 정밀 예약 검색 URL 매핑)
@@ -1235,7 +1235,7 @@
             region: 'all',
             subArea: 'all',
             category: 'all',
-            statusFilter: 'active', // 'active' | 'upcoming' | 'ended' | 'all'
+            statusFilter: 'all', // 'all' (진행중 + 오픈예정 구분보기) | 'active' | 'upcoming' | 'ended'
             walkInOnly: false,
             parkingOnly: false,
             bookingLinkOnly: false,
@@ -1355,6 +1355,7 @@
         function getFilteredEvents() {
             return EVENTS.filter(ev => {
                 const status = getEventStatus(ev);
+                if (state.statusFilter === 'all' && status === 'ended') return false;
                 if (state.statusFilter === 'active' && status !== 'active') return false;
                 if (state.statusFilter === 'upcoming' && status !== 'upcoming') return false;
                 if (state.statusFilter === 'ended' && status !== 'ended') return false;
@@ -1495,7 +1496,7 @@
             document.getElementById('resultCountBadge').textContent = `${filtered.length}곳`;
 
             const isFiltered = state.region !== 'all' || state.subArea !== 'all' || state.category !== 'all' ||
-                               state.statusFilter !== 'active' ||
+                               state.statusFilter !== 'all' ||
                                state.walkInOnly || state.parkingOnly || state.bookingLinkOnly || state.savedOnly || state.searchQuery !== '';
             document.getElementById('resetFilterChip').classList.toggle('hidden', !isFiltered);
 
@@ -1951,7 +1952,7 @@
             state.region = 'all';
             state.subArea = 'all';
             state.category = 'all';
-            state.statusFilter = 'active';
+            state.statusFilter = 'all';
             state.walkInOnly = false;
             state.parkingOnly = false;
             state.bookingLinkOnly = false;
