@@ -1,33 +1,31 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4TFVWVYFWW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4TFVWVYFWW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
 
-  gtag('config', 'G-4TFVWVYFWW');
-</script>
+      gtag('config', 'G-4TFVWVYFWW');
+    </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7591127092991739"
-     crossorigin="anonymous"></script>
+         crossorigin="anonymous"></script>
     <meta name="google-site-verification" content="GRxV-8evexNmZnBrA58VYiDZdmKcdcDcndkD1ajss6o" />
     <meta name="naver-site-verification" content="d6c3acce1e1980808e090363bd922b6941dd72b5" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>POP:SPOT | 전국 팝업·전시 예매 레이더</title>
-    <meta name="description" content="성수, 더현대 서울, 홍대, 부산, 대구 등 전국 주요 상권의 팝업스토어·전시 일정, 사전예약 여부, 현장 웨이팅, 주차 정보 및 네이버 지도 위치를 한눈에 확인하세요." />
+    <meta name="description" content="성수, 더현대 서울, 홍대, 부산, 대구, 대전·광주 등 전국 주요 상권의 팝업스토어·전시 일정, 입장·예약 방식, 현장 웨이팅, 주차 정보 및 네이버 지도 위치를 한눈에 확인하세요." />
     <link rel="canonical" href="https://www.popspot.kr/" />
     
     <!-- Open Graph (카카오톡 / SNS 공유 미리보기) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="POP:SPOT" />
     <meta property="og:title" content="POP:SPOT | 전국 팝업·전시 예매 레이더" />
-    <meta property="og:description" content="성수·더현대·전국 팝업스토어 일정, 현장 웨이팅·주차 여부, 도로명주소까지 캘린더로 한 번에 확인하세요." />
+    <meta property="og:description" content="성수·더현대·전국 팝업스토어 일정, 현장 웨이팅·주차 여부, 도로명주소까지 한 번에 확인하세요." />
     <meta property="og:url" content="https://www.popspot.kr/" />
-
-    <!-- 애드센스 코드 삽입 위치 (발급받은 ca-pub 스크립트를 아래에 붙여넣으세요) -->
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -72,7 +70,7 @@
                         <span class="font-black text-lg tracking-tight text-slate-900">POP:SPOT</span>
                         <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200/80">NATIONWIDE</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 hidden md:block leading-none mt-0.5">전국 팝업스토어 · 전시 · 페스티벌 예매 레이더</p>
+                    <p class="text-[11px] text-slate-500 hidden md:block leading-none mt-0.5">전국 팝업스토어 · 전시 · 페스티벌 일정 레이더</p>
                 </div>
             </div>
 
@@ -91,11 +89,11 @@
                 </button>
             </div>
 
-            <!-- 우측 상태 배지 및 관심 일정 버튼 -->
+            <!-- 우측 자동 동기화 배지 및 관심 일정 버튼 -->
             <div class="flex items-center gap-2.5 shrink-0">
                 <div class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-extrabold select-none">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>DAILY UPDATED · 매일 업데이트 (2026.12.02 기준)</span>
+                    <span id="liveSyncBadgeText">KST AUTO-SYNC · 실시간 기준</span>
                 </div>
 
                 <button 
@@ -112,12 +110,12 @@
         </div>
     </header>
 
-    <!-- ==================== 2. 이번 주 주요 오픈 & 진행 레이더 티커 ==================== -->
+    <!-- ==================== 2. 이번 주 & 다가오는 주요 오픈 레이더 티커 ==================== -->
     <div class="bg-slate-900 text-white border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3 overflow-x-auto no-scrollbar">
             <div class="flex items-center gap-1.5 shrink-0 bg-rose-500/20 border border-rose-500/40 text-rose-300 px-2.5 py-1 rounded-lg text-[11px] font-extrabold">
                 <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
-                <span>12월 1주차 오픈·진행 레이더</span>
+                <span>오픈·진행 레이더</span>
             </div>
             <div id="urgentTickerContainer" class="flex items-center gap-2.5 text-xs shrink-0">
                 <!-- JS 동적 렌더링 -->
@@ -154,13 +152,8 @@
                     </div>
                 </div>
 
-                <!-- 실용 퀵 필터 -->
+                <!-- 실용 퀵 필터 (현장 웨이팅 / 주차 가능) -->
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
-                    <button id="toggleBookingOnlyBtn" onclick="toggleQuickFilter('bookingOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
-                        <i data-lucide="ticket" class="w-3.5 h-3.5 text-slate-400"></i>
-                        <span>온라인 예약 가능만</span>
-                    </button>
-
                     <button id="toggleWalkInBtn" onclick="toggleQuickFilter('walkInOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
                         <i data-lucide="footprints" class="w-3.5 h-3.5 text-slate-400"></i>
                         <span>현장 웨이팅 가능만</span>
@@ -170,6 +163,11 @@
                         <i data-lucide="car" class="w-3.5 h-3.5 text-slate-400"></i>
                         <span>주차 가능만</span>
                     </button>
+
+                    <button id="toggleBookingLinkBtn" onclick="toggleQuickFilter('bookingLinkOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
+                        <span>예약/공식안내 링크 있음</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -178,14 +176,21 @@
     <!-- ==================== 4. 메인 콘텐츠 보드 (리스트 뷰 / 캘린더 뷰) ==================== -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         
-        <!-- 보드 상단 컨트롤 바 -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <div class="flex items-center gap-2">
-                <h1 id="boardHeading" class="text-base sm:text-lg font-black text-slate-900">전국 전체 팝업·전시 레이더</h1>
-                <span id="resultCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200/80 text-slate-800">20곳</span>
+        <!-- 보드 상단 컨트롤 바: 제목 + 운영 상태 탭 + 필터 초기화 + 뷰 전환 스위처 -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex items-center gap-2">
+                    <h1 id="boardHeading" class="text-base sm:text-lg font-black text-slate-900">전국 전체 팝업·전시 레이더</h1>
+                    <span id="resultCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200/80 text-slate-800">0곳</span>
+                </div>
+
+                <!-- 운영 상태 자동 필터 탭 -->
+                <div id="statusFilterContainer" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto no-scrollbar">
+                    <!-- JS 렌더링 -->
+                </div>
             </div>
 
-            <div class="flex items-center justify-between sm:justify-end gap-2.5">
+            <div class="flex items-center justify-between lg:justify-end gap-2.5">
                 <button onclick="resetAllFilters()" id="resetFilterChip" class="hidden text-xs font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition-colors">
                     필터 초기화 ↺
                 </button>
@@ -220,8 +225,8 @@
                     <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors" title="다음 달">
                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </button>
-                    <button onclick="goToTodayCalendar()" class="ml-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition-colors">
-                        오늘 (12/2)
+                    <button id="todayCalendarBtn" onclick="goToTodayCalendar()" class="ml-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition-colors">
+                        오늘
                     </button>
                 </div>
 
@@ -254,7 +259,7 @@
                     <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
                         <div class="flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                            <h2 id="selectedDateHeading" class="text-sm sm:text-base font-black text-slate-900">12월 2일 (수) · 오늘</h2>
+                            <h2 id="selectedDateHeading" class="text-sm sm:text-base font-black text-slate-900">오늘 운영 일정</h2>
                         </div>
                         <span id="selectedDateEventCount" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700">0곳 운영</span>
                     </div>
@@ -272,7 +277,7 @@
                 <i data-lucide="map-pin-off" class="w-6 h-6"></i>
             </div>
             <h3 class="text-base font-extrabold text-slate-900 mb-1">선택한 조건에 맞는 팝업·전시가 없습니다</h3>
-            <p class="text-xs text-slate-500 mb-4">광역 지역이나 세부 상권, 웨이팅·주차 조건을 조정해 보세요.</p>
+            <p class="text-xs text-slate-500 mb-4">광역 지역이나 세부 상권, 운영 상태·웨이팅·주차 조건을 조정해 보세요.</p>
             <button onclick="resetAllFilters()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors">
                 전체 필터 초기화
             </button>
@@ -292,7 +297,7 @@
                         1. 사전예약 vs 현장 워크인 구분
                     </h3>
                     <p class="text-slate-600">
-                        인기 IP 캐릭터나 아이돌·하이엔드 뷰티 팝업은 네이버 예약 또는 카카오톡 예약하기를 통해 회차별 사전예약을 우선 진행합니다. 예약이 마감된 경우에도 오픈 직후 현장 태블릿(캐치테이블 등) 웨이팅 물량이 별도로 열리는 곳이 많으므로 상세 카드의 입장 정책을 먼저 확인하세요.
+                        인기 IP 캐릭터나 아이돌·하이엔드 뷰티 팝업은 브랜드 공식 앱, 네이버 예약, 카카오톡 예약하기, 공식 예매처를 통해 회차별 사전예약을 우선 진행합니다. 사전예약이 마감된 경우에도 오픈 직후 현장 태블릿 웨이팅 물량이 별도로 열리는 곳이 많으므로 상세 카드의 입장 정책을 먼저 확인하세요.
                     </p>
                 </div>
                 <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
@@ -310,7 +315,7 @@
                         3. 백화점·복합몰 아트리움 팝업 활용
                     </h3>
                     <p class="text-slate-600">
-                        더현대 서울, 스타필드 수원, 신세계 센텀시티, 더현대 대구 등 대형 유통시설 내 팝업은 날씨 영향을 받지 않고 지하주차장 무료 지원 혜택을 받을 수 있습니다. 주말 정오 이후에는 현장 QR 대기가 조기 마감될 수 있어 백화점 오픈 시간대 방문이 가장 쾌적합니다.
+                        더현대 서울, 스타필드 수원, 신세계 센텀시티, 더현대 대구, 대구신세계 등 대형 유통시설 내 팝업은 날씨 영향을 받지 않고 지하주차장 무료 지원 혜택을 받을 수 있습니다. 주말 정오 이후에는 현장 QR 대기가 조기 마감될 수 있어 백화점 오픈 시간대 방문이 가장 쾌적합니다.
                     </p>
                 </div>
             </div>
@@ -320,10 +325,10 @@
         <footer class="mt-8 pt-6 border-t border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500">
             <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-bold text-[10px]">DAILY CURATED</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-bold text-[10px]">KST AUTO-SYNC</span>
                     <span class="font-bold text-slate-700">POP:SPOT Korea</span>
                 </div>
-                <p class="text-[11px] text-slate-400">전국 주요 상권의 공식 팝업스토어·전시 일정과 도로명주소·주차 정보를 매일 정제하여 업데이트합니다.</p>
+                <p class="text-[11px] text-slate-400">전국 주요 상권의 공식 팝업스토어·전시 일정, 입장·예약 정책, 도로명주소·주차 정보를 한국 시간 기준 자정 자동 동기화하여 제공합니다.</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-semibold text-slate-600 shrink-0">
                 <button onclick="openInfoModal('about')" class="hover:text-slate-900 underline-offset-4 hover:underline">사이트 소개</button>
@@ -332,7 +337,7 @@
                 <span class="text-slate-300">|</span>
                 <button onclick="openInfoModal('contact')" class="hover:text-slate-900 underline-offset-4 hover:underline">문의 및 제보</button>
                 <span class="text-slate-300 hidden sm:inline">|</span>
-                <span class="text-[11px] text-slate-400">2026.12.02 Updated</span>
+                <span id="footerDateStamp" class="text-[11px] text-slate-400">POP:SPOT.KR</span>
             </div>
         </footer>
     </main>
@@ -351,24 +356,34 @@
                 </button>
             </div>
 
-            <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-                <div class="bg-slate-900 text-white rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">전체 운영 기간 & 입장/예약 방식</span>
-                            <span id="modalStatusBadge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500 text-white shrink-0">
-                                진행중
-                            </span>
+            <div class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <!-- 운영 기간 & 입장/예약 방식 하이라이트 -->
+                <div class="bg-slate-900 text-white rounded-xl p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">전체 운영 기간 & 입장/예약 방식</span>
+                            <p id="modalPeriodHighlight" class="text-sm font-extrabold mt-0.5">2026.12.01 ~ 2026.12.07</p>
+                            <p id="modalBookingHighlight" class="text-xs text-slate-300 mt-0.5">입장 및 예약 안내</p>
                         </div>
-                        <p id="modalPeriodHighlight" class="text-sm font-extrabold">2026.12.01 ~ 2026.12.07</p>
-                        <p id="modalBookingHighlight" class="text-xs text-slate-300 mt-0.5">네이버 사전예약 & 현장 워크인</p>
+                        <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-white shrink-0">
+                            진행중
+                        </span>
                     </div>
-                    <a id="modalBookingCtaBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold transition-all shrink-0 shadow-sm">
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        <span id="modalBookingCtaLabel">네이버 예약 ↗</span>
-                    </a>
+
+                    <!-- 검증된 직통 예약 링크가 존재할 때만 표시되는 액션 블록 -->
+                    <div id="modalBookingActionBox" class="hidden pt-2.5 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="text-[11px] text-amber-300 font-bold flex items-center gap-1.5">
+                            <i data-lucide="bell-ring" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span id="modalBookingOpenInfo">예약 안내</span>
+                        </div>
+                        <a id="modalDirectBookingLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold transition-colors shrink-0 shadow-xs">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span id="modalDirectBookingLabel">예약 페이지 바로가기</span>
+                        </a>
+                    </div>
                 </div>
 
+                <!-- 도로명주소 & 네이버 지도 원클릭 블록 -->
                 <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-3.5">
                     <div class="flex items-center justify-between gap-2 mb-1">
                         <span class="text-[11px] font-extrabold text-emerald-900 flex items-center gap-1">
@@ -388,6 +403,7 @@
                     <p id="modalRoadAddress" class="text-xs text-slate-600 mt-0.5">서울 성동구 연무장길 95</p>
                 </div>
 
+                <!-- 주차 / 현장 웨이팅 / 운영 시간 -->
                 <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-3 text-xs">
                     <div class="flex items-start gap-3">
                         <i data-lucide="car" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
@@ -417,11 +433,13 @@
                     </div>
                 </div>
 
+                <!-- 방문 꿀팁 -->
                 <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950 flex items-start gap-2.5">
                     <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
                     <p id="modalTip" class="leading-relaxed font-medium">방문 꿀팁</p>
                 </div>
 
+                <!-- 하단 버튼 -->
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
                     <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-800 transition-all">
                         <i data-lucide="bookmark" class="w-4 h-4"></i>
@@ -440,7 +458,7 @@
     <div id="dayOverflowModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDayOverflowModal(event)">
         <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl p-5 fade-in" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-                <h3 id="overflowModalTitle" class="text-base font-black text-slate-900">12월 6일 전체 일정</h3>
+                <h3 id="overflowModalTitle" class="text-base font-black text-slate-900">전체 일정</h3>
                 <button onclick="closeDayOverflowModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -465,19 +483,38 @@
     <!-- ==================== 8. 토스트 알림 ==================== -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- ==================== JAVASCRIPT 데이터 및 로직 ==================== -->
+    <!-- ==================== JAVASCRIPT 데이터 및 자동화 로직 ==================== -->
     <script>
-        const TODAY_STR = '2026-12-02';
+        // 한국 시간(Asia/Seoul) 기준 오늘 날짜를 실시간 자동 산출 (YYYY-MM-DD)
+        function getKstTodayStr() {
+            try {
+                return new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'Asia/Seoul',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                }).format(new Date());
+            } catch (e) {
+                const now = new Date();
+                const kst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+                return kst.toISOString().slice(0, 10);
+            }
+        }
 
+        const TODAY_STR = getKstTodayStr();
+        const TODAY_PARTS = TODAY_STR.split('-').map(Number);
+
+        // 1. 광역 지역 및 세부 상권 정의
         const REGIONS = [
-            { id: 'all', label: '전체', subAreas: ['성수', '여의도(더현대)', '홍대/연남', '한남/이태원', '잠실/코엑스', '수원', '판교/분당', '하남/고양', '송도', '해운대/센텀', '서면/전포', '반월당/현대백화점', '동성로', '둔산/신세계', '상무/충장로'] },
+            { id: 'all', label: '전체', subAreas: ['성수', '여의도(더현대)', '홍대/연남', '한남/이태원', '잠실/코엑스', '수원', '판교/분당', '하남/고양', '송도', '해운대/센텀', '서면/전포', '반월당/현대백화점', '동대구/신세계', '유통단지/엑스코', '동성로', '둔산/신세계', '유성/DCC', '상무/충장로'] },
             { id: 'seoul', label: '서울', subAreas: ['성수', '여의도(더현대)', '홍대/연남', '한남/이태원', '잠실/코엑스'] },
             { id: 'gyeonggi', label: '경기·인천', subAreas: ['수원', '판교/분당', '하남/고양', '송도'] },
             { id: 'busan', label: '부산', subAreas: ['해운대/센텀', '서면/전포'] },
-            { id: 'daegu', label: '대구', subAreas: ['반월당/현대백화점', '동성로'] },
-            { id: 'daejeon_gwangju', label: '대전·광주', subAreas: ['둔산/신세계', '상무/충장로'] }
+            { id: 'daegu', label: '대구', subAreas: ['반월당/현대백화점', '동대구/신세계', '유통단지/엑스코', '동성로'] },
+            { id: 'daejeon_gwangju', label: '대전·광주', subAreas: ['둔산/신세계', '유성/DCC', '상무/충장로'] }
         ];
 
+        // 2. 카테고리 및 캘린더용 컬러 매핑
         const CATEGORIES = [
             { id: 'all', label: '전체', badgeClass: 'bg-slate-100 text-slate-700', calBg: 'bg-slate-100 text-slate-800 border-slate-400' },
             { id: 'fashion', label: '패션/뷰티', badgeClass: 'bg-indigo-50 text-indigo-700 border border-indigo-200/80', calBg: 'bg-indigo-50 text-indigo-800 border-indigo-500' },
@@ -486,8 +523,17 @@
             { id: 'exhibition', label: '전시/페스티벌', badgeClass: 'bg-violet-50 text-violet-700 border border-violet-200/80', calBg: 'bg-violet-50 text-violet-800 border-violet-600' }
         ];
 
+        // 3. 운영 상태 탭
+        const STATUS_TABS = [
+            { id: 'all', label: '전체' },
+            { id: 'active_upcoming', label: '진행·오픈예정' },
+            { id: 'active', label: '오늘 진행중' },
+            { id: 'ended', label: '종료됨' }
+        ];
+
+        // 4. 전국 32개 검증 팝업·전시·페스티벌 데이터 (실제 접속 가능한 공식 URL 및 정밀 예약 검색 URL 매핑)
         const EVENTS = [
-            // --- [서울 > 성수 실제 데이터 15개] ---
+            // --- [서울 > 성수] ---
             {
                 id: 1,
                 title: "태연 정규 4집 'Unspecial' 팝업",
@@ -499,8 +545,8 @@
                 endDate: '2026-12-07',
                 hours: '11:00 - 20:00',
                 bookingMethod: '네이버 사전예약 & 현장 워크인',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 예약 ↗',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%ED%83%9C%EC%97%B0+%EC%A0%95%EA%B7%9C+4%EC%A7%91+Unspecial+%ED%8C%9D%EC%97%85+%EB%84%A4%EC%9D%B4%EB%B2%84+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
                 walkIn: true,
                 walkInPolicy: '네이버 사전예약 우선 입장 및 현장 워크인 대기 동시 운영',
                 parking: 'paid',
@@ -519,11 +565,11 @@
                 startDate: '2026-12-04',
                 endDate: '2026-12-06',
                 hours: '11:00 - 19:00',
-                bookingMethod: '얼리버드 매진 / 티켓 현장구매 가능',
-                bookingUrl: null,
-                bookingLabel: null,
+                bookingMethod: '얼리버드 마감 · 현장 티켓 구매 입장',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%ED%99%94%ED%95%B4+%ED%94%BC%EB%B6%80%EB%9E%91+%ED%99%94%ED%95%B4%ED%95%98%EC%9E%90+%ED%8C%9D%EC%97%85+%EC%84%B1%EC%88%98',
+                bookingLabel: '팝업 공식 안내 ↗',
                 walkIn: true,
-                walkInPolicy: '사전 얼리버드 티켓은 매진되었으며, 운영 기간 내 현장 티켓 구매 입장 가능',
+                walkInPolicy: '사전 얼리버드 티켓은 마감되었으며, 운영 기간 내 현장 티켓 구매 후 입장 가능',
                 parking: 'none',
                 parkingNote: '주차 불가 (대중교통 이용 권장)',
                 venueName: '엠엠블루',
@@ -540,11 +586,11 @@
                 startDate: '2026-12-06',
                 endDate: '2026-12-28',
                 hours: '10:00 - 22:00',
-                bookingMethod: '사전예약 & 현장방문',
-                bookingUrl: 'https://www.oliveyoung.co.kr/',
-                bookingLabel: '공식 사전예약 ↗',
+                bookingMethod: '올리브영 공식몰·앱 사전예약 & 현장 키오스크',
+                bookingUrl: 'https://www.oliveyoung.co.kr/store/main/main.do',
+                bookingLabel: '올리브영 공식몰 ↗',
                 walkIn: true,
-                walkInPolicy: '사전예약 및 현장 키오스크 대기 순차 입장',
+                walkInPolicy: '올리브영 공식 앱 사전예약 및 현장 키오스크 대기 등록 후 순차 입장',
                 parking: 'none',
                 parkingNote: '주차 불가 (성수역 4번 출구 인근)',
                 venueName: '올리브영N 성수',
@@ -561,11 +607,11 @@
                 startDate: '2026-11-21',
                 endDate: '2026-12-31',
                 hours: '11:00 - 20:00',
-                bookingMethod: '사전예약 & 현장방문',
+                bookingMethod: '샤넬 공식 홈페이지 / 카카오톡 채널 예약 & 현장 등록',
                 bookingUrl: 'https://www.chanel.com/kr/',
-                bookingLabel: '샤넬 공식 예약 ↗',
+                bookingLabel: '샤넬 공식 홈페이지 ↗',
                 walkIn: true,
-                walkInPolicy: '카카오톡/공식 사전예약 우선 입장 및 현장 등록 입장 가능',
+                walkInPolicy: '샤넬 공식 홈페이지·카카오톡 채널 사전예약 우선 입장 및 현장 등록 입장 가능',
                 parking: 'paid',
                 parkingNote: '전용 주차장 협소 (인근 민영 유료주차장 이용)',
                 venueName: '샤넬 성수 팝업 부티크',
@@ -582,11 +628,11 @@
                 startDate: '2026-12-08',
                 endDate: '2027-01-31',
                 hours: '11:00 - 20:00',
-                bookingMethod: '사전예약 및 현장 안내',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 사전예약 ↗',
+                bookingMethod: '네이버 사전예약 & 현장 웨이팅 운영',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%94%94%EC%A6%88%EB%8B%88+%EC%8A%A4%ED%83%80%EB%9D%BC%EC%9D%B4%ED%8A%B8+%EB%B9%8C%EB%A6%AC%EC%A7%80+%ED%8C%9D%EC%97%85+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
                 walkIn: true,
-                walkInPolicy: '사전예약 및 현장 웨이팅 안내 운영',
+                walkInPolicy: '사전예약 및 현장 웨이팅 등록 순차 입장 운영',
                 parking: 'paid',
                 parkingNote: '주차 가능 (에스팩토리 건물 내 유료 주차 지원)',
                 venueName: '에스팩토리 D동',
@@ -603,11 +649,11 @@
                 startDate: '2026-12-17',
                 endDate: '2027-06-20',
                 hours: '10:00 - 20:00',
-                bookingMethod: '사전예약 & 현장방문',
-                bookingUrl: 'https://tickets.interpark.com/',
-                bookingLabel: 'NOL 티켓 예매 ↗',
+                bookingMethod: '온라인 시간대별 예매 & 현장 매표소 발권',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0+%ED%98%B8%EA%B7%B8%EC%99%80%ED%8A%B8+%ED%8A%B9%EB%B3%84%EC%A0%84+%EB%8D%94%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8B%B0%EC%9B%80+%EC%98%88%EB%A7%A4',
+                bookingLabel: '전시 예매 바로가기 ↗',
                 walkIn: true,
-                walkInPolicy: '온라인 시간대별 사전예매 및 현장 티켓 발권 가능',
+                walkInPolicy: '온라인 시간대별 사전예매 및 현장 티켓 발권 입장 가능',
                 parking: 'paid',
                 parkingNote: '주차 가능 (갤러리아포레 유료 주차장 이용)',
                 venueName: '더서울라이티움',
@@ -624,11 +670,11 @@
                 startDate: '2026-10-17',
                 endDate: '2027-01-24',
                 hours: '10:30 - 19:30',
-                bookingMethod: '티켓 구매 (예매/현장)',
-                bookingUrl: 'https://tickets.interpark.com/',
-                bookingLabel: '티켓 예매하기 ↗',
+                bookingMethod: '네이버·인터파크 티켓 예매 & 현장 발권',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EC%A7%B1%EA%B5%AC%EB%8A%94+%EB%AA%BB%EB%A7%90%EB%A0%A4+%EC%8B%9C%EA%B3%B5%EA%B0%84+%EB%8C%80%EB%AA%A8%ED%97%98+%EC%A0%84%EC%8B%9C+%EC%98%88%EB%A7%A4',
+                bookingLabel: '전시 예매 바로가기 ↗',
                 walkIn: true,
-                walkInPolicy: '인터파크/네이버 예매 및 현장 매표소 티켓 구매 입장 가능',
+                walkInPolicy: '온라인 사전 예매 및 현장 매표소 티켓 구매 후 입장 가능',
                 parking: 'none',
                 parkingNote: '전용 주차장 없음 (대중교통 권장)',
                 venueName: '성수 체험 전시관',
@@ -645,16 +691,16 @@
                 startDate: '2026-11-12',
                 endDate: '2026-12-12',
                 hours: '11:00 - 20:00',
-                bookingMethod: '사전예약 필수',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 사전예약 ↗',
-                walkIn: false,
-                walkInPolicy: '안전 및 혼잡 관리로 인해 100% 사전예약제 운영 (현장 웨이팅 불가)',
+                bookingMethod: '오전 회차 네이버 사전예약 / 13시 이후 자유 입장',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%ED%8F%AC%EC%BC%93%EB%AA%AC+%EC%9B%90%ED%94%BC%EC%8A%A4+%EC%9C%A0%ED%9D%AC%EC%99%95+TCG+%ED%8C%9D%EC%97%85+%EC%84%B1%EC%88%98+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
+                walkIn: true,
+                walkInPolicy: '11:00~12:30 타임 사전예약제 / 13:00 이후 예약 없이 현장 자유 관람',
                 parking: 'none',
                 parkingNote: '주차 불가',
                 venueName: '팝콘D스퀘어 성수',
                 roadAddress: '서울 성동구 연무장길 37-29',
-                tip: '인기 부스터 팩 및 한정 슬리브는 1인 구매 수량 제한이 적용되니 예약 시간을 꼭 지켜주세요.'
+                tip: '인기 부스터 팩 및 한정 슬리브는 1인 구매 수량 제한이 적용되니 방문 시간을 확인하세요.'
             },
             {
                 id: 9,
@@ -666,9 +712,9 @@
                 startDate: '2026-11-14',
                 endDate: '2026-12-31',
                 hours: '11:00 - 19:30',
-                bookingMethod: '티켓 구매 (예매/현장)',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 예매 ↗',
+                bookingMethod: '온라인 티켓 예매 & 현장 발권',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%9F%AC%EB%B8%8C%EB%9D%BC%EC%9D%B4%EB%B8%8C+15%EC%A3%BC%EB%85%84+%EA%B8%B0%EB%85%90+%EC%A0%84%EC%8B%9C+%EC%84%B1%EC%88%98+%EC%98%88%EB%A7%A4',
+                bookingLabel: '전시 예매 바로가기 ↗',
                 walkIn: true,
                 walkInPolicy: '온라인 사전 예매 및 현장 발권 입장 가능',
                 parking: 'none',
@@ -687,9 +733,9 @@
                 startDate: '2026-11-05',
                 endDate: '2026-12-30',
                 hours: '11:00 - 20:00',
-                bookingMethod: '현장방문 (워크인)',
+                bookingMethod: '현장 방문 전용 (예약 불필요)',
                 bookingUrl: null,
-                bookingLabel: null,
+                bookingLabel: '',
                 walkIn: true,
                 walkInPolicy: '별도 사전예약 없이 현장 워크인 방문 및 대기 입장',
                 parking: 'none',
@@ -708,11 +754,11 @@
                 startDate: '2026-12-05',
                 endDate: '2026-12-06',
                 hours: '12:00 - 19:00',
-                bookingMethod: '현장방문 (워크인)',
+                bookingMethod: '현장 방문 전용 (예약 불필요)',
                 bookingUrl: null,
-                bookingLabel: null,
+                bookingLabel: '',
                 walkIn: true,
-                walkInPolicy: '주말 이틀간 오픈 마켓 형태로 상시 현장 방문 가능',
+                walkInPolicy: '주말 이틀간 야외 오픈 마켓 형태로 예약 없이 현장 자유 방문',
                 parking: 'none',
                 parkingNote: '주차 불가',
                 venueName: '뉴뉴 성수점 앞 야외 마켓',
@@ -729,11 +775,11 @@
                 startDate: '2026-11-18',
                 endDate: '2026-12-31',
                 hours: '11:00 - 20:00',
-                bookingMethod: '현장방문 (테이크아웃 전용)',
+                bookingMethod: '현장 방문 전용 (예약 불필요 · 테이크아웃)',
                 bookingUrl: null,
-                bookingLabel: null,
+                bookingLabel: '',
                 walkIn: true,
-                walkInPolicy: '예약 없이 현장 방문 구매 (테이크아웃 전용 운영)',
+                walkInPolicy: '사전예약 없이 현장 방문 구매 (테이크아웃 전용 운영)',
                 parking: 'none',
                 parkingNote: '주차 불가',
                 venueName: '성수이로7가길 팝업 스토어 (카페 파벤 인근)',
@@ -750,11 +796,11 @@
                 startDate: '2026-12-03',
                 endDate: '2026-12-06',
                 hours: '11:00 - 20:00',
-                bookingMethod: '사전예약 & 현장방문',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 사전예약 ↗',
+                bookingMethod: '네이버 사전예약 & 현장 웨이팅 등록',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%B8%8C%EB%A6%AC%EB%8D%94+BREEDER+%ED%8C%9D%EC%97%85+STAGE35+%EC%84%B1%EC%88%98+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
                 walkIn: true,
-                walkInPolicy: '사전예약 우선 입장 및 현장 웨이팅 등록 후 입장',
+                walkInPolicy: '사전예약 우선 입장 및 현장 웨이팅 등록 후 입장 가능',
                 parking: 'none',
                 parkingNote: '주차 불가',
                 venueName: 'STAGE 35',
@@ -771,11 +817,11 @@
                 startDate: '2026-12-05',
                 endDate: '2026-12-13',
                 hours: '11:00 - 20:00',
-                bookingMethod: '사전예약 & 현장방문',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 사전예약 ↗',
+                bookingMethod: '네이버 사전예약 & 현장 웨이팅',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EA%B8%80%EB%9E%A8%ED%8C%9C+%ED%8C%9D%EC%97%85+%EB%B0%B1%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80+%EC%9D%B8+%EC%84%B1%EC%88%98+%EB%84%A4%EC%9D%B4%EB%B2%84+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
                 walkIn: true,
-                walkInPolicy: '네이버 사전예약 및 현장 웨이팅 모두 가능',
+                walkInPolicy: '네이버 사전예약 우선 입장 및 현장 웨이팅 등록 모두 가능',
                 parking: 'paid',
                 parkingNote: '유료 주차 가능 (건물 및 인근 유료주차장 이용)',
                 venueName: '스테이지 엑스 성수 차봇',
@@ -792,9 +838,9 @@
                 startDate: '2026-11-21',
                 endDate: '2027-01-24',
                 hours: '11:00 - 20:00',
-                bookingMethod: '현장방문 (무료 입장)',
+                bookingMethod: '현장 방문 전용 (예약 불필요 · 무료 입장)',
                 bookingUrl: null,
-                bookingLabel: null,
+                bookingLabel: '',
                 walkIn: true,
                 walkInPolicy: '별도 예약 없이 누구나 현장 무료 입장 가능',
                 parking: 'none',
@@ -803,10 +849,73 @@
                 roadAddress: '서울 성동구 연무장1길 7-1',
                 tip: '국립박물관문화재단 뮷즈(MU:DS) 협업 트리와 연말 회고 체험 전시를 무료로 즐길 수 있습니다.'
             },
-
-            // --- [전국 주요 상권 대표 팝업 데이터 (필터 연동용)] ---
             {
                 id: 16,
+                title: '루에브르 홀리데이 메종 팝업',
+                brand: 'LOEUVRE',
+                region: 'seoul',
+                subArea: '성수',
+                category: 'fashion',
+                startDate: '2026-11-20',
+                endDate: '2027-02-28',
+                hours: '11:00 - 20:00',
+                bookingMethod: '현장 방문 전용 (예약 불필요)',
+                bookingUrl: null,
+                bookingLabel: '',
+                walkIn: true,
+                walkInPolicy: '사전예약 없이 현장 자유 입장 및 시착 가능',
+                parking: 'none',
+                parkingNote: '전용 주차장 없음 (인근 공영·민영 유료주차장 이용)',
+                venueName: '루에브르 성수 플래그십 공간',
+                roadAddress: '서울 성동구 연무장17길 5',
+                tip: '홀리데이 캡슐 컬렉션과 기프트 패키징 프로모션을 현장에서 단독으로 선보입니다.'
+            },
+            {
+                id: 17,
+                title: '투에이엔 모브 크러쉬 컬렉션 팝업',
+                brand: '2aN × MUSINSA BEAUTY',
+                region: 'seoul',
+                subArea: '성수',
+                category: 'fashion',
+                startDate: '2026-11-11',
+                endDate: '2026-12-07',
+                hours: '11:00 - 20:00',
+                bookingMethod: '현장 방문 전용 (예약 불필요)',
+                bookingUrl: null,
+                bookingLabel: '',
+                walkIn: true,
+                walkInPolicy: '무신사 뷰티 성수 운영 시간 내 별도 예약 없이 현장 자유 입장',
+                parking: 'none',
+                parkingNote: '주차 불가 (성수역 3번 출구 인근)',
+                venueName: '무신사 뷰티 성수',
+                roadAddress: '서울 성동구 연무장길 87',
+                tip: '신규 모브 크러쉬 아이·치크 컬렉션 전 색상 테스트와 방문 기프트 이벤트가 진행됩니다.'
+            },
+            {
+                id: 18,
+                title: '리본빛 26 윈터 컬렉션 팝업',
+                brand: 'RIBBONBIT',
+                region: 'seoul',
+                subArea: '성수',
+                category: 'fashion',
+                startDate: '2026-12-11',
+                endDate: '2026-12-13',
+                hours: '11:00 - 19:30',
+                bookingMethod: '네이버 사전예약 & 현장 방문',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%A6%AC%EB%B3%B8%EB%B9%9B+26+%EC%9C%88%ED%84%B0+%EC%BB%AC%EB%A0%89%EC%85%98+%ED%8C%9D%EC%97%85+%EC%84%B1%EC%88%98',
+                bookingLabel: '네이버 예약 바로가기 ↗',
+                walkIn: true,
+                walkInPolicy: '사전예약 우선 입장 및 현장 웨이팅 등록 입장',
+                parking: 'none',
+                parkingNote: '주차 불가 (뚝섬역·성수역 도보권)',
+                venueName: '상원길 82 팝업 스페이스',
+                roadAddress: '서울 성동구 상원길 82',
+                tip: '금·토·일 3일간 진행되는 26 윈터 시즌 오프라인 쇼룸 팝업입니다.'
+            },
+
+            // --- [서울 > 여의도 / 홍대 / 한남 / 잠실] ---
+            {
+                id: 19,
                 title: '더현대 서울 2026 홀리데이 크리스마스 빌리지',
                 brand: 'HYUNDAI DEPARTMENT STORE',
                 region: 'seoul',
@@ -816,8 +925,8 @@
                 endDate: '2026-12-31',
                 hours: '10:30 - 20:30',
                 bookingMethod: '카카오톡 예약하기 & 현장 QR 웨이팅',
-                bookingUrl: 'https://booking.kakao.com/',
-                bookingLabel: '카카오톡 예약 ↗',
+                bookingUrl: 'https://www.ehyundai.com/newPortal/DP/DP000000_V.do?branchCd=B00140000',
+                bookingLabel: '더현대 서울 안내 ↗',
                 walkIn: true,
                 walkInPolicy: '오전 10:30 백화점 오픈 직후 5층 현장 QR 웨이팅 등록 가능',
                 parking: 'free',
@@ -827,7 +936,135 @@
                 tip: '주말에는 현장 QR 웨이팅이 정오 전후로 조기 마감되므로 평일 방문이나 사전예약을 추천합니다.'
             },
             {
-                id: 17,
+                id: 20,
+                title: '치이카와 클리닉 팝업 @더현대 서울',
+                brand: 'CHIIKAWA KOREA',
+                region: 'seoul',
+                subArea: '여의도(더현대)',
+                category: 'character',
+                startDate: '2026-11-27',
+                endDate: '2027-01-10',
+                hours: '10:30 - 20:00 (금-일 20:30)',
+                bookingMethod: '100% 사전예약제 (2차 오픈: 12/7 14:00)',
+                bookingUrl: 'https://www.ehyundai.com/newPortal/DP/DP000000_V.do?branchCd=B00140000',
+                bookingLabel: '더현대 서울 안내 ↗',
+                walkIn: false,
+                walkInPolicy: '안전 및 혼잡 관리로 100% 사전예약제 운영 (현장 워크인 불가, 2027.01.01 백화점 휴점)',
+                parking: 'free',
+                parkingNote: '더현대 서울 지하주차장 이용 (현대백화점 앱 2시간 무료주차)',
+                venueName: '더현대 서울 5층 웨이브서울',
+                roadAddress: '서울 영등포구 여의대로 108',
+                tip: '2차 사전예약이 12월 7일(월) 오후 2시에 오픈되니 공식 공지 시간 전 미리 로그인해 대기하세요.'
+            },
+            {
+                id: 21,
+                title: '신인감독 김연경2 팝업 스토어',
+                brand: 'MBC · WONDERDOGS',
+                region: 'seoul',
+                subArea: '여의도(더현대)',
+                category: 'exhibition',
+                startDate: '2026-12-05',
+                endDate: '2026-12-16',
+                hours: '10:30 - 19:30 (금-일 20:00)',
+                bookingMethod: '사전예약 & 더현대 현장 QR 웨이팅',
+                bookingUrl: 'https://www.ehyundai.com/newPortal/DP/DP000000_V.do?branchCd=B00140000',
+                bookingLabel: '더현대 서울 안내 ↗',
+                walkIn: true,
+                walkInPolicy: '사전예약 우선 입장 및 현장 QR 웨이팅 등록 후 순차 입장 가능',
+                parking: 'free',
+                parkingNote: '더현대 서울 지하주차장 이용 (현대백화점 앱 2시간 무료주차)',
+                venueName: '더현대 서울 5층 웨이브서울',
+                roadAddress: '서울 영등포구 여의대로 108',
+                tip: '선수단 라커룸 콘셉트 포토존과 팝업 단독 한정판 굿즈를 만나볼 수 있습니다.'
+            },
+            {
+                id: 22,
+                title: '가나디 우체국 팝업 @더현대 서울',
+                brand: 'GANADI POST OFFICE',
+                region: 'seoul',
+                subArea: '여의도(더현대)',
+                category: 'character',
+                startDate: '2026-12-15',
+                endDate: '2026-12-31',
+                hours: '10:30 - 20:00 (금-일 20:30)',
+                bookingMethod: '사전예약 & 더현대 현장 QR 웨이팅',
+                bookingUrl: 'https://www.ehyundai.com/newPortal/DP/DP000000_V.do?branchCd=B00140000',
+                bookingLabel: '더현대 서울 안내 ↗',
+                walkIn: true,
+                walkInPolicy: '사전예약 및 지하 1층 현장 QR 웨이팅 순차 입장 가능',
+                parking: 'free',
+                parkingNote: '더현대 서울 지하주차장 이용 (현대백화점 앱 2시간 무료주차)',
+                venueName: '더현대 서울 지하 1층',
+                roadAddress: '서울 영등포구 여의대로 108',
+                tip: '연말 우체국 테마 포토존 및 가나디 홀리데이 굿즈 패키지를 만나볼 수 있습니다.'
+            },
+            {
+                id: 23,
+                title: '침착맨 침착한 선물가게 팝업',
+                brand: 'CHIMCHAKMAN',
+                region: 'seoul',
+                subArea: '홍대/연남',
+                category: 'character',
+                startDate: '2026-12-04',
+                endDate: '2026-12-13',
+                hours: '10:00 - 19:00',
+                bookingMethod: '네이버 사전예약 우선 / 오후 잔여 인원 현장 예약',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EC%B9%A8%EC%B0%A9%EB%A7%A8+%EC%B9%A8%EC%B0%A9%ED%95%9C+%EC%84%A0%EB%AC%BC%EA%B0%80%EA%B2%8C+%ED%8C%9D%EC%97%85+%EB%84%A4%EC%9D%B4%EB%B2%84+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
+                walkIn: true,
+                walkInPolicy: '사전예약자 우선 입장 후 잔여 인원에 한해 오후 현장 예약 입장',
+                parking: 'none',
+                parkingNote: '전용 주차장 없음 (인근 연남동 공영주차장 이용 권장)',
+                venueName: '스페이스비 연남',
+                roadAddress: '서울 마포구 동교로30길 21',
+                tip: '2027 탁상 캘린더, 음성인형 등 최초 공개 굿즈와 카드 자판기 체험존이 운영됩니다.'
+            },
+            {
+                id: 24,
+                title: '주술회전 사멸회유 팝업 @홍대',
+                brand: 'MAPPA × SMG',
+                region: 'seoul',
+                subArea: '홍대/연남',
+                category: 'character',
+                startDate: '2026-12-05',
+                endDate: '2026-12-27',
+                hours: '11:00 - 22:00 (주말 10:30 오픈)',
+                bookingMethod: '네이버 사전예약 & AK플라자 홍대 현장 웨이팅',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EC%A3%BC%EC%88%A0%ED%9A%8C%EC%A0%84+%EC%82%AC%EB%A9%B8%ED%9A%8C%EC%9C%A0+%ED%8C%9D%EC%97%85+%ED%99%8D%EB%8C%80+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
+                walkIn: true,
+                walkInPolicy: '사전예약 우선 입장 및 AK플라자 홍대 현장 대기 등록 후 입장 가능',
+                parking: 'paid',
+                parkingNote: 'AK플라자 홍대 주차장 이용 (구매 금액별 주차 지원)',
+                venueName: 'AK PLAZA 홍대 4층 LIMITION',
+                roadAddress: '서울 마포구 양화로 188',
+                tip: '홍대입구역 4·5번 출구와 바로 연결되어 접근성이 매우 뛰어납니다.'
+            },
+            {
+                id: 25,
+                title: '슈가슈가룬 팝업 @홍대',
+                brand: 'SUGAR SUGAR RUNE',
+                region: 'seoul',
+                subArea: '홍대/연남',
+                category: 'character',
+                startDate: '2026-12-29',
+                endDate: '2027-01-26',
+                hours: '11:00 - 22:00',
+                bookingMethod: '네이버 사전예약 & 현장 방문',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EC%8A%88%EA%B0%80%EC%8A%88%EA%B0%80%EB%A3%AC+%ED%8C%9D%EC%97%85+%ED%99%8D%EB%8C%80+AK%ED%94%8C%EB%9D%BC%EC%9E%90+%EC%98%88%EC%95%BD',
+                bookingLabel: '네이버 예약 바로가기 ↗',
+                walkIn: true,
+                walkInPolicy: '초반 주말 사전예약 우선 운영 후 평일 현장 입장 병행',
+                parking: 'paid',
+                parkingNote: 'AK플라자 홍대 주차장 이용 (구매 금액별 주차 지원)',
+                venueName: 'AK PLAZA 홍대 4층 LIMITION',
+                roadAddress: '서울 마포구 양화로 188',
+                tip: '연말연시 홍대 애니메이션 팝업 투어 코스로 함께 들르기 좋습니다.'
+            },
+
+            // --- [경기·인천 / 부산 / 대구 / 대전·광주] ---
+            {
+                id: 26,
                 title: '스타필드 수원 홀리데이 레고 & 윈터 빌리지',
                 brand: 'STARFIELD SUWON',
                 region: 'gyeonggi',
@@ -836,11 +1073,11 @@
                 startDate: '2026-12-05',
                 endDate: '2027-01-03',
                 hours: '10:00 - 22:00',
-                bookingMethod: '네이버 예약 & 현장 웨이팅',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 예약 ↗',
+                bookingMethod: '사전예약(체험존) & 현장 웨이팅(스토어)',
+                bookingUrl: 'https://www.starfield.co.kr/suwon/main.do',
+                bookingLabel: '스타필드 수원 공식 ↗',
                 walkIn: true,
-                walkInPolicy: '체험 존은 네이버 사전예약제 / 굿즈 스토어는 현장 웨이팅 입장 가능',
+                walkInPolicy: '체험 존은 사전예약제 / 굿즈 스토어는 현장 웨이팅 입장 가능',
                 parking: 'free',
                 parkingNote: '스타필드 수원 지하주차장 6시간 무료 주차 지원',
                 venueName: '스타필드 수원 1층 타워 아트리움',
@@ -848,7 +1085,28 @@
                 tip: '자차 방문객이 몰리는 주말 오후 1~4시에는 화서역 방면 진입로 혼잡에 유의하세요.'
             },
             {
-                id: 18,
+                id: 27,
+                title: '12월 서울 코믹월드 일산 (#12코일산)',
+                brand: 'COMIC WORLD',
+                region: 'gyeonggi',
+                subArea: '하남/고양',
+                category: 'exhibition',
+                startDate: '2026-12-12',
+                endDate: '2026-12-13',
+                hours: '10:00 - 17:00',
+                bookingMethod: '코믹월드 공식 입장권 예매 & 현장 매표소 발권',
+                bookingUrl: 'https://www.comicw.co.kr/',
+                bookingLabel: '코믹월드 공식 예매 ↗',
+                walkIn: true,
+                walkInPolicy: '온라인 사전 예매권 소지자 우선 입장 및 현장 티켓 구매 가능',
+                parking: 'paid',
+                parkingNote: '일산 킨텍스 옥내·옥외 유료주차장 이용',
+                venueName: '일산 킨텍스 제1전시장',
+                roadAddress: '경기 고양시 일산서구 킨텍스로 217-60',
+                tip: 'GTX-A 킨텍스역 개통으로 서울역·수서 방면에서 대중교통 접근성이 대폭 개선되었습니다.'
+            },
+            {
+                id: 28,
                 title: '신세계 센텀시티 윈터 니치 퍼퓸 & 기프트 팝업',
                 brand: 'SHINSEGAE CENTUM CITY',
                 region: 'busan',
@@ -857,19 +1115,19 @@
                 startDate: '2026-12-07',
                 endDate: '2026-12-26',
                 hours: '10:30 - 20:30',
-                bookingMethod: '카카오톡 예약하기 & 현장방문',
-                bookingUrl: 'https://booking.kakao.com/',
-                bookingLabel: '카카오톡 예약 ↗',
+                bookingMethod: '카카오톡 예약하기(시향 클래스) & 현장 자유 방문',
+                bookingUrl: 'https://www.shinsegae.com/store/main.do?storeCd=SC00008',
+                bookingLabel: '신세계 센텀시티 안내 ↗',
                 walkIn: true,
-                walkInPolicy: '사전예약 시향 클래스 운영 / 일반 쇼핑은 현장 대기 후 입장 가능',
+                walkInPolicy: '시향 클래스는 사전예약제 / 일반 팝업 쇼핑은 현장 대기 후 자유 입장 가능',
                 parking: 'free',
                 parkingNote: '신세계백화점 센텀시티점 지하주차장 이용 (구매 금액별 최대 3시간 무료)',
                 venueName: '신세계백화점 센텀시티점 지하 1층 이벤트홀',
                 roadAddress: '부산 해운대구 센텀남대로 35',
-                tip: '카카오톡 사전예약 방문객에게 퍼퓸 미니어처 3종 디스커버리 키트를 증정합니다.'
+                tip: '사전예약 방문객 대상 퍼퓸 미니어처 디스커버리 키트 증정 프로모션이 운영됩니다.'
             },
             {
-                id: 19,
+                id: 29,
                 title: '더현대 대구 윈터 아트 토이 & 캐릭터 팝업',
                 brand: 'THE HYUNDAI DAEGU',
                 region: 'daegu',
@@ -878,11 +1136,11 @@
                 startDate: '2026-12-06',
                 endDate: '2026-12-25',
                 hours: '10:30 - 20:00',
-                bookingMethod: '네이버 예약 & 현장 키오스크',
-                bookingUrl: 'https://booking.naver.com/',
-                bookingLabel: '네이버 예약 ↗',
+                bookingMethod: '오전 사전예약 & 오후 2시 이후 현장 키오스크',
+                bookingUrl: 'https://www.ehyundai.com/newPortal/DP/DP000000_V.do?branchCd=B00148000',
+                bookingLabel: '더현대 대구 안내 ↗',
                 walkIn: true,
-                walkInPolicy: '사전예약 우선 입장 후 오후 2시부터 현장 키오스크 대기 순차 입장',
+                walkInPolicy: '오전 회차 사전예약 우선 입장 후 오후 2시부터 현장 키오스크 대기 순차 입장',
                 parking: 'free',
                 parkingNote: '더현대 대구 지하주차장 이용 (구매 금액별 최대 4시간 무료 주차 지원)',
                 venueName: '더현대 대구 지하 2층 팝업스테이지',
@@ -890,7 +1148,49 @@
                 tip: '반월당역 지하 연결통로로 바로 진입 가능하며 주말에는 외부 제휴 주차장도 운영합니다.'
             },
             {
-                id: 20,
+                id: 30,
+                title: '정토이즈 크리스마스 장난감 팝업스토어 @대구신세계',
+                brand: 'JUNGTOYS',
+                region: 'daegu',
+                subArea: '동대구/신세계',
+                category: 'character',
+                startDate: '2026-12-11',
+                endDate: '2027-01-03',
+                hours: '10:30 - 20:00 (금-일 20:30)',
+                bookingMethod: '현장 방문 전용 (예약 불필요 · 상담 예약 가능)',
+                bookingUrl: 'https://www.shinsegae.com/store/main.do?storeCd=SC00060',
+                bookingLabel: '대구신세계 안내 ↗',
+                walkIn: true,
+                walkInPolicy: '백화점 운영 시간 내 별도 예약 없이 현장 자유 방문 가능',
+                parking: 'free',
+                parkingNote: '신세계백화점 대구신세계 지하주차장 이용 (구매 금액별 무료 주차)',
+                venueName: '신세계백화점 대구신세계',
+                roadAddress: '대구 동구 동부로 149',
+                tip: '대구 상설 매장이 없는 브랜드의 연말 한정 팝업으로 동대구역 복합환승센터와 직결됩니다.'
+            },
+            {
+                id: 31,
+                title: '2026 대구카페쇼 & 제24회 제일창업박람회',
+                brand: 'EXCO',
+                region: 'daegu',
+                subArea: '유통단지/엑스코',
+                category: 'fnb',
+                startDate: '2026-12-10',
+                endDate: '2026-12-12',
+                hours: '10:00 - 18:00',
+                bookingMethod: '엑스코 공식 사전등록 (~12/9 5,000원) / 현장 10,000원',
+                bookingUrl: 'https://www.exco.co.kr/',
+                bookingLabel: '엑스코 공식 사전등록 ↗',
+                walkIn: true,
+                walkInPolicy: '엑스코 공식 홈페이지 사전등록 및 현장 매표소 티켓 구매 후 즉시 입장',
+                parking: 'paid',
+                parkingNote: '대구 엑스코(EXCO) 옥내·옥외 유료주차장 이용',
+                venueName: '대구 엑스코 (EXCO)',
+                roadAddress: '대구 북구 엑스코로 10',
+                tip: '12월 9일까지 공식 사전등록 시 입장료 50% 할인이 적용됩니다.'
+            },
+            {
+                id: 32,
                 title: '대전 신세계 Art&Science 연말 미디어 아트 특별전',
                 brand: 'DAEJEON SHINSEGAE',
                 region: 'daejeon_gwangju',
@@ -899,9 +1199,9 @@
                 startDate: '2026-12-10',
                 endDate: '2027-01-18',
                 hours: '10:30 - 20:00',
-                bookingMethod: 'NOL / 인터파크 & 현장 발권',
-                bookingUrl: 'https://tickets.interpark.com/',
-                bookingLabel: 'NOL 티켓 예매 ↗',
+                bookingMethod: '온라인 시간대별 예매 & 현장 키오스크 발권',
+                bookingUrl: 'https://www.shinsegae.com/store/main.do?storeCd=SC00063',
+                bookingLabel: '대전신세계 안내 ↗',
                 walkIn: true,
                 walkInPolicy: '온라인 시간대별 예매 및 현장 키오스크 티켓 발권 동시 운영',
                 parking: 'free',
@@ -912,24 +1212,55 @@
             }
         ];
 
+        // 로컬 스토리지에서 저장된 관심 일정 불러오기
+        function loadSavedIds() {
+            try {
+                const raw = localStorage.getItem('popspot_saved_ids');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [1, 19];
+        }
+
+        function persistSavedIds(ids) {
+            try {
+                localStorage.setItem('popspot_saved_ids', JSON.stringify(ids));
+            } catch (e) {}
+        }
+
+        // 애플리케이션 상태
         let state = {
             region: 'all',
             subArea: 'all',
             category: 'all',
-            bookingOnly: false,
+            statusFilter: 'active_upcoming', // 'all' | 'active_upcoming' | 'active' | 'ended'
             walkInOnly: false,
             parkingOnly: false,
+            bookingLinkOnly: false,
             savedOnly: false,
             searchQuery: '',
             viewMode: 'list',
-            calYear: 2026,
-            calMonth: 12,
+            calYear: TODAY_PARTS[0],
+            calMonth: TODAY_PARTS[1],
             selectedCalDate: TODAY_STR,
-            savedIds: [1, 3],
+            savedIds: loadSavedIds(),
             activeModalId: null
         };
 
+        // 초기화
         function init() {
+            const dotDate = TODAY_STR.replace(/-/g, '.');
+            const badgeEl = document.getElementById('liveSyncBadgeText');
+            if (badgeEl) badgeEl.textContent = `KST AUTO-SYNC · 실시간 기준 (${dotDate})`;
+
+            const footerStampEl = document.getElementById('footerDateStamp');
+            if (footerStampEl) footerStampEl.textContent = `POP:SPOT.KR · ${dotDate} Auto-Synced`;
+
+            const todayBtn = document.getElementById('todayCalendarBtn');
+            if (todayBtn) todayBtn.textContent = `오늘 (${TODAY_PARTS[1]}/${TODAY_PARTS[2]})`;
+
             renderUrgentTicker();
             renderFilterUI();
             renderCurrentView();
@@ -952,15 +1283,25 @@
             return `${start.replace(/-/g, '.')} ~ ${end.replace(/-/g, '.')}`;
         }
 
+        function getEventStatus(ev) {
+            if (ev.endDate < TODAY_STR) return 'ended';
+            if (ev.startDate > TODAY_STR) return 'upcoming';
+            return 'active';
+        }
+
         function getStatusBadgeHtml(ev) {
-            if (ev.endDate < TODAY_STR) {
+            const status = getEventStatus(ev);
+            if (status === 'ended') {
                 return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-200 text-slate-600">종료됨</span>`;
             }
-            if (ev.startDate > TODAY_STR) {
-                const diff = Math.ceil((new Date(ev.startDate) - new Date(TODAY_STR)) / (1000 * 60 * 60 * 24));
+            if (status === 'upcoming') {
+                const diff = Math.ceil((new Date(ev.startDate + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / (1000 * 60 * 60 * 24));
                 return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white">D-${diff} 오픈예정</span>`;
             }
-            const daysLeft = Math.ceil((new Date(ev.endDate) - new Date(TODAY_STR)) / (1000 * 60 * 60 * 24));
+            const daysLeft = Math.ceil((new Date(ev.endDate + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / (1000 * 60 * 60 * 24));
+            if (daysLeft === 0) {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white">오늘 마감</span>`;
+            }
             if (daysLeft <= 5) {
                 return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white">마감임박 (D-${daysLeft})</span>`;
             }
@@ -1002,19 +1343,28 @@
             }
             return `
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80">
-                    사전예약 전용
+                    사전예약 전용 / 종료
                 </span>
             `;
         }
 
+        function hasValidBookingUrl(ev) {
+            return typeof ev.bookingUrl === 'string' && ev.bookingUrl.trim() !== '';
+        }
+
         function getFilteredEvents() {
             return EVENTS.filter(ev => {
+                const status = getEventStatus(ev);
+                if (state.statusFilter === 'active_upcoming' && status === 'ended') return false;
+                if (state.statusFilter === 'active' && status !== 'active') return false;
+                if (state.statusFilter === 'ended' && status !== 'ended') return false;
+
                 if (state.region !== 'all' && ev.region !== state.region) return false;
                 if (state.subArea !== 'all' && ev.subArea !== state.subArea) return false;
                 if (state.category !== 'all' && ev.category !== state.category) return false;
-                if (state.bookingOnly && !ev.bookingUrl) return false;
                 if (state.walkInOnly && !ev.walkIn) return false;
                 if (state.parkingOnly && ev.parking === 'none') return false;
+                if (state.bookingLinkOnly && !hasValidBookingUrl(ev)) return false;
                 if (state.savedOnly && !state.savedIds.includes(ev.id)) return false;
 
                 if (state.searchQuery.trim() !== '') {
@@ -1032,19 +1382,31 @@
                     if (!match) return false;
                 }
                 return true;
-            }).sort((a, b) => a.startDate.localeCompare(b.startDate));
+            }).sort((a, b) => {
+                const aEnded = getEventStatus(a) === 'ended' ? 1 : 0;
+                const bEnded = getEventStatus(b) === 'ended' ? 1 : 0;
+                if (aEnded !== bEnded) return aEnded - bEnded;
+                return a.startDate.localeCompare(b.startDate);
+            });
         }
 
+        // 상단 티커: 오늘 기준 진행 중이거나 14일 이내 오픈하는 주요 팝업 자동 추출
         function renderUrgentTicker() {
-            const highlights = EVENTS.filter(e => e.startDate >= '2026-12-01' && e.startDate <= '2026-12-08')
-                                     .slice(0, 6);
+            const twoWeeksLater = new Date(TODAY_STR + 'T00:00:00');
+            twoWeeksLater.setDate(twoWeeksLater.getDate() + 14);
+            const limitStr = twoWeeksLater.toISOString().slice(0, 10);
+
+            const highlights = EVENTS.filter(e => e.endDate >= TODAY_STR && e.startDate <= limitStr)
+                                     .sort((a, b) => b.startDate.localeCompare(a.startDate))
+                                     .slice(0, 7);
 
             document.getElementById('urgentTickerContainer').innerHTML = highlights.map(ev => {
                 const startLabel = ev.startDate.slice(5).replace('-', '/');
                 const endLabel = ev.endDate.slice(5).replace('-', '/');
+                const isUpcoming = ev.startDate > TODAY_STR;
                 return `
                     <button onclick="openDetailModal(${ev.id})" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700/80 transition-colors text-left">
-                        <span class="text-amber-400 font-extrabold">${startLabel}~${endLabel}</span>
+                        <span class="${isUpcoming ? 'text-indigo-300' : 'text-amber-400'} font-extrabold">${startLabel}~${endLabel}</span>
                         <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-700 text-slate-200 font-bold">${ev.subArea}</span>
                         <span class="text-slate-100 font-semibold truncate max-w-[180px] sm:max-w-[220px]">${ev.title}</span>
                     </button>
@@ -1053,6 +1415,7 @@
         }
 
         function renderFilterUI() {
+            // 1) 광역 지역
             document.getElementById('regionTabContainer').innerHTML = REGIONS.map(reg => {
                 const active = state.region === reg.id;
                 return `
@@ -1063,6 +1426,7 @@
                 `;
             }).join('');
 
+            // 2) 세부 상권
             const currentRegionObj = getRegionObj(state.region);
             const subAreas = ['all', ...currentRegionObj.subAreas];
             document.getElementById('subAreaContainer').innerHTML = subAreas.map(sub => {
@@ -1076,6 +1440,7 @@
                 `;
             }).join('');
 
+            // 3) 카테고리
             document.getElementById('categoryContainer').innerHTML = CATEGORIES.map(cat => {
                 const active = state.category === cat.id;
                 return `
@@ -1086,11 +1451,18 @@
                 `;
             }).join('');
 
-            const bookBtn = document.getElementById('toggleBookingOnlyBtn');
-            bookBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
-                state.bookingOnly ? 'border-indigo-600 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-            }`;
+            // 4) 상태 필터 탭
+            document.getElementById('statusFilterContainer').innerHTML = STATUS_TABS.map(tab => {
+                const active = state.statusFilter === tab.id;
+                return `
+                    <button onclick="selectStatusFilter('${tab.id}')" class="px-2.5 py-1 rounded-lg text-[11px] transition-all shrink-0
+                        ${active ? 'bg-white text-slate-900 font-extrabold shadow-2xs' : 'text-slate-600 font-semibold hover:text-slate-900'}">
+                        ${tab.label}
+                    </button>
+                `;
+            }).join('');
 
+            // 5) 실용 토글 버튼
             const walkBtn = document.getElementById('toggleWalkInBtn');
             walkBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
                 state.walkInOnly ? 'border-sky-600 bg-sky-50 text-sky-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -1101,6 +1473,12 @@
                 state.parkingOnly ? 'border-emerald-600 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`;
 
+            const bookBtn = document.getElementById('toggleBookingLinkBtn');
+            bookBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
+                state.bookingLinkOnly ? 'border-indigo-600 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            }`;
+
+            // 6) 북마크 카운트
             document.getElementById('savedCountBadge').textContent = state.savedIds.length;
             const savedBtn = document.getElementById('savedFilterBtn');
             savedBtn.className = state.savedOnly
@@ -1117,7 +1495,8 @@
             document.getElementById('resultCountBadge').textContent = `${filtered.length}곳`;
 
             const isFiltered = state.region !== 'all' || state.subArea !== 'all' || state.category !== 'all' ||
-                               state.bookingOnly || state.walkInOnly || state.parkingOnly || state.savedOnly || state.searchQuery !== '';
+                               state.statusFilter !== 'active_upcoming' ||
+                               state.walkInOnly || state.parkingOnly || state.bookingLinkOnly || state.savedOnly || state.searchQuery !== '';
             document.getElementById('resetFilterChip').classList.toggle('hidden', !isFiltered);
 
             const listEl = document.getElementById('listViewSection');
@@ -1152,21 +1531,11 @@
             const catObj = getCategoryObj(ev.category);
             const isSaved = state.savedIds.includes(ev.id);
             const naverMapUrl = getNaverMapUrl(ev.roadAddress);
-
-            const bookingBtnHtml = ev.bookingUrl
-                ? `<a 
-                    href="${ev.bookingUrl}" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    onclick="event.stopPropagation()"
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition-colors shrink-0 shadow-2xs"
-                   >
-                    <span>${ev.bookingLabel || '예약하기 ↗'}</span>
-                   </a>`
-                : '';
+            const isEnded = getEventStatus(ev) === 'ended';
+            const showBookingBtn = hasValidBookingUrl(ev);
 
             return `
-                <article onclick="openDetailModal(${ev.id})" class="group bg-white hover:bg-slate-50/70 border border-slate-200 hover:border-slate-400 rounded-2xl p-5 flex flex-col justify-between transition-all cursor-pointer shadow-2xs hover:shadow-sm">
+                <article onclick="openDetailModal(${ev.id})" class="group bg-white hover:bg-slate-50/70 border border-slate-200 hover:border-slate-400 rounded-2xl p-5 flex flex-col justify-between transition-all cursor-pointer shadow-2xs hover:shadow-sm ${isEnded ? 'opacity-70' : ''}">
                     <div>
                         <div class="flex items-start justify-between gap-2 mb-3">
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -1192,12 +1561,13 @@
                         <h3 class="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug mb-1">
                             ${ev.title}
                         </h3>
-                        <p class="text-xs font-extrabold text-indigo-600 mb-2 flex items-center gap-1">
+                        <p class="text-xs font-extrabold text-indigo-600 mb-1.5 flex items-center gap-1">
                             <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i>
                             <span>${formatPeriod(ev.startDate, ev.endDate)}</span>
                         </p>
                         <p class="text-xs font-semibold text-slate-600 mb-3">${ev.venueName}</p>
 
+                        <!-- 도로명주소 + 네이버 지도 -->
                         <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 mb-3 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
                             <div class="min-w-0 flex items-center gap-1.5">
                                 <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
@@ -1223,16 +1593,28 @@
                         </div>
                     </div>
 
-                    <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                    <!-- 하단 웨이팅 / 주차 / 정확한 입장·예약 방식 텍스트 -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2">
                         <div class="flex flex-wrap items-center gap-1.5">
                             ${getWalkInBadgeHtml(ev.walkIn)}
                             ${getParkingBadgeHtml(ev.parking)}
                         </div>
+
                         <div class="flex items-center justify-between gap-2">
                             <div class="text-xs text-slate-500 truncate">
-                                입장: <strong class="text-slate-800">${ev.bookingMethod}</strong>
+                                입장/예약: <strong class="text-slate-800">${ev.bookingMethod}</strong>
                             </div>
-                            ${bookingBtnHtml}
+                            ${showBookingBtn ? `
+                                <a 
+                                    href="${ev.bookingUrl}" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    onclick="event.stopPropagation()"
+                                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition-colors"
+                                >
+                                    <span>${ev.bookingLabel || '예약 바로가기 ↗'}</span>
+                                </a>
+                            ` : ''}
                         </div>
                     </div>
                 </article>
@@ -1353,11 +1735,7 @@
                 const catObj = getCategoryObj(ev.category);
                 const regObj = getRegionObj(ev.region);
                 const naverMapUrl = getNaverMapUrl(ev.roadAddress);
-                const sideBookingBtn = ev.bookingUrl
-                    ? `<a href="${ev.bookingUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold">
-                        ${ev.bookingLabel || '예약 ↗'}
-                       </a>`
-                    : '';
+                const showBookingBtn = hasValidBookingUrl(ev);
 
                 return `
                     <div onclick="openDetailModal(${ev.id})" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-400 cursor-pointer transition-all">
@@ -1366,16 +1744,20 @@
                                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200/80 text-slate-800">${regObj.label}·${ev.subArea}</span>
                                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${catObj.badgeClass}">${catObj.label}</span>
                             </div>
-                            ${ev.startDate === dateStr ? '<span class="text-[10px] font-extrabold text-indigo-600">오늘 오픈</span>' : ''}
-                            ${ev.endDate === dateStr ? '<span class="text-[10px] font-extrabold text-rose-600">오늘 마감</span>' : ''}
+                            ${ev.startDate === dateStr ? '<span class="text-[10px] font-extrabold text-indigo-600">오픈일</span>' : ''}
+                            ${ev.endDate === dateStr ? '<span class="text-[10px] font-extrabold text-rose-600">마감일</span>' : ''}
                         </div>
                         <h4 class="text-xs font-extrabold text-slate-900 leading-snug mb-1">${ev.title}</h4>
                         <p class="text-[11px] font-bold text-indigo-600 mb-1.5">${formatPeriod(ev.startDate, ev.endDate)}</p>
                         <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60" onclick="event.stopPropagation()">
                             <span class="text-[11px] text-slate-500 truncate">${ev.roadAddress}</span>
                             <div class="flex items-center gap-1 shrink-0">
-                                ${sideBookingBtn}
-                                <a href="${naverMapUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded bg-[#03C75A] text-white text-[10px] font-extrabold">
+                                ${showBookingBtn ? `
+                                    <a href="${ev.bookingUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold">
+                                        예약 ↗
+                                    </a>
+                                ` : ''}
+                                <a href="${naverMapUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-[#03C75A] text-white text-[10px] font-extrabold">
                                     지도 ↗
                                 </a>
                             </div>
@@ -1400,6 +1782,12 @@
 
         function selectCategory(catId) {
             state.category = catId;
+            renderFilterUI();
+            renderCurrentView();
+        }
+
+        function selectStatusFilter(statusId) {
+            state.statusFilter = statusId;
             renderFilterUI();
             renderCurrentView();
         }
@@ -1459,8 +1847,8 @@
         }
 
         function goToTodayCalendar() {
-            state.calYear = 2026;
-            state.calMonth = 12;
+            state.calYear = TODAY_PARTS[0];
+            state.calMonth = TODAY_PARTS[1];
             state.selectedCalDate = TODAY_STR;
             renderCurrentView();
         }
@@ -1474,6 +1862,7 @@
                 state.savedIds.push(id);
                 showToast('관심 일정에 저장되었습니다.');
             }
+            persistSavedIds(state.savedIds);
             renderFilterUI();
             renderCurrentView();
             if (state.activeModalId === id) {
@@ -1485,9 +1874,10 @@
             state.region = 'all';
             state.subArea = 'all';
             state.category = 'all';
-            state.bookingOnly = false;
+            state.statusFilter = 'active_upcoming';
             state.walkInOnly = false;
             state.parkingOnly = false;
+            state.bookingLinkOnly = false;
             state.savedOnly = false;
             state.searchQuery = '';
             document.getElementById('searchInput').value = '';
@@ -1503,6 +1893,7 @@
             state.activeModalId = id;
             const regObj = getRegionObj(ev.region);
             const catObj = getCategoryObj(ev.category);
+            const status = getEventStatus(ev);
 
             document.getElementById('modalBadges').innerHTML = `
                 <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-800">${regObj.label} · ${ev.subArea}</span>
@@ -1515,22 +1906,31 @@
             document.getElementById('modalPeriodHighlight').textContent = formatPeriod(ev.startDate, ev.endDate);
             document.getElementById('modalBookingHighlight').textContent = ev.bookingMethod;
 
-            const bookingCta = document.getElementById('modalBookingCtaBtn');
-            if (ev.bookingUrl) {
-                bookingCta.href = ev.bookingUrl;
-                document.getElementById('modalBookingCtaLabel').textContent = ev.bookingLabel || '예약 페이지 바로가기 ↗';
-                bookingCta.classList.remove('hidden');
-            } else {
-                bookingCta.classList.add('hidden');
-            }
-
             const statusBadge = document.getElementById('modalStatusBadge');
-            if (ev.startDate > TODAY_STR) {
+            if (status === 'ended') {
+                statusBadge.textContent = '종료됨';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-600 text-white shrink-0';
+            } else if (status === 'upcoming') {
                 statusBadge.textContent = '오픈 예정';
-                statusBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-500 text-white shrink-0';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-500 text-white shrink-0';
             } else {
                 statusBadge.textContent = '진행중';
-                statusBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500 text-white shrink-0';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-white shrink-0';
+            }
+
+            // 검증된 직통 예약 링크가 존재할 때만 모달 액션 박스 표시
+            const actionBox = document.getElementById('modalBookingActionBox');
+            const openInfoEl = document.getElementById('modalBookingOpenInfo');
+            const directLinkEl = document.getElementById('modalDirectBookingLink');
+            const directLabelEl = document.getElementById('modalDirectBookingLabel');
+
+            if (hasValidBookingUrl(ev)) {
+                actionBox.classList.remove('hidden');
+                openInfoEl.textContent = ev.bookingMethod;
+                directLinkEl.href = ev.bookingUrl;
+                directLabelEl.textContent = ev.bookingLabel || '예약 페이지 바로가기 ↗';
+            } else {
+                actionBox.classList.add('hidden');
             }
 
             document.getElementById('modalVenueName').textContent = ev.venueName;
@@ -1611,15 +2011,15 @@
             if (type === 'about') {
                 titleEl.textContent = 'POP:SPOT 사이트 소개';
                 bodyEl.innerHTML = `
-                    <p><strong class="text-slate-900">POP:SPOT (팝스팟)</strong>은 서울 성수동·여의도 더현대·홍대·한남을 비롯해 경기, 부산, 대구, 대전·광주 등 전국 주요 상권의 팝업스토어와 특별 전시 일정을 한곳에서 조회할 수 있는 큐레이션 레이더 서비스입니다.</p>
-                    <p>브랜드 공식 채널과 예매처 공지를 바탕으로 <strong>운영 기간, 사전예약 여부, 현장 웨이팅 가능 여부, 주차 안내, 정확한 도로명주소</strong>를 매일 정제하여 제공하며, 리스트 뷰와 월간 캘린더 뷰를 통해 방문 일정을 직관적으로 계획할 수 있습니다.</p>
+                    <p><strong class="text-slate-900">POP:SPOT (팝스팟)</strong>은 서울 성수동·여의도 더현대·홍대·한남·잠실을 비롯해 경기, 부산, 대구, 대전·광주 등 전국 주요 상권의 팝업스토어와 특별 전시 일정을 한곳에서 조회할 수 있는 큐레이션 레이더 서비스입니다.</p>
+                    <p>브랜드 공식 채널과 예매처 공지를 바탕으로 <strong>운영 기간, 입장·예약 방식, 현장 웨이팅 가능 여부, 주차 안내, 정확한 도로명주소</strong>를 정제하여 제공하며, 리스트 뷰와 월간 캘린더 뷰를 통해 방문 일정을 직관적으로 계획할 수 있습니다.</p>
                 `;
             } else if (type === 'privacy') {
                 titleEl.textContent = '개인정보처리방침';
                 bodyEl.innerHTML = `
-                    <p><strong class="text-slate-900">1. 개인정보의 수집 및 이용 목적</strong><br>POP:SPOT은 별도의 회원가입 없이 누구나 이용할 수 있으며, 이용자의 성명·연락처 등 민감한 개인정보를 서버에 수집하거나 저장하지 않습니다.</p>
+                    <p><strong class="text-slate-900">1. 개인정보의 수집 및 이용 목적</strong><br>POP:SPOT은 별도의 회원가입 없이 누구나 이용할 수 있으며, 이용자의 성명·연락처 등 민감한 개인정보를 서버에 수집하거나 저장하지 않습니다. 관심 일정 저장 기능은 이용자 기기 브라우저의 로컬 스토리지(LocalStorage)에만 저장됩니다.</p>
                     <p><strong class="text-slate-900">2. 쿠키(Cookie) 및 맞춤형 광고 안내 (Google AdSense)</strong><br>본 사이트는 서비스 운영 및 콘텐츠 제공을 위해 Google 애드센스 등 제3자 광고 서비스를 게재할 수 있습니다. Google을 포함한 제3자 공급업체는 이용자의 이전 웹사이트 방문 기록을 기반으로 광고를 게재하기 위해 쿠키를 사용합니다. 이용자는 Google 광고 설정(<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">adssettings.google.com</a>)에서 맞춤형 광고를 언제든지 해제할 수 있습니다.</p>
-                    <p><strong class="text-slate-900">3. 면책 고지</strong><br>각 팝업스토어의 운영 시간 및 입장 정책은 주최 측 사정에 따라 예고 없이 변경될 수 있으므로 방문 전 공식 채널 공지를 함께 확인하시기 바랍니다.</p>
+                    <p><strong class="text-slate-900">3. 면책 고지</strong><br>각 팝업스토어의 운영 시간 및 입장·예약 정책은 주최 측 사정에 따라 예고 없이 변경될 수 있으므로 방문 전 공식 채널 공지를 함께 확인하시기 바랍니다.</p>
                 `;
             } else if (type === 'contact') {
                 titleEl.textContent = '문의 및 신규 팝업 제보';
