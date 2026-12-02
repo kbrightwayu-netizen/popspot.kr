@@ -29,9 +29,9 @@
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Pretendard & Inter Font -->
+    <!-- Pretendard & Editorial Serif (Playfair Display) -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -40,6 +40,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        editorial: ['Playfair Display', 'Georgia', 'serif'],
                     }
                 }
             }
@@ -53,482 +54,539 @@
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* 연말 크리스마스 눈꽃 + 체크 격자 텍스처 배경 (외부 이미지 없음) */
-        .holiday-bg-pattern {
-            background-color: #FDF8F3;
+        /* 연말 크리스마스 에디토리얼 페이퍼 텍스처 배경 */
+        .holiday-paper-bg {
+            background-color: #FAF5EE;
             background-image:
-                radial-gradient(rgba(190, 18, 60, 0.06) 1.5px, transparent 1.5px),
-                radial-gradient(rgba(6, 78, 59, 0.06) 1.5px, transparent 1.5px),
-                linear-gradient(to right, rgba(217, 119, 6, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(217, 119, 6, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px, 40px 40px, 80px 80px, 80px 80px;
-            background-position: 0 0, 20px 20px, 0 0, 0 0;
+                radial-gradient(rgba(159, 18, 57, 0.055) 1px, transparent 1px),
+                radial-gradient(rgba(6, 78, 59, 0.055) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
         }
         /* 크리스마스 캔디케인 사선 스트라이프 바 */
         .candy-cane-bar {
             background: repeating-linear-gradient(
                 -45deg,
                 #BE123C,
-                #BE123C 12px,
-                #FFFBEB 12px,
-                #FFFBEB 24px,
-                #065F46 24px,
-                #065F46 36px,
-                #FFFBEB 36px,
-                #FFFBEB 48px
+                #BE123C 10px,
+                #FFFBEB 10px,
+                #FFFBEB 20px,
+                #065F46 20px,
+                #065F46 30px,
+                #FFFBEB 30px,
+                #FFFBEB 40px
             );
         }
-        /* 은은하게 흔들리는 크리스마스 오너먼트 & 트리 애니메이션 */
-        @keyframes swingOrnament {
-            0%, 100% { transform: rotate(-4deg); }
-            50% { transform: rotate(4deg); }
+        /* 실제 입장권 티켓 펀칭 노치 효과 */
+        .ticket-divider {
+            position: relative;
         }
-        .animate-swing {
-            transform-origin: top center;
-            animation: swingOrnament 3.2s ease-in-out infinite;
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background-color: #FAF5EE;
+            border: 1px solid rgba(190, 18, 60, 0.22);
+            transform: translateY(-50%);
+            z-index: 5;
         }
-        @keyframes twinkleStar {
-            0%, 100% { opacity: 0.35; transform: scale(0.95); }
-            50% { opacity: 1; transform: scale(1.12); }
-        }
-        .animate-twinkle {
-            animation: twinkleStar 2.4s ease-in-out infinite;
-        }
+        .ticket-divider::before { left: -21px; }
+        .ticket-divider::after { right: -21px; }
+
         /* 순수 CSS 낙하 눈송이 레이어 */
         @keyframes snowFall {
             0% { transform: translateY(-10vh) translateX(0); }
-            50% { transform: translateY(50vh) translateX(12px); }
-            100% { transform: translateY(110vh) translateX(-8px); }
+            50% { transform: translateY(50vh) translateX(10px); }
+            100% { transform: translateY(110vh) translateX(-6px); }
         }
         .snowflake-item {
             position: fixed;
             top: -5vh;
-            color: rgba(225, 29, 72, 0.22);
+            color: rgba(190, 18, 60, 0.2);
             pointer-events: none;
             z-index: 40;
             user-select: none;
             animation: snowFall linear infinite;
         }
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.4; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .animate-twinkle { animation: twinkleStar 2.5s ease-in-out infinite; }
     </style>
 </head>
-<body class="holiday-bg-pattern text-[#1E1B18] antialiased selection:bg-rose-700 selection:text-white">
+<body class="holiday-paper-bg text-[#1C1917] antialiased selection:bg-rose-800 selection:text-white">
 
-    <!-- 순수 CSS 홀리데이 눈꽃 파티클 (외부 리소스 없음) -->
+    <!-- 순수 CSS 홀리데이 눈꽃 파티클 -->
     <div aria-hidden="true">
-        <span class="snowflake-item text-sm" style="left: 6%; animation-duration: 14s; animation-delay: 0s;">❄</span>
-        <span class="snowflake-item text-xs text-amber-500/30" style="left: 19%; animation-duration: 18s; animation-delay: 3s;">✦</span>
-        <span class="snowflake-item text-base" style="left: 34%; animation-duration: 16s; animation-delay: 6s;">❅</span>
-        <span class="snowflake-item text-xs text-emerald-700/25" style="left: 52%; animation-duration: 20s; animation-delay: 1.5s;">❄</span>
-        <span class="snowflake-item text-sm text-amber-500/35" style="left: 68%; animation-duration: 15s; animation-delay: 4.5s;">✦</span>
-        <span class="snowflake-item text-base" style="left: 83%; animation-duration: 17s; animation-delay: 2s;">❆</span>
-        <span class="snowflake-item text-xs" style="left: 94%; animation-duration: 19s; animation-delay: 7s;">❄</span>
+        <span class="snowflake-item text-sm" style="left: 5%; animation-duration: 15s; animation-delay: 0s;">❄</span>
+        <span class="snowflake-item text-xs text-amber-600/30" style="left: 22%; animation-duration: 19s; animation-delay: 2.5s;">✦</span>
+        <span class="snowflake-item text-base" style="left: 41%; animation-duration: 16s; animation-delay: 5s;">❅</span>
+        <span class="snowflake-item text-xs text-emerald-800/25" style="left: 63%; animation-duration: 21s; animation-delay: 1s;">❄</span>
+        <span class="snowflake-item text-sm text-amber-600/35" style="left: 81%; animation-duration: 17s; animation-delay: 4s;">✦</span>
+        <span class="snowflake-item text-xs" style="left: 95%; animation-duration: 18s; animation-delay: 6.5s;">❆</span>
     </div>
 
-    <!-- ==================== 1. 상단 네비게이션 헤더 (크리스마스 에디션) ==================== -->
-    <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-md border-b-2 border-rose-200/80 shadow-xs">
-        <!-- 최상단 캔디케인 홀리데이 리본 라인 -->
-        <div class="h-1.5 w-full candy-cane-bar"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-5">
-            <!-- 브랜드 로고 (클릭 시 새로고침) -->
-            <div class="flex items-center gap-2.5 shrink-0 cursor-pointer group" onclick="window.location.reload()" title="페이지 새로고침">
-                <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-[#BE123C] via-[#9F1239] to-[#064E3B] flex items-center justify-center text-amber-200 font-black text-base tracking-tighter shadow-sm border-2 border-amber-300/70 group-hover:scale-105 transition-transform">
-                    P:S
-                    <!-- 순수 SVG 산타 별빛 배지 -->
-                    <svg class="w-4 h-4 text-amber-400 absolute -top-2 -right-2 drop-shadow-xs animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+    <!-- 최상단 캔디케인 홀리데이 리본 & 라이브 티커 바 (매거진 헤더) -->
+    <div class="h-1.5 w-full candy-cane-bar"></div>
+    <div class="bg-[#3B0712] text-amber-50 border-b border-amber-400/25">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 overflow-x-auto no-scrollbar">
+                <span class="shrink-0 font-editorial italic font-bold text-amber-300 text-xs tracking-wider px-2 py-0.5 border border-amber-300/40 rounded">
+                    Issue No.12 · Holiday Dispatch
+                </span>
+                <div id="urgentTickerContainer" class="flex items-center gap-2 text-xs shrink-0">
+                    <!-- JS 동적 렌더링 -->
+                </div>
+            </div>
+            <div class="hidden xl:flex items-center gap-2 shrink-0 text-[11px] font-bold text-amber-200/90">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="liveSyncBadgeText">KST AUTO-SYNC</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 에디토리얼 2단 비대칭 워크스페이스 ==================== -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- ==================== [좌측 고정 사이드바: 홀리데이 컨시어지 인덱스 (4컬럼)] ==================== -->
+            <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-6 space-y-4">
+                
+                <!-- 1. 매거진 마스트헤드(제호) & 크리스마스 트리 아트워크 카드 -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#881337] via-[#7F1D1D] to-[#064E3B] text-white p-5 shadow-sm border border-amber-300/35">
+                    <!-- 우측 하단 미니 크리스마스 트리 SVG -->
+                    <svg class="absolute -right-3 -bottom-2 w-28 h-28 pointer-events-none opacity-90" viewBox="0 0 140 140" fill="none">
+                        <polygon points="70,16 42,54 56,54 34,86 50,86 26,118 114,118 90,86 106,86 84,54 98,54" fill="#065F46" stroke="#6EE7B7" stroke-width="1" stroke-opacity="0.4"/>
+                        <rect x="63" y="118" width="14" height="16" rx="2" fill="#78350F"/>
+                        <path d="M70 6l2.8 6 6.6 1-4.8 4.6 1.1 6.6L70 21l-5.7 3.2 1.1-6.6-4.8-4.6 6.6-1L70 6z" fill="#FBBF24"/>
+                        <circle cx="62" cy="48" r="3" fill="#FB7185"/>
+                        <circle cx="78" cy="68" r="3.5" fill="#FBBF24"/>
+                        <circle cx="56" cy="96" r="3.5" fill="#FFFBEB"/>
+                        <circle cx="84" cy="102" r="3.5" fill="#FB7185"/>
                     </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-black text-lg sm:text-xl tracking-tight text-slate-900">POP<span class="text-rose-700">:</span>SPOT</span>
-                        <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-red-700 text-amber-100 border border-amber-300/50 shadow-2xs">MERRY 2026</span>
+
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <!-- 로고 클릭 시 새로고침 -->
+                            <div onclick="window.location.reload()" title="페이지 새로고침" class="cursor-pointer group inline-flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-amber-300 text-rose-950 font-black text-sm flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                                    P:S
+                                </div>
+                                <div>
+                                    <span class="font-black text-xl tracking-tight text-white block leading-none">POP<span class="text-amber-300">:</span>SPOT</span>
+                                    <span class="font-editorial italic text-[11px] text-amber-200/90">Winter &amp; Holiday Archive</span>
+                                </div>
+                            </div>
+
+                            <button 
+                                id="savedFilterBtn"
+                                onclick="toggleSavedOnly()"
+                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all"
+                                title="저장한 찜 코스만 보기"
+                            >
+                                <i data-lucide="gift" class="w-3.5 h-3.5 text-amber-300"></i>
+                                <span>찜</span>
+                                <span id="savedCountBadge" class="px-1.5 rounded-full bg-amber-300 text-rose-950 font-black">2</span>
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-rose-100/90 leading-relaxed pr-16">
+                            전국 크리스마스·연말 팝업스토어와 특별전의 <strong>사전예약 · 현장 웨이팅 · 주차 혜택</strong>을 한 권의 티켓북처럼 정리했습니다.
+                        </p>
+
+                        <!-- 원클릭 추천 연말 코스 -->
+                        <div class="mt-3.5 pt-3 border-t border-white/15 flex flex-wrap gap-1.5">
+                            <button onclick="selectSubArea('여의도(더현대)')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black transition-colors">
+                                🎅 더현대 크리스마스
+                            </button>
+                            <button onclick="selectSubArea('성수')" class="px-2.5 py-1 rounded-lg bg-emerald-950/75 hover:bg-emerald-950 text-amber-100 border border-amber-300/35 text-[11px] font-bold transition-colors">
+                                🎄 성수 연무장길
+                            </button>
+                        </div>
                     </div>
-                    <p class="text-[11px] text-rose-900/70 font-semibold hidden md:block leading-none mt-0.5">전국 크리스마스 · 연말 팝업스토어 & 전시 레이더</p>
-                </div>
-            </div>
-
-            <!-- 실시간 통합 검색바 -->
-            <div class="flex-1 max-w-md relative">
-                <i data-lucide="search" class="w-4 h-4 text-rose-700/70 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input 
-                    type="text" 
-                    id="searchInput"
-                    placeholder="크리스마스 빌리지, 성수, 더현대, 연무장길 검색..." 
-                    class="w-full pl-10 pr-8 py-2 bg-rose-50/70 hover:bg-rose-50 focus:bg-white border border-rose-200/80 focus:border-rose-700 rounded-2xl text-sm transition-all outline-none"
-                    oninput="handleSearch(this.value)"
-                >
-                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
-                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                </button>
-            </div>
-
-            <!-- 우측 자동 동기화 배지 및 관심 일정 버튼 -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <div class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-emerald-950 text-amber-200 border border-amber-400/30 text-[11px] font-extrabold select-none shadow-2xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
-                    <span id="liveSyncBadgeText">KST AUTO-SYNC · 실시간 기준</span>
                 </div>
 
-                <button 
-                    id="savedFilterBtn"
-                    onclick="toggleSavedOnly()"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold border-2 border-rose-200 bg-white text-rose-900 hover:bg-rose-50 transition-all shadow-2xs"
-                    title="저장한 관심 일정만 보기"
-                >
-                    <i data-lucide="gift" class="w-3.5 h-3.5 text-rose-600"></i>
-                    <span class="hidden sm:inline">찜한 코스</span>
-                    <span id="savedCountBadge" class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[11px] font-extrabold">2</span>
-                </button>
-            </div>
-        </div>
-    </header>
+                <!-- 2. 컨시어지 검색 & 다중 필터 인덱스 패널 -->
+                <div class="bg-[#FFFDF9] rounded-2xl border border-stone-300/80 p-4 space-y-4 shadow-2xs">
+                    <!-- 통합 검색 -->
+                    <div>
+                        <label class="text-[10px] font-black uppercase tracking-widest text-rose-900/70 block mb-1.5">01 · SEARCH ARCHIVE</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-rose-800/70 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input 
+                                type="text" 
+                                id="searchInput"
+                                placeholder="팝업명, 브랜드, 성수, 더현대 검색..." 
+                                class="w-full pl-9 pr-8 py-2 bg-[#F6F1E9] focus:bg-white border border-stone-300/80 focus:border-rose-800 rounded-xl text-xs font-medium transition-all outline-none"
+                                oninput="handleSearch(this.value)"
+                            >
+                            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
 
-    <!-- ==================== 2. 홀리데이 오픈 & 마감 레이더 티커 (크림슨 · 골드) ==================== -->
-    <div class="bg-gradient-to-r from-[#4C0519] via-[#7F1D1D] to-[#064E3B] text-white border-b border-amber-400/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3 overflow-x-auto no-scrollbar">
-            <div class="flex items-center gap-1.5 shrink-0 bg-amber-400 text-slate-950 px-2.5 py-1 rounded-full text-[11px] font-black shadow-2xs">
-                <span>🎄 HOLIDAY LIVE</span>
-            </div>
-            <div id="urgentTickerContainer" class="flex items-center gap-2.5 text-xs shrink-0">
-                <!-- JS 동적 렌더링 -->
-            </div>
+                    <!-- 광역 지역 -->
+                    <div class="pt-3 border-t border-dashed border-stone-300">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-rose-900/70">02 · REGION</span>
+                            <button onclick="resetAllFilters()" id="resetFilterChip" class="hidden text-[11px] font-extrabold text-rose-700 hover:underline">
+                                초기화 ↺
+                            </button>
+                        </div>
+                        <div id="regionTabContainer" class="flex flex-wrap gap-1.5">
+                            <!-- JS 렌더링 -->
+                        </div>
+                    </div>
+
+                    <!-- 세부 상권 -->
+                    <div class="pt-3 border-t border-dashed border-stone-300">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-rose-900/70 block mb-2">03 · DISTRICT &amp; SPOT</span>
+                        <div id="subAreaContainer" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1">
+                            <!-- JS 렌더링 -->
+                        </div>
+                    </div>
+
+                    <!-- 카테고리 -->
+                    <div class="pt-3 border-t border-dashed border-stone-300">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-rose-900/70 block mb-2">04 · CATEGORY</span>
+                        <div id="categoryContainer" class="flex flex-wrap gap-1.5">
+                            <!-- JS 렌더링 -->
+                        </div>
+                    </div>
+
+                    <!-- 실용 조건 퀵 체크 -->
+                    <div class="pt-3 border-t border-dashed border-stone-300 space-y-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-rose-900/70 block mb-1.5">05 · VISIT CONDITION</span>
+                        <button id="toggleWalkInBtn" onclick="toggleQuickFilter('walkInOnly')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition-all">
+                            <span class="flex items-center gap-2"><i data-lucide="footprints" class="w-3.5 h-3.5 text-stone-400"></i>현장 웨이팅 가능만</span>
+                            <span class="text-[10px] font-black uppercase">Filter</span>
+                        </button>
+                        <button id="toggleParkingBtn" onclick="toggleQuickFilter('parkingOnly')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition-all">
+                            <span class="flex items-center gap-2"><i data-lucide="car" class="w-3.5 h-3.5 text-stone-400"></i>주차 가능만</span>
+                            <span class="text-[10px] font-black uppercase">Filter</span>
+                        </button>
+                        <button id="toggleBookingLinkBtn" onclick="toggleQuickFilter('bookingLinkOnly')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition-all">
+                            <span class="flex items-center gap-2"><i data-lucide="external-link" class="w-3.5 h-3.5 text-stone-400"></i>예약/공식안내 링크 있음</span>
+                            <span class="text-[10px] font-black uppercase">Filter</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ==================== [우측 메인 에디토리얼 보드 (8~9컬럼)] ==================== -->
+            <main class="lg:col-span-8 xl:col-span-9 min-w-0">
+
+                <!-- 에디토리얼 헤드라인 & 컨트롤 툴바 -->
+                <div class="bg-[#FFFDF9] rounded-2xl border border-stone-300/80 px-5 py-4 mb-6 shadow-2xs">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3.5 border-b border-stone-200">
+                        <div>
+                            <div class="flex items-center gap-2 text-[11px] font-extrabold text-rose-800 uppercase tracking-wider mb-1">
+                                <span>CURATED HOLIDAY POP-UP DIRECTORY</span>
+                                <span>•</span>
+                                <span id="resultCountBadge" class="px-2 py-0.2 rounded bg-rose-100 text-rose-900">0곳</span>
+                            </div>
+                            <h1 id="boardHeading" class="text-xl sm:text-2xl font-black tracking-tight text-stone-900">
+                                전국 전체 팝업·전시 레이더
+                            </h1>
+                        </div>
+
+                        <!-- 뷰 전환 스위처 -->
+                        <div class="flex items-center bg-[#EFEAE1] p-1 rounded-xl shrink-0 self-start md:self-auto">
+                            <button id="btnViewList" onclick="switchView('list')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-stone-900 shadow-2xs transition-all">
+                                <i data-lucide="ticket" class="w-3.5 h-3.5 text-rose-700"></i>
+                                <span>티켓북 리스트</span>
+                            </button>
+                            <button id="btnViewCalendar" onclick="switchView('calendar')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition-all">
+                                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                                <span>월간 캘린더</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 운영 상태 탭 바 -->
+                    <div class="pt-3 flex flex-wrap items-center justify-between gap-2">
+                        <div id="statusFilterContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                            <!-- JS 렌더링 -->
+                        </div>
+                        <span class="text-[11px] text-stone-500 font-medium hidden sm:inline">
+                            티켓을 클릭하면 상세 운영 시간과 방문 팁이 열립니다
+                        </span>
+                    </div>
+                </div>
+
+                <!-- [뷰 1] 티켓북 에디토리얼 리스트 (진행중 / 오픈예정 섹션 분리) -->
+                <div id="listViewSection" class="space-y-10 fade-in">
+                    <!-- JS 동적 렌더링 -->
+                </div>
+
+                <!-- [뷰 2] 캘린더로 보기 -->
+                <div id="calendarViewSection" class="hidden space-y-5 fade-in">
+                    <div class="bg-[#FFFDF9] rounded-2xl border border-stone-300/80 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-2xs">
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-700 transition-colors" title="이전 달">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <span id="calendarMonthLabel" class="text-base font-black text-stone-900 px-2 min-w-[110px] text-center">2026년 12월</span>
+                            <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-100 text-stone-700 transition-colors" title="다음 달">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                            <button id="todayCalendarBtn" onclick="goToTodayCalendar()" class="ml-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-800 transition-colors">
+                                오늘
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-stone-600">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-500"></span>패션/뷰티</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>주류·미식</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-pink-500"></span>캐릭터/굿즈</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-violet-600"></span>전시/페스티벌</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+                        <div class="xl:col-span-8 bg-[#FFFDF9] rounded-2xl border border-stone-300/80 shadow-2xs overflow-hidden">
+                            <div class="grid grid-cols-7 border-b border-stone-200 bg-[#F6F1E9] text-center py-2.5">
+                                <div class="text-xs font-extrabold text-rose-600">일</div>
+                                <div class="text-xs font-bold text-stone-600">월</div>
+                                <div class="text-xs font-bold text-stone-600">화</div>
+                                <div class="text-xs font-bold text-stone-600">수</div>
+                                <div class="text-xs font-bold text-stone-600">목</div>
+                                <div class="text-xs font-bold text-stone-600">금</div>
+                                <div class="text-xs font-extrabold text-emerald-700">토</div>
+                            </div>
+                            <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-stone-200/70">
+                                <!-- JS 렌더링 -->
+                            </div>
+                        </div>
+
+                        <aside class="xl:col-span-4 bg-[#FFFDF9] rounded-2xl border border-stone-300/80 p-5 shadow-2xs sticky top-6">
+                            <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-dashed border-stone-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-rose-700"></span>
+                                    <h2 id="selectedDateHeading" class="text-sm sm:text-base font-black text-stone-900">오늘 운영 일정</h2>
+                                </div>
+                                <span id="selectedDateEventCount" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-50 text-rose-800">0곳 운영</span>
+                            </div>
+
+                            <div id="selectedDateEventList" class="space-y-3 max-h-[560px] overflow-y-auto pr-0.5">
+                                <!-- JS 렌더링 -->
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <!-- 결과 없음 안내 -->
+                <div id="emptyStateBox" class="hidden bg-[#FFFDF9] rounded-2xl border border-stone-300/80 p-14 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 flex items-center justify-center mx-auto mb-3 text-rose-700">
+                        <i data-lucide="map-pin-off" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-base font-extrabold text-stone-900 mb-1">선택한 조건에 맞는 팝업·전시가 없습니다</h3>
+                    <p class="text-xs text-stone-500 mb-4">좌측 컨시어지 필터의 지역, 상권, 방문 조건을 조정해 보세요.</p>
+                    <button onclick="resetAllFilters()" class="px-4 py-2 bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold rounded-xl transition-colors">
+                        전체 필터 초기화
+                    </button>
+                </div>
+
+                <!-- ==================== 에디토리얼 필드 노트 (방문 실전 가이드) ==================== -->
+                <section class="mt-12 bg-[#FFFDF9] rounded-2xl border border-stone-300/80 p-6 sm:p-7 shadow-2xs">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-5 border-b border-dashed border-stone-300">
+                        <div>
+                            <span class="font-editorial italic text-xs font-bold text-rose-800">Field Notes · Holiday Edition</span>
+                            <h2 class="text-base sm:text-lg font-black text-stone-900 mt-0.5">전국 주요 상권 팝업스토어 방문 전 실전 체크리스트</h2>
+                        </div>
+                        <span class="text-[11px] text-stone-500">헛걸음 없는 연말 팝업 투어를 위한 3가지 기준</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs leading-relaxed">
+                        <div class="space-y-1.5">
+                            <div class="font-editorial italic text-lg font-black text-rose-800">01.</div>
+                            <h3 class="font-extrabold text-stone-900">사전예약 vs 현장 워크인 구분</h3>
+                            <p class="text-stone-600">
+                                인기 IP 캐릭터나 아이돌·하이엔드 뷰티 팝업은 브랜드 공식 앱, 네이버 예약, 카카오톡 예약하기, 공식 예매처를 통해 회차별 사전예약을 우선 진행합니다. 사전예약 마감 후에도 오픈 직후 현장 태블릿 웨이팅 물량이 별도로 열리는 곳이 많습니다.
+                            </p>
+                        </div>
+                        <div class="space-y-1.5 md:border-l md:border-dashed md:border-stone-300 md:pl-5">
+                            <div class="font-editorial italic text-lg font-black text-emerald-800">02.</div>
+                            <h3 class="font-extrabold text-stone-900">성수동 · 연무장길 도보 동선 짜기</h3>
+                            <p class="text-stone-600">
+                                성수 상권은 연무장길과 성수이로7가길 일대에 팝업 공간이 밀집해 있어 반경 500m 안에서 하루 3~4곳을 연속으로 둘러보기 좋습니다. 단독 건물 팝업은 대부분 전용 주차장이 없으므로 성수역·서울숲역 대중교통 이용을 권장합니다.
+                            </p>
+                        </div>
+                        <div class="space-y-1.5 md:border-l md:border-dashed md:border-stone-300 md:pl-5">
+                            <div class="font-editorial italic text-lg font-black text-amber-700">03.</div>
+                            <h3 class="font-extrabold text-stone-900">백화점·복합몰 아트리움 팝업 활용</h3>
+                            <p class="text-stone-600">
+                                더현대 서울, 스타필드 수원, 신세계 센텀시티, 더현대 대구, 대구신세계 등 대형 유통시설 내 팝업은 날씨 영향을 받지 않고 지하주차장 무료 지원 혜택을 받을 수 있습니다. 주말 정오 이후에는 현장 QR 대기가 조기 마감될 수 있습니다.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 푸터 -->
+                <footer class="mt-8 pt-5 border-t border-stone-300/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-stone-500">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-900 text-amber-200 font-bold text-[10px]">KST AUTO-SYNC</span>
+                        <span class="font-bold text-stone-800">POP:SPOT Korea</span>
+                        <span id="footerDateStamp" class="text-[11px] text-stone-400">· POP:SPOT.KR</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-stone-600">
+                        <button onclick="openInfoModal('about')" class="hover:text-rose-800 underline-offset-4 hover:underline">사이트 소개</button>
+                        <span class="text-stone-300">|</span>
+                        <button onclick="openInfoModal('privacy')" class="hover:text-rose-800 underline-offset-4 hover:underline">개인정보처리방침</button>
+                        <span class="text-stone-300">|</span>
+                        <button onclick="openInfoModal('contact')" class="hover:text-rose-800 underline-offset-4 hover:underline">문의 및 제보</button>
+                    </div>
+                </footer>
+            </main>
         </div>
     </div>
 
-    <!-- ==================== 2-2. 크리스마스 & 연말 페스티벌 쇼케이스 히어로 배너 (순수 SVG 일러스트) ==================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#881337] via-[#9F1239] to-[#064E3B] text-white p-6 sm:p-8 shadow-md border-2 border-amber-300/40">
-            <!-- 상단 매달린 크리스마스 오너먼트 SVG 장식 -->
-            <svg class="hidden sm:block absolute top-0 right-64 w-32 h-24 pointer-events-none animate-swing" viewBox="0 0 120 90" fill="none">
-                <line x1="30" y1="0" x2="30" y2="38" stroke="#FCD34D" stroke-width="1.5"/>
-                <circle cx="30" cy="52" r="14" fill="#F59E0B" fill-opacity="0.9" stroke="#FEF3C7" stroke-width="1.5"/>
-                <circle cx="25" cy="48" r="3" fill="#FFFBEB" fill-opacity="0.7"/>
-                <line x1="85" y1="0" x2="85" y2="26" stroke="#FCD34D" stroke-width="1.5"/>
-                <circle cx="85" cy="38" r="11" fill="#10B981" fill-opacity="0.9" stroke="#FEF3C7" stroke-width="1.5"/>
-            </svg>
-
-            <!-- 우측 대형 크리스마스 트리 & 선물 상자 SVG 아트워크 -->
-            <svg class="absolute right-2 sm:right-6 -bottom-3 w-52 sm:w-64 h-48 sm:h-56 pointer-events-none opacity-95" viewBox="0 0 260 220" fill="none">
-                <!-- 빛나는 후광 -->
-                <circle cx="150" cy="110" r="88" fill="#FDE68A" fill-opacity="0.12"/>
-                <!-- 트리 몸통 -->
-                <polygon points="150,24 102,86 126,86 86,136 114,136 74,186 226,186 186,136 214,136 174,86 198,86" fill="#065F46" stroke="#34D399" stroke-width="1.5" stroke-opacity="0.45"/>
-                <rect x="138" y="186" width="24" height="26" rx="4" fill="#78350F"/>
-                <!-- 꼭대기 별 -->
-                <path d="M150 8l4.5 9.5 10.5 1.5-7.6 7.4 1.8 10.4L150 32l-9.2 4.8 1.8-10.4-7.6-7.4 10.5-1.5L150 8z" fill="#FBBF24"/>
-                <!-- 트리 전구 & 오너먼트 -->
-                <circle cx="136" cy="70" r="4.5" fill="#FB7185"/>
-                <circle cx="166" cy="76" r="4.5" fill="#FBBF24"/>
-                <circle cx="122" cy="118" r="5" fill="#FBBF24"/>
-                <circle cx="154" cy="112" r="4.5" fill="#FFFBEB"/>
-                <circle cx="180" cy="122" r="5" fill="#FB7185"/>
-                <circle cx="110" cy="162" r="5.5" fill="#FFFBEB"/>
-                <circle cx="146" cy="156" r="5.5" fill="#FB7185"/>
-                <circle cx="186" cy="164" r="5.5" fill="#FBBF24"/>
-                <!-- 트리 아래 선물 상자 -->
-                <rect x="44" y="168" width="38" height="36" rx="5" fill="#E11D48" stroke="#FFE4E6" stroke-width="1.5"/>
-                <rect x="60" y="168" width="6" height="36" fill="#FBBF24"/>
-                <rect x="44" y="183" width="38" height="6" fill="#FBBF24"/>
-                <rect x="196" y="174" width="34" height="30" rx="5" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5"/>
-                <rect x="210" y="174" width="6" height="30" fill="#BE123C"/>
-            </svg>
-
-            <div class="relative z-10 max-w-2xl space-y-2.5">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-300/20 border border-amber-300/50 text-amber-200 text-[11px] font-black tracking-wide">
-                    <span>✨ 2026 WINTER & CHRISTMAS POP-UP EDITION</span>
-                </div>
-                <h2 class="text-xl sm:text-2xl lg:text-[26px] font-black tracking-tight text-white leading-snug">
-                    올겨울 가장 설레는 크리스마스 빌리지 & 연말 팝업 총정리
-                </h2>
-                <p class="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
-                    성수 연무장길 홀리데이 부티크부터 더현대 서울 크리스마스 빌리지, 전국 백화점 윈터 팝업까지<br class="hidden sm:inline">
-                    <strong>사전예약 · 현장 웨이팅 · 주차 혜택</strong>을 매일 자정 자동 동기화로 확인하세요.
-                </p>
-
-                <div class="pt-2 flex flex-wrap items-center gap-2">
-                    <button onclick="selectSubArea('여의도(더현대)')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-all shadow-sm">
-                        <span>🎅 더현대 서울 크리스마스 코스</span>
-                    </button>
-                    <button onclick="selectSubArea('성수')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-emerald-950/70 hover:bg-emerald-950 border border-amber-300/40 text-amber-100 text-xs font-extrabold transition-all">
-                        <span>🎄 성수 연무장길 홀리데이 투어</span>
-                    </button>
-                    <button onclick="selectCategory('character')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-all">
-                        <span>🎁 연말 굿즈·캐릭터 모음</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. 다중 계층 필터 섹션 (홀리데이 기프트 카드 스타일) ==================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div class="bg-[#FFFDF9] rounded-3xl border-2 border-rose-200/70 shadow-xs px-4 sm:px-6 py-4 space-y-3">
-            
-            <!-- 1단계: 광역 지역 -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <span class="text-[11px] font-black text-rose-800/70 uppercase tracking-wider w-16 shrink-0">광역 지역</span>
-                <div id="regionTabContainer" class="flex items-center gap-1.5">
-                    <!-- JS 렌더링 -->
-                </div>
-            </div>
-
-            <!-- 2단계: 세부 상권 -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <span class="text-[11px] font-black text-rose-800/70 uppercase tracking-wider w-16 shrink-0">세부 상권</span>
-                <div id="subAreaContainer" class="flex items-center gap-1.5">
-                    <!-- JS 렌더링 -->
-                </div>
-            </div>
-
-            <!-- 3단계: 카테고리 & 실용 조건 토글 -->
-            <div class="pt-2.5 border-t border-rose-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                    <span class="text-[11px] font-black text-rose-800/70 uppercase tracking-wider w-16 shrink-0">카테고리</span>
-                    <div id="categoryContainer" class="flex items-center gap-1.5">
-                        <!-- JS 렌더링 -->
-                    </div>
-                </div>
-
-                <!-- 실용 퀵 필터 (현장 웨이팅 / 주차 가능 / 예약 링크) -->
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
-                    <button id="toggleWalkInBtn" onclick="toggleQuickFilter('walkInOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
-                        <i data-lucide="footprints" class="w-3.5 h-3.5 text-slate-400"></i>
-                        <span>현장 웨이팅 가능만</span>
-                    </button>
-
-                    <button id="toggleParkingBtn" onclick="toggleQuickFilter('parkingOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
-                        <i data-lucide="car" class="w-3.5 h-3.5 text-slate-400"></i>
-                        <span>주차 가능만</span>
-                    </button>
-
-                    <button id="toggleBookingLinkBtn" onclick="toggleQuickFilter('bookingLinkOnly')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all shrink-0">
-                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
-                        <span>예약/공식안내 링크 있음</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. 메인 콘텐츠 보드 (리스트 뷰 / 캘린더 뷰) ==================== -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        
-        <!-- 보드 상단 컨트롤 바: 제목 + 운영 상태 탭 + 필터 초기화 + 뷰 전환 스위처 -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
-            <div class="flex flex-wrap items-center gap-2.5">
-                <div class="flex items-center gap-2">
-                    <h1 id="boardHeading" class="text-base sm:text-lg font-black text-slate-900">전국 전체 팝업·전시 레이더</h1>
-                    <span id="resultCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">0곳</span>
-                </div>
-
-                <!-- 운영 상태 자동 필터 탭 -->
-                <div id="statusFilterContainer" class="flex items-center gap-1 bg-[#EFECE4] p-1 rounded-xl overflow-x-auto no-scrollbar">
-                    <!-- JS 렌더링 -->
-                </div>
-            </div>
-
-            <div class="flex items-center justify-between lg:justify-end gap-2.5">
-                <button onclick="resetAllFilters()" id="resetFilterChip" class="hidden text-xs font-bold text-rose-700 hover:text-rose-800 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition-colors">
-                    필터 초기화 ↺
-                </button>
-
-                <!-- 뷰 전환 스위처 -->
-                <div class="flex items-center bg-[#EFECE4] p-1 rounded-xl">
-                    <button id="btnViewList" onclick="switchView('list')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-2xs transition-all">
-                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                        <span>리스트로 보기</span>
-                    </button>
-                    <button id="btnViewCalendar" onclick="switchView('calendar')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
-                        <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-                        <span>캘린더로 보기</span>
-                    </button>
-                </div>
-            </div>
+    <!-- ==================== 우측 고정 플로팅 퀵 바로가기 독 ==================== -->
+    <nav aria-label="빠른 메뉴 바로가기" class="hidden md:flex fixed right-4 xl:right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center">
+        <!-- 상단 원형 홀리데이 엠블럼 -->
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#881337] to-[#064E3B] text-amber-200 border-2 border-[#FFFDF9] shadow-lg flex flex-col items-center justify-center z-10 select-none">
+            <span class="font-editorial italic text-[10px] leading-none text-amber-300">Quick</span>
+            <span class="text-[11px] font-black tracking-tight text-white mt-0.5">MENU</span>
         </div>
 
-        <!-- [뷰 1] 리스트로 보기 (진행중 / 오픈예정 섹션 분리 레이아웃) -->
-        <div id="listViewSection" class="space-y-9 fade-in">
-            <!-- JS 동적 렌더링 -->
-        </div>
+        <!-- 세로 캡슐형 퀵 링크 바 -->
+        <div class="-mt-4 pt-6 pb-2.5 px-1.5 w-13 rounded-full bg-[#FFFDF9]/95 backdrop-blur-md border border-stone-300/90 shadow-xl flex flex-col items-center gap-1.5">
+            <!-- 1. 문의 및 신규 팝업 제보 -->
+            <button
+                onclick="openInfoModal('contact')"
+                class="group relative w-10 h-10 rounded-full flex items-center justify-center text-rose-800 hover:bg-rose-800 hover:text-white transition-all"
+                title="문의 및 신규 팝업 제보"
+            >
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-12 whitespace-nowrap px-2.5 py-1 rounded-lg bg-stone-900 text-amber-100 text-[11px] font-bold shadow-md">
+                    문의 및 팝업 제보
+                </span>
+            </button>
 
-        <!-- [뷰 2] 캘린더로 보기 -->
-        <div id="calendarViewSection" class="hidden space-y-5 fade-in">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-2xs">
-                <div class="flex items-center gap-2">
-                    <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors" title="이전 달">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <span id="calendarMonthLabel" class="text-base font-black text-slate-900 px-2 min-w-[110px] text-center">2026년 12월</span>
-                    <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors" title="다음 달">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
-                    <button id="todayCalendarBtn" onclick="goToTodayCalendar()" class="ml-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition-colors">
-                        오늘
-                    </button>
-                </div>
+            <!-- 2. 사이트 소개 -->
+            <button
+                onclick="openInfoModal('about')"
+                class="group relative w-10 h-10 rounded-full flex items-center justify-center text-emerald-900 hover:bg-emerald-900 hover:text-white transition-all"
+                title="POP:SPOT 사이트 소개"
+            >
+                <i data-lucide="info" class="w-4 h-4"></i>
+                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-12 whitespace-nowrap px-2.5 py-1 rounded-lg bg-stone-900 text-amber-100 text-[11px] font-bold shadow-md">
+                    사이트 소개
+                </span>
+            </button>
 
-                <!-- 카테고리 컬러 범례 -->
-                <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-600">
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-500"></span>패션/뷰티</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>주류·미식</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-pink-500"></span>캐릭터/굿즈</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-violet-600"></span>전시/페스티벌</span>
-                </div>
-            </div>
+            <!-- 3. 개인정보처리방침 -->
+            <button
+                onclick="openInfoModal('privacy')"
+                class="group relative w-10 h-10 rounded-full flex items-center justify-center text-stone-700 hover:bg-stone-800 hover:text-white transition-all"
+                title="개인정보처리방침"
+            >
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-12 whitespace-nowrap px-2.5 py-1 rounded-lg bg-stone-900 text-amber-100 text-[11px] font-bold shadow-md">
+                    개인정보처리방침
+                </span>
+            </button>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-                    <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50/90 text-center py-2.5">
-                        <div class="text-xs font-extrabold text-rose-500">일</div>
-                        <div class="text-xs font-bold text-slate-600">월</div>
-                        <div class="text-xs font-bold text-slate-600">화</div>
-                        <div class="text-xs font-bold text-slate-600">수</div>
-                        <div class="text-xs font-bold text-slate-600">목</div>
-                        <div class="text-xs font-bold text-slate-600">금</div>
-                        <div class="text-xs font-extrabold text-blue-500">토</div>
-                    </div>
-                    <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-100">
-                        <!-- JS 렌더링 -->
-                    </div>
-                </div>
+            <div class="w-6 border-t border-dashed border-stone-300 my-0.5"></div>
 
-                <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs sticky top-20">
-                    <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                            <h2 id="selectedDateHeading" class="text-sm sm:text-base font-black text-slate-900">오늘 운영 일정</h2>
-                        </div>
-                        <span id="selectedDateEventCount" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700">0곳 운영</span>
-                    </div>
+            <!-- 4. 내 찜 코스 모아보기 -->
+            <button
+                onclick="toggleSavedOnly()"
+                class="group relative w-10 h-10 rounded-full flex items-center justify-center text-amber-700 hover:bg-amber-500 hover:text-slate-950 transition-all"
+                title="내 찜 코스만 보기"
+            >
+                <i data-lucide="gift" class="w-4 h-4"></i>
+                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-12 whitespace-nowrap px-2.5 py-1 rounded-lg bg-stone-900 text-amber-100 text-[11px] font-bold shadow-md">
+                    내 찜 코스 모아보기
+                </span>
+            </button>
 
-                    <div id="selectedDateEventList" class="space-y-3 max-h-[560px] overflow-y-auto pr-0.5">
-                        <!-- JS 렌더링 -->
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <!-- 결과 없음 안내 -->
-        <div id="emptyStateBox" class="hidden bg-white rounded-2xl border border-slate-200 p-14 text-center">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-400">
-                <i data-lucide="map-pin-off" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900 mb-1">선택한 조건에 맞는 팝업·전시가 없습니다</h3>
-            <p class="text-xs text-slate-500 mb-4">광역 지역이나 세부 상권, 운영 상태·웨이팅·주차 조건을 조정해 보세요.</p>
-            <button onclick="resetAllFilters()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors">
-                전체 필터 초기화
+            <!-- 5. 맨 위로 스크롤 (TOP) -->
+            <button
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+                class="group relative w-10 h-10 rounded-full flex flex-col items-center justify-center text-stone-600 hover:bg-stone-900 hover:text-amber-300 transition-all"
+                title="맨 위로 이동"
+            >
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                <span class="text-[8px] font-black leading-none mt-0.5">TOP</span>
+                <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-12 whitespace-nowrap px-2.5 py-1 rounded-lg bg-stone-900 text-amber-100 text-[11px] font-bold shadow-md">
+                    맨 위로 이동
+                </span>
             </button>
         </div>
+    </nav>
 
-        <!-- ==================== 정보성 가이드 섹션 (검색엔진 및 방문자용 큐레이션) ==================== -->
-        <section class="mt-12 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs">
-            <div class="mb-5">
-                <span class="text-[11px] font-extrabold text-indigo-600 uppercase tracking-wider">POP-UP VISIT GUIDE</span>
-                <h2 class="text-base sm:text-lg font-black text-slate-900 mt-1">전국 주요 상권 팝업스토어 방문 전 실전 체크리스트</h2>
-                <p class="text-xs text-slate-500 mt-1">헛걸음 없는 팝업 투어를 위해 예약 방식부터 주차·동선 계획까지 핵심 기준을 정리했습니다.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <h3 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5">
-                        <i data-lucide="calendar-check" class="w-4 h-4 text-indigo-600"></i>
-                        1. 사전예약 vs 현장 워크인 구분
-                    </h3>
-                    <p class="text-slate-600">
-                        인기 IP 캐릭터나 아이돌·하이엔드 뷰티 팝업은 브랜드 공식 앱, 네이버 예약, 카카오톡 예약하기, 공식 예매처를 통해 회차별 사전예약을 우선 진행합니다. 사전예약이 마감된 경우에도 오픈 직후 현장 태블릿 웨이팅 물량이 별도로 열리는 곳이 많으므로 상세 카드의 입장 정책을 먼저 확인하세요.
-                    </p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <h3 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5">
-                        <i data-lucide="map" class="w-4 h-4 text-emerald-600"></i>
-                        2. 성수동 · 연무장길 도보 동선 짜기
-                    </h3>
-                    <p class="text-slate-600">
-                        성수 상권은 연무장길과 성수이로7가길 일대에 팝업 공간이 밀집해 있어 반경 500m 안에서 하루 3~4곳을 연속으로 둘러보기 좋습니다. 개별 단독 건물 팝업은 대부분 전용 주차장이 없으므로 성수역·서울숲역 대중교통이나 인근 공영주차장 이용을 권장합니다.
-                    </p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <h3 class="font-extrabold text-slate-900 mb-1.5 flex items-center gap-1.5">
-                        <i data-lucide="building-2" class="w-4 h-4 text-amber-600"></i>
-                        3. 백화점·복합몰 아트리움 팝업 활용
-                    </h3>
-                    <p class="text-slate-600">
-                        더현대 서울, 스타필드 수원, 신세계 센텀시티, 더현대 대구, 대구신세계 등 대형 유통시설 내 팝업은 날씨 영향을 받지 않고 지하주차장 무료 지원 혜택을 받을 수 있습니다. 주말 정오 이후에는 현장 QR 대기가 조기 마감될 수 있어 백화점 오픈 시간대 방문이 가장 쾌적합니다.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 푸터 -->
-        <footer class="mt-8 pt-6 border-t border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500">
-            <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-bold text-[10px]">KST AUTO-SYNC</span>
-                    <span class="font-bold text-slate-700">POP:SPOT Korea</span>
-                </div>
-                <p class="text-[11px] text-slate-400">전국 주요 상권의 공식 팝업스토어·전시 일정, 입장·예약 정책, 도로명주소·주차 정보를 한국 시간 기준 자정 자동 동기화하여 제공합니다.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-semibold text-slate-600 shrink-0">
-                <button onclick="openInfoModal('about')" class="hover:text-slate-900 underline-offset-4 hover:underline">사이트 소개</button>
-                <span class="text-slate-300">|</span>
-                <button onclick="openInfoModal('privacy')" class="hover:text-slate-900 underline-offset-4 hover:underline">개인정보처리방침</button>
-                <span class="text-slate-300">|</span>
-                <button onclick="openInfoModal('contact')" class="hover:text-slate-900 underline-offset-4 hover:underline">문의 및 제보</button>
-                <span class="text-slate-300 hidden sm:inline">|</span>
-                <span id="footerDateStamp" class="text-[11px] text-slate-400">POP:SPOT.KR</span>
-            </div>
-        </footer>
-    </main>
+    <!-- 모바일 전용 우측 하단 컴팩트 플로팅 버튼 -->
+    <div class="md:hidden fixed right-3.5 bottom-4 z-40 flex flex-col gap-2">
+        <button
+            onclick="openInfoModal('contact')"
+            class="w-11 h-11 rounded-full bg-[#881337] text-amber-100 border border-amber-300/40 shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+            title="문의 및 제보"
+        >
+            <i data-lucide="mail" class="w-4 h-4"></i>
+        </button>
+        <button
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="w-11 h-11 rounded-full bg-[#FFFDF9] text-stone-800 border border-stone-300 shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+            title="맨 위로"
+        >
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+        </button>
+    </div>
 
     <!-- ==================== 5. 상세 정보 모달 ==================== -->
-    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDetailModal(event)">
-        <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
-            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDetailModal(event)">
+        <div class="bg-[#FFFDF9] rounded-2xl max-w-lg w-full border-2 border-rose-200 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
+            <div class="h-1.5 w-full candy-cane-bar"></div>
+            <div class="p-5 sm:p-6 border-b border-dashed border-stone-300 flex items-start justify-between gap-4">
                 <div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-2" id="modalBadges"></div>
-                    <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-slate-900 leading-snug">팝업 타이틀</h3>
-                    <p id="modalBrand" class="text-xs font-semibold text-slate-500 mt-1">주최 / 브랜드</p>
+                    <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-stone-900 leading-snug">팝업 타이틀</h3>
+                    <p id="modalBrand" class="text-xs font-semibold text-stone-500 mt-1">주최 / 브랜드</p>
                 </div>
-                <button onclick="closeDetailModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0">
+                <button onclick="closeDetailModal()" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-800 hover:bg-stone-100 transition-colors shrink-0">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <div class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
-                <!-- 운영 기간 & 입장/예약 방식 하이라이트 -->
-                <div class="bg-slate-900 text-white rounded-xl p-4 space-y-3">
+                <div class="bg-gradient-to-r from-[#4C0519] to-[#064E3B] text-white rounded-xl p-4 space-y-3">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">전체 운영 기간 & 입장/예약 방식</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-200/80 block">전체 운영 기간 & 입장/예약 방식</span>
                             <p id="modalPeriodHighlight" class="text-sm font-extrabold mt-0.5">2026.12.01 ~ 2026.12.07</p>
-                            <p id="modalBookingHighlight" class="text-xs text-slate-300 mt-0.5">입장 및 예약 안내</p>
+                            <p id="modalBookingHighlight" class="text-xs text-rose-100 mt-0.5">입장 및 예약 안내</p>
                         </div>
                         <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-white shrink-0">
                             진행중
                         </span>
                     </div>
 
-                    <!-- 검증된 직통 예약 링크가 존재할 때만 표시되는 액션 블록 -->
-                    <div id="modalBookingActionBox" class="hidden pt-2.5 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div id="modalBookingActionBox" class="hidden pt-2.5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="text-[11px] text-amber-300 font-bold flex items-center gap-1.5">
                             <i data-lucide="bell-ring" class="w-3.5 h-3.5 shrink-0"></i>
                             <span id="modalBookingOpenInfo">예약 안내</span>
                         </div>
-                        <a id="modalDirectBookingLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold transition-colors shrink-0 shadow-xs">
+                        <a id="modalDirectBookingLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-colors shrink-0 shadow-xs">
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             <span id="modalDirectBookingLabel">예약 페이지 바로가기</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- 도로명주소 & 네이버 지도 원클릭 블록 -->
-                <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-3.5">
+                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5">
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-extrabold text-emerald-900 flex items-center gap-1">
-                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span class="text-[11px] font-extrabold text-emerald-950 flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-700"></i>
                             장소 및 도로명주소
                         </span>
                         <div class="flex items-center gap-1.5">
-                            <button id="modalCopyAddrBtn" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-700 transition-colors">
+                            <button id="modalCopyAddrBtn" class="px-2 py-1 rounded-lg bg-white hover:bg-stone-50 border border-stone-200 text-[11px] font-bold text-stone-700 transition-colors">
                                 주소 복사
                             </button>
                             <a id="modalNaverMapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#03C75A] hover:bg-[#02b351] text-white text-[11px] font-extrabold transition-colors shadow-2xs">
@@ -536,53 +594,50 @@
                             </a>
                         </div>
                     </div>
-                    <p id="modalVenueName" class="text-xs font-extrabold text-slate-900 mt-1">엠엠성수</p>
-                    <p id="modalRoadAddress" class="text-xs text-slate-600 mt-0.5">서울 성동구 연무장길 95</p>
+                    <p id="modalVenueName" class="text-xs font-extrabold text-stone-900 mt-1">엠엠성수</p>
+                    <p id="modalRoadAddress" class="text-xs text-stone-600 mt-0.5">서울 성동구 연무장길 95</p>
                 </div>
 
-                <!-- 주차 / 현장 웨이팅 / 운영 시간 -->
-                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-3 text-xs">
+                <div class="bg-[#F6F1E9] rounded-xl p-4 border border-stone-200 space-y-3 text-xs">
                     <div class="flex items-start gap-3">
-                        <i data-lucide="car" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                        <i data-lucide="car" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="font-bold text-slate-800">주차 안내</span>
+                                <span class="font-bold text-stone-800">주차 안내</span>
                                 <span id="modalParkingPill"></span>
                             </div>
-                            <p id="modalParkingNote" class="text-slate-600 mt-0.5">주차 세부 안내</p>
+                            <p id="modalParkingNote" class="text-stone-600 mt-0.5">주차 세부 안내</p>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 pt-2 border-t border-slate-200/60">
-                        <i data-lucide="footprints" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                    <div class="flex items-start gap-3 pt-2 border-t border-stone-200/80">
+                        <i data-lucide="footprints" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
                         <div>
-                            <span class="font-bold text-slate-800 block">현장 웨이팅 및 입장 정책</span>
-                            <p id="modalWalkInPolicy" class="text-slate-600 mt-0.5">현장 웨이팅 정책</p>
+                            <span class="font-bold text-stone-800 block">현장 웨이팅 및 입장 정책</span>
+                            <p id="modalWalkInPolicy" class="text-stone-600 mt-0.5">현장 웨이팅 정책</p>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 pt-2 border-t border-slate-200/60">
-                        <i data-lucide="clock" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                    <div class="flex items-start gap-3 pt-2 border-t border-stone-200/80">
+                        <i data-lucide="clock" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
                         <div>
-                            <span class="font-bold text-slate-800 block">운영 시간</span>
-                            <p id="modalHours" class="text-slate-600 mt-0.5">11:00 - 20:00</p>
+                            <span class="font-bold text-stone-800 block">운영 시간</span>
+                            <p id="modalHours" class="text-stone-600 mt-0.5">11:00 - 20:00</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- 방문 꿀팁 -->
-                <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950 flex items-start gap-2.5">
+                <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5">
                     <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
                     <p id="modalTip" class="leading-relaxed font-medium">방문 꿀팁</p>
                 </div>
 
-                <!-- 하단 버튼 -->
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-800 transition-all">
+                    <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-stone-300 hover:bg-stone-100 text-stone-800 transition-all">
                         <i data-lucide="bookmark" class="w-4 h-4"></i>
-                        <span>관심 일정 저장</span>
+                        <span>찜한 코스에 저장</span>
                     </button>
-                    <button onclick="downloadICS()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-all">
+                    <button onclick="downloadICS()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-rose-800 hover:bg-rose-900 text-white transition-all">
                         <i data-lucide="calendar-plus" class="w-4 h-4"></i>
                         <span>일정 저장 (.ics)</span>
                     </button>
@@ -592,11 +647,11 @@
     </div>
 
     <!-- ==================== 6. 날짜별 전체 일정 더보기 모달 ==================== -->
-    <div id="dayOverflowModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDayOverflowModal(event)">
-        <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl p-5 fade-in" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-                <h3 id="overflowModalTitle" class="text-base font-black text-slate-900">전체 일정</h3>
-                <button onclick="closeDayOverflowModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+    <div id="dayOverflowModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDayOverflowModal(event)">
+        <div class="bg-[#FFFDF9] rounded-2xl max-w-md w-full border border-stone-300 shadow-2xl p-5 fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-stone-200">
+                <h3 id="overflowModalTitle" class="text-base font-black text-stone-900">전체 일정</h3>
+                <button onclick="closeDayOverflowModal()" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -605,15 +660,15 @@
     </div>
 
     <!-- ==================== 7. 사이트 소개 / 개인정보처리방침 / 문의 모달 ==================== -->
-    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeInfoModal(event)">
-        <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 fade-in" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-                <h3 id="infoModalTitle" class="text-base font-black text-slate-900">사이트 소개</h3>
-                <button onclick="closeInfoModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeInfoModal(event)">
+        <div class="bg-[#FFFDF9] rounded-2xl max-w-lg w-full border border-stone-300 shadow-2xl p-6 fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+                <h3 id="infoModalTitle" class="text-base font-black text-stone-900">사이트 소개</h3>
+                <button onclick="closeInfoModal()" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <div id="infoModalBody" class="text-xs text-slate-600 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+            <div id="infoModalBody" class="text-xs text-stone-600 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
         </div>
     </div>
 
@@ -622,7 +677,6 @@
 
     <!-- ==================== JAVASCRIPT 데이터 및 자동화 로직 ==================== -->
     <script>
-        // 한국 시간(Asia/Seoul) 기준 오늘 날짜를 실시간 자동 산출 (YYYY-MM-DD)
         function getKstTodayStr() {
             try {
                 return new Intl.DateTimeFormat('en-CA', {
@@ -641,7 +695,6 @@
         const TODAY_STR = getKstTodayStr();
         const TODAY_PARTS = TODAY_STR.split('-').map(Number);
 
-        // 1. 광역 지역 및 세부 상권 정의
         const REGIONS = [
             { id: 'all', label: '전체', subAreas: ['성수', '여의도(더현대)', '홍대/연남', '한남/이태원', '잠실/코엑스', '수원', '판교/분당', '하남/고양', '송도', '해운대/센텀', '서면/전포', '반월당/현대백화점', '동대구/신세계', '유통단지/엑스코', '동성로', '둔산/신세계', '유성/DCC', '상무/충장로'] },
             { id: 'seoul', label: '서울', subAreas: ['성수', '여의도(더현대)', '홍대/연남', '한남/이태원', '잠실/코엑스'] },
@@ -651,26 +704,22 @@
             { id: 'daejeon_gwangju', label: '대전·광주', subAreas: ['둔산/신세계', '유성/DCC', '상무/충장로'] }
         ];
 
-        // 2. 카테고리 및 캘린더용 컬러 매핑
         const CATEGORIES = [
-            { id: 'all', label: '전체', badgeClass: 'bg-slate-100 text-slate-700', calBg: 'bg-slate-100 text-slate-800 border-slate-400' },
+            { id: 'all', label: '전체', badgeClass: 'bg-stone-100 text-stone-700', calBg: 'bg-stone-100 text-stone-800 border-stone-400' },
             { id: 'fashion', label: '패션/뷰티', badgeClass: 'bg-indigo-50 text-indigo-700 border border-indigo-200/80', calBg: 'bg-indigo-50 text-indigo-800 border-indigo-500' },
             { id: 'fnb', label: '주류·미식', badgeClass: 'bg-amber-50 text-amber-800 border border-amber-200/80', calBg: 'bg-amber-50 text-amber-900 border-amber-500' },
             { id: 'character', label: '캐릭터/굿즈', badgeClass: 'bg-pink-50 text-pink-700 border border-pink-200/80', calBg: 'bg-pink-50 text-pink-800 border-pink-500' },
             { id: 'exhibition', label: '전시/페스티벌', badgeClass: 'bg-violet-50 text-violet-700 border border-violet-200/80', calBg: 'bg-violet-50 text-violet-800 border-violet-600' }
         ];
 
-        // 3. 운영 상태 탭
         const STATUS_TABS = [
-            { id: 'all', label: '전체' },
+            { id: 'all', label: '전체 (진행·예정)' },
             { id: 'active', label: '오늘 진행중' },
             { id: 'upcoming', label: '오픈예정' },
             { id: 'ended', label: '종료됨' }
         ];
 
-        // 4. 전국 32개 검증 팝업·전시·페스티벌 데이터 (실제 접속 가능한 공식 URL 및 정밀 예약 검색 URL 매핑)
         const EVENTS = [
-            // --- [서울 > 성수] ---
             {
                 id: 1,
                 title: "태연 정규 4집 'Unspecial' 팝업",
@@ -1049,8 +1098,6 @@
                 roadAddress: '서울 성동구 상원길 82',
                 tip: '금·토·일 3일간 진행되는 26 윈터 시즌 오프라인 쇼룸 팝업입니다.'
             },
-
-            // --- [서울 > 여의도 / 홍대 / 한남 / 잠실] ---
             {
                 id: 19,
                 title: '더현대 서울 2026 홀리데이 크리스마스 빌리지',
@@ -1198,8 +1245,6 @@
                 roadAddress: '서울 마포구 양화로 188',
                 tip: '연말연시 홍대 애니메이션 팝업 투어 코스로 함께 들르기 좋습니다.'
             },
-
-            // --- [경기·인천 / 부산 / 대구 / 대전·광주] ---
             {
                 id: 26,
                 title: '스타필드 수원 홀리데이 레고 & 윈터 빌리지',
@@ -1349,7 +1394,6 @@
             }
         ];
 
-        // 로컬 스토리지에서 저장된 관심 일정 불러오기
         function loadSavedIds() {
             try {
                 const raw = localStorage.getItem('popspot_saved_ids');
@@ -1367,12 +1411,11 @@
             } catch (e) {}
         }
 
-        // 애플리케이션 상태
         let state = {
             region: 'all',
             subArea: 'all',
             category: 'all',
-            statusFilter: 'all', // 'all' (진행중 + 오픈예정 구분보기) | 'active' | 'upcoming' | 'ended'
+            statusFilter: 'all',
             walkInOnly: false,
             parkingOnly: false,
             bookingLinkOnly: false,
@@ -1386,14 +1429,13 @@
             activeModalId: null
         };
 
-        // 초기화
         function init() {
             const dotDate = TODAY_STR.replace(/-/g, '.');
             const badgeEl = document.getElementById('liveSyncBadgeText');
-            if (badgeEl) badgeEl.textContent = `KST AUTO-SYNC · 실시간 기준 (${dotDate})`;
+            if (badgeEl) badgeEl.textContent = `KST AUTO-SYNC · ${dotDate}`;
 
             const footerStampEl = document.getElementById('footerDateStamp');
-            if (footerStampEl) footerStampEl.textContent = `POP:SPOT.KR · ${dotDate} Auto-Synced`;
+            if (footerStampEl) footerStampEl.textContent = `· ${dotDate} Auto-Synced`;
 
             const todayBtn = document.getElementById('todayCalendarBtn');
             if (todayBtn) todayBtn.textContent = `오늘 (${TODAY_PARTS[1]}/${TODAY_PARTS[2]})`;
@@ -1429,41 +1471,41 @@
         function getStatusBadgeHtml(ev) {
             const status = getEventStatus(ev);
             if (status === 'ended') {
-                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-200 text-slate-600">종료됨</span>`;
+                return `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-stone-200 text-stone-600">종료됨</span>`;
             }
             if (status === 'upcoming') {
                 const diff = Math.ceil((new Date(ev.startDate + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / (1000 * 60 * 60 * 24));
-                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white">D-${diff} 오픈예정</span>`;
+                return `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-rose-700 text-white">D-${diff} 오픈예정</span>`;
             }
             const daysLeft = Math.ceil((new Date(ev.endDate + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / (1000 * 60 * 60 * 24));
             if (daysLeft === 0) {
-                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white">오늘 마감</span>`;
+                return `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-amber-500 text-slate-950">오늘 마감</span>`;
             }
             if (daysLeft <= 5) {
-                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-600 text-white">마감임박 (D-${daysLeft})</span>`;
+                return `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-amber-500 text-slate-950">마감임박 D-${daysLeft}</span>`;
             }
-            return `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-600 text-white">진행중</span>`;
+            return `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-[#065F46] text-white">진행중</span>`;
         }
 
         function getParkingBadgeHtml(parking) {
             if (parking === 'free') {
                 return `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                         <i data-lucide="car" class="w-3 h-3"></i>
-                        주차 가능 (무료/지원)
+                        주차 무료/지원
                     </span>
                 `;
             }
             if (parking === 'paid') {
                 return `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
                         <i data-lucide="car" class="w-3 h-3"></i>
                         유료 주차
                     </span>
                 `;
             }
             return `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200/80">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-stone-100 text-stone-600 border border-stone-200">
                     주차 불가
                 </span>
             `;
@@ -1472,15 +1514,15 @@
         function getWalkInBadgeHtml(walkIn) {
             if (walkIn) {
                 return `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200/80">
-                        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>
                         현장 웨이팅 가능
                     </span>
                 `;
             }
             return `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200/80">
-                    사전예약 전용 / 종료
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-800 border border-rose-200">
+                    사전예약 전용
                 </span>
             `;
         }
@@ -1528,7 +1570,6 @@
             });
         }
 
-        // 상단 티커: 오늘 기준 진행 중이거나 14일 이내 오픈하는 주요 팝업 자동 추출
         function renderUrgentTicker() {
             const twoWeeksLater = new Date(TODAY_STR + 'T00:00:00');
             twoWeeksLater.setDate(twoWeeksLater.getDate() + 14);
@@ -1536,92 +1577,85 @@
 
             const highlights = EVENTS.filter(e => e.endDate >= TODAY_STR && e.startDate <= limitStr)
                                      .sort((a, b) => b.startDate.localeCompare(a.startDate))
-                                     .slice(0, 7);
+                                     .slice(0, 6);
 
             document.getElementById('urgentTickerContainer').innerHTML = highlights.map(ev => {
                 const startLabel = ev.startDate.slice(5).replace('-', '/');
                 const endLabel = ev.endDate.slice(5).replace('-', '/');
                 const isUpcoming = ev.startDate > TODAY_STR;
                 return `
-                    <button onclick="openDetailModal(${ev.id})" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-800/80 transition-colors text-left">
-                        <span class="${isUpcoming ? 'text-amber-300' : 'text-rose-300'} font-extrabold">${startLabel}~${endLabel}</span>
-                        <span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-900 text-emerald-100 font-bold">${ev.subArea}</span>
-                        <span class="text-white font-semibold truncate max-w-[180px] sm:max-w-[220px]">${ev.title}</span>
+                    <button onclick="openDetailModal(${ev.id})" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-white/10 hover:bg-white/20 transition-colors text-left">
+                        <span class="${isUpcoming ? 'text-amber-300' : 'text-emerald-300'} font-extrabold">${startLabel}~${endLabel}</span>
+                        <span class="text-white/90 font-semibold truncate max-w-[170px]">${ev.title}</span>
                     </button>
                 `;
             }).join('');
         }
 
         function renderFilterUI() {
-            // 1) 광역 지역
             document.getElementById('regionTabContainer').innerHTML = REGIONS.map(reg => {
                 const active = state.region === reg.id;
                 return `
-                    <button onclick="selectRegion('${reg.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all shrink-0
-                        ${active ? 'bg-[#064E3B] text-white shadow-2xs' : 'bg-[#F5F2EB] text-slate-700 hover:bg-[#EAE5D9]'}">
+                    <button onclick="selectRegion('${reg.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all
+                        ${active ? 'bg-[#064E3B] text-white shadow-2xs' : 'bg-[#F3EDE3] text-stone-700 hover:bg-stone-200/80'}">
                         ${reg.label}
                     </button>
                 `;
             }).join('');
 
-            // 2) 세부 상권
             const currentRegionObj = getRegionObj(state.region);
             const subAreas = ['all', ...currentRegionObj.subAreas];
             document.getElementById('subAreaContainer').innerHTML = subAreas.map(sub => {
                 const active = state.subArea === sub;
-                const label = sub === 'all' ? `${currentRegionObj.label === '전체' ? '전국 전체 상권' : currentRegionObj.label + ' 전체'}` : sub;
+                const label = sub === 'all' ? `${currentRegionObj.label === '전체' ? '전국 전체' : currentRegionObj.label + ' 전체'}` : sub;
                 return `
-                    <button onclick="selectSubArea('${sub}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all shrink-0
-                        ${active ? 'bg-rose-50 border-rose-600 text-rose-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-amber-50/40'}">
+                    <button onclick="selectSubArea('${sub}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all
+                        ${active ? 'bg-rose-50 border-rose-700 text-rose-800' : 'bg-white border-stone-200 text-stone-600 hover:bg-amber-50/40'}">
                         ${label}
                     </button>
                 `;
             }).join('');
 
-            // 3) 카테고리
             document.getElementById('categoryContainer').innerHTML = CATEGORIES.map(cat => {
                 const active = state.category === cat.id;
                 return `
-                    <button onclick="selectCategory('${cat.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0
-                        ${active ? 'bg-[#881337] text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-amber-50/40'}">
+                    <button onclick="selectCategory('${cat.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all
+                        ${active ? 'bg-[#881337] text-white shadow-2xs' : 'bg-white border border-stone-200 text-stone-600 hover:bg-amber-50/40'}">
                         ${cat.label}
                     </button>
                 `;
             }).join('');
 
-            // 4) 상태 필터 탭
             document.getElementById('statusFilterContainer').innerHTML = STATUS_TABS.map(tab => {
                 const active = state.statusFilter === tab.id;
                 return `
-                    <button onclick="selectStatusFilter('${tab.id}')" class="px-2.5 py-1 rounded-lg text-[11px] transition-all shrink-0
-                        ${active ? 'bg-white text-slate-900 font-extrabold shadow-2xs' : 'text-slate-600 font-semibold hover:text-slate-900'}">
+                    <button onclick="selectStatusFilter('${tab.id}')" class="px-3 py-1.5 rounded-xl text-xs transition-all shrink-0
+                        ${active ? 'bg-stone-900 text-amber-200 font-extrabold shadow-2xs' : 'bg-[#F3EDE3] text-stone-600 font-bold hover:text-stone-900'}">
                         ${tab.label}
                     </button>
                 `;
             }).join('');
 
-            // 5) 실용 토글 버튼
             const walkBtn = document.getElementById('toggleWalkInBtn');
-            walkBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
-                state.walkInOnly ? 'border-sky-600 bg-sky-50 text-sky-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            walkBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
+                state.walkInOnly ? 'border-sky-600 bg-sky-50 text-sky-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
             }`;
 
             const parkBtn = document.getElementById('toggleParkingBtn');
-            parkBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
-                state.parkingOnly ? 'border-emerald-600 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            parkBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
+                state.parkingOnly ? 'border-emerald-700 bg-emerald-50 text-emerald-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
             }`;
 
             const bookBtn = document.getElementById('toggleBookingLinkBtn');
-            bookBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all shrink-0 ${
-                state.bookingLinkOnly ? 'border-indigo-600 bg-indigo-50 text-indigo-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            bookBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
+                state.bookingLinkOnly ? 'border-rose-700 bg-rose-50 text-rose-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
             }`;
 
-            // 6) 북마크 카운트
             document.getElementById('savedCountBadge').textContent = state.savedIds.length;
             const savedBtn = document.getElementById('savedFilterBtn');
             savedBtn.className = state.savedOnly
-                ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-900 bg-slate-900 text-white transition-all'
-                : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all';
+                ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-300 text-rose-950 border border-amber-200 transition-all'
+                : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all';
         }
 
         function renderCurrentView() {
@@ -1654,7 +1688,7 @@
             if (state.viewMode === 'list') {
                 calEl.classList.add('hidden');
                 listEl.classList.remove('hidden');
-                renderSeparatedListView(listEl, filtered);
+                renderEditorialTicketList(listEl, filtered);
             } else {
                 listEl.classList.add('hidden');
                 calEl.classList.remove('hidden');
@@ -1664,66 +1698,63 @@
             lucide.createIcons();
         }
 
-        // 리스트 뷰: '진행 중'과 '오픈 예정'(및 '종료됨') 섹션을 크리스마스 선물 섹션 스타일로 렌더링
-        function renderSeparatedListView(container, filtered) {
+        // 에디토리얼 티켓북 스타일 2단 그리드 렌더링
+        function renderEditorialTicketList(container, filtered) {
             const activeEvents = filtered.filter(ev => getEventStatus(ev) === 'active');
             const upcomingEvents = filtered.filter(ev => getEventStatus(ev) === 'upcoming');
             const endedEvents = filtered.filter(ev => getEventStatus(ev) === 'ended');
 
             let html = '';
 
-            // 1) 오늘 진행 중 섹션
             if (activeEvents.length > 0) {
                 html += `
                     <section class="space-y-4">
-                        <div class="bg-gradient-to-r from-emerald-950 to-[#064E3B] text-white rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs border border-amber-300/30">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b-2 border-[#064E3B]">
                             <div class="flex items-center gap-2.5">
-                                <span class="text-base">🎄</span>
-                                <h2 class="text-sm sm:text-base font-black text-white">현재 진행 중인 크리스마스·연말 팝업</h2>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-slate-950">${activeEvents.length}곳</span>
+                                <span class="font-editorial italic text-xl font-black text-[#064E3B]">Part I.</span>
+                                <h2 class="text-base sm:text-lg font-black text-stone-900">현재 진행 중인 크리스마스·연말 팝업</h2>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#064E3B] text-amber-200">${activeEvents.length}곳</span>
                             </div>
-                            <p class="text-xs text-emerald-100/85 font-medium">오늘 바로 방문 가능하거나 사전예약·현장 웨이팅이 운영 중입니다.</p>
+                            <p class="text-xs text-stone-500 font-medium">오늘 바로 방문 가능하거나 사전예약·현장 웨이팅이 운영 중입니다.</p>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            ${activeEvents.map(ev => createEventCardHtml(ev)).join('')}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${activeEvents.map((ev, idx) => createEditorialTicketHtml(ev, idx + 1)).join('')}
                         </div>
                     </section>
                 `;
             }
 
-            // 2) 진행 예정 (오픈 예정) 섹션
             if (upcomingEvents.length > 0) {
                 html += `
                     <section class="space-y-4">
-                        <div class="bg-gradient-to-r from-[#881337] to-[#9F1239] text-white rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs border border-amber-300/30">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b-2 border-[#881337]">
                             <div class="flex items-center gap-2.5">
-                                <span class="text-base">🎁</span>
-                                <h2 class="text-sm sm:text-base font-black text-white">진행 예정 (오픈 예정) 홀리데이 팝업</h2>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-300 text-slate-950">${upcomingEvents.length}곳</span>
+                                <span class="font-editorial italic text-xl font-black text-[#881337]">Part II.</span>
+                                <h2 class="text-base sm:text-lg font-black text-stone-900">진행 예정 (오픈 예정) 홀리데이 팝업</h2>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#881337] text-amber-200">${upcomingEvents.length}곳</span>
                             </div>
-                            <p class="text-xs text-rose-100/90 font-medium">곧 오픈하는 연말·신년 일정입니다. 오픈일과 사전예약 일정을 미리 체크하세요.</p>
+                            <p class="text-xs text-stone-500 font-medium">곧 오픈하는 연말·신년 일정입니다. 오픈일과 사전예약 일정을 미리 체크하세요.</p>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            ${upcomingEvents.map(ev => createEventCardHtml(ev)).join('')}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${upcomingEvents.map((ev, idx) => createEditorialTicketHtml(ev, idx + 1)).join('')}
                         </div>
                     </section>
                 `;
             }
 
-            // 3) 종료된 팝업 섹션 ('종료됨' 탭 선택 시 표시)
             if (endedEvents.length > 0) {
                 html += `
                     <section class="space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b-2 border-stone-400">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-                                <h2 class="text-base sm:text-lg font-black text-slate-600">운영 종료된 팝업·전시</h2>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">${endedEvents.length}곳</span>
+                                <span class="font-editorial italic text-xl font-black text-stone-500">Archive.</span>
+                                <h2 class="text-base sm:text-lg font-black text-stone-600">운영 종료된 팝업·전시</h2>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-stone-200 text-stone-700">${endedEvents.length}곳</span>
                             </div>
-                            <p class="text-xs text-slate-400 font-medium">운영 기간이 종료된 아카이브 일정입니다.</p>
+                            <p class="text-xs text-stone-400 font-medium">운영 기간이 종료된 기록입니다.</p>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            ${endedEvents.map(ev => createEventCardHtml(ev)).join('')}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${endedEvents.map((ev, idx) => createEditorialTicketHtml(ev, idx + 1)).join('')}
                         </div>
                     </section>
                 `;
@@ -1732,7 +1763,8 @@
             container.innerHTML = html;
         }
 
-        function createEventCardHtml(ev) {
+        // 실제 입장권 절취선(Ticket Stub) 스타일 카드 HTML
+        function createEditorialTicketHtml(ev, indexNum) {
             const regObj = getRegionObj(ev.region);
             const catObj = getCategoryObj(ev.category);
             const isSaved = state.savedIds.includes(ev.id);
@@ -1741,99 +1773,109 @@
             const isEnded = status === 'ended';
             const isUpcoming = status === 'upcoming';
             const showBookingBtn = hasValidBookingUrl(ev);
+            const numStr = String(indexNum).padStart(2, '0');
 
-            const cardBorderClass = isUpcoming
-                ? 'border-rose-200/90 hover:border-rose-500 bg-[#FFFBF9] hover:bg-rose-50/30'
-                : 'border-emerald-900/15 hover:border-emerald-700 bg-[#FFFDF9] hover:bg-amber-50/30';
-
-            const topRibbonClass = isUpcoming
-                ? 'from-rose-600 via-amber-400 to-rose-700'
-                : 'from-emerald-700 via-amber-400 to-rose-600';
+            const leftStripeColor = isUpcoming ? 'bg-[#881337]' : 'bg-[#064E3B]';
+            const hoverBorder = isUpcoming ? 'hover:border-[#881337]' : 'hover:border-[#064E3B]';
 
             return `
-                <article onclick="openDetailModal(${ev.id})" class="group relative overflow-hidden ${cardBorderClass} border-2 rounded-2xl p-5 flex flex-col justify-between transition-all cursor-pointer shadow-xs hover:shadow-md ${isEnded ? 'opacity-70' : ''}">
-                    <!-- 카드 상단 미니 홀리데이 리본 바 -->
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${topRibbonClass} opacity-80 group-hover:opacity-100"></div>
+                <article onclick="openDetailModal(${ev.id})" class="group relative bg-[#FFFDF9] border border-stone-300/90 ${hoverBorder} rounded-2xl overflow-hidden flex transition-all cursor-pointer shadow-2xs hover:shadow-md ${isEnded ? 'opacity-70' : ''}">
+                    <!-- 좌측 티켓 스텁 컬러 바 -->
+                    <div class="w-2 shrink-0 ${leftStripeColor}"></div>
 
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-3 pt-0.5">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                ${getStatusBadgeHtml(ev)}
-                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100/70 text-amber-950 border border-amber-200/60">
-                                    ${regObj.label} · ${ev.subArea}
-                                </span>
-                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${catObj.badgeClass}">
-                                    ${catObj.label}
-                                </span>
-                            </div>
+                    <div class="flex-1 p-4 sm:p-5 flex flex-col justify-between min-w-0">
+                        <!-- 상단: 에디토리얼 인덱스 번호 + 배지 + 찜 버튼 -->
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="font-editorial italic font-black text-2xl leading-none ${isUpcoming ? 'text-rose-800/40' : 'text-emerald-900/40'} select-none">
+                                        ${numStr}
+                                    </span>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${getStatusBadgeHtml(ev)}
+                                        <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#F3EDE3] text-stone-800">
+                                            ${regObj.label} · ${ev.subArea}
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded text-[11px] font-bold ${catObj.badgeClass}">
+                                            ${catObj.label}
+                                        </span>
+                                    </div>
+                                </div>
 
-                            <button 
-                                onclick="event.stopPropagation(); toggleBookmark(${ev.id})"
-                                class="p-2 rounded-xl border transition-all shrink-0
-                                ${isSaved ? 'bg-rose-700 border-rose-700 text-white shadow-2xs' : 'bg-white border-rose-200 text-slate-400 hover:text-rose-700'}"
-                                title="찜한 코스에 저장"
-                            >
-                                <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-white' : ''}"></i>
-                            </button>
-                        </div>
-
-                        <h3 class="text-base font-black text-slate-900 group-hover:text-rose-700 transition-colors leading-snug mb-1">
-                            ${ev.title}
-                        </h3>
-                        <p class="text-xs font-extrabold text-emerald-800 mb-1.5 flex items-center gap-1">
-                            <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-rose-600"></i>
-                            <span>${formatPeriod(ev.startDate, ev.endDate)}</span>
-                        </p>
-                        <p class="text-xs font-semibold text-slate-600 mb-3">${ev.venueName}</p>
-
-                        <!-- 도로명주소 + 네이버 지도 -->
-                        <div class="bg-[#F8F4EC] border border-amber-200/70 rounded-xl p-2.5 mb-3 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
-                            <div class="min-w-0 flex items-center gap-1.5">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-600 shrink-0"></i>
-                                <span class="text-xs text-slate-700 truncate" title="${ev.roadAddress}">${ev.roadAddress}</span>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
                                 <button 
-                                    onclick="copyText('${ev.roadAddress}', '도로명주소가 복사되었습니다.')"
-                                    class="p-1.5 rounded-lg bg-white hover:bg-amber-50 border border-amber-200/80 text-slate-500 hover:text-slate-800 transition-colors"
-                                    title="도로명주소 복사"
+                                    onclick="event.stopPropagation(); toggleBookmark(${ev.id})"
+                                    class="p-1.5 rounded-lg border transition-all shrink-0
+                                    ${isSaved ? 'bg-rose-800 border-rose-800 text-white' : 'bg-white border-stone-200 text-stone-400 hover:text-rose-800'}"
+                                    title="찜한 코스에 저장"
                                 >
-                                    <i data-lucide="copy" class="w-3 h-3"></i>
+                                    <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-white' : ''}"></i>
                                 </button>
-                                <a 
-                                    href="${naverMapUrl}" 
-                                    target="_blank" 
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#03C75A] hover:bg-[#02b351] text-white text-[11px] font-extrabold transition-colors"
-                                >
-                                    <span>네이버 지도 ↗</span>
-                                </a>
+                            </div>
+
+                            <!-- 타이틀 & 기간 -->
+                            <h3 class="text-base font-black text-stone-900 group-hover:text-rose-800 transition-colors leading-snug mb-1">
+                                ${ev.title}
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mb-3">
+                                <span class="font-extrabold text-emerald-900 flex items-center gap-1">
+                                    <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-rose-700"></i>
+                                    ${formatPeriod(ev.startDate, ev.endDate)}
+                                </span>
+                                <span class="text-stone-400">|</span>
+                                <span class="font-semibold text-stone-600 truncate">${ev.venueName}</span>
+                            </div>
+
+                            <!-- 도로명주소 바 -->
+                            <div class="bg-[#F6F1E9] border border-stone-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+                                <div class="min-w-0 flex items-center gap-1.5">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-700 shrink-0"></i>
+                                    <span class="text-xs text-stone-700 truncate" title="${ev.roadAddress}">${ev.roadAddress}</span>
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button 
+                                        onclick="copyText('${ev.roadAddress}', '도로명주소가 복사되었습니다.')"
+                                        class="p-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-500 hover:text-stone-900 transition-colors"
+                                        title="도로명주소 복사"
+                                    >
+                                        <i data-lucide="copy" class="w-3 h-3"></i>
+                                    </button>
+                                    <a 
+                                        href="${naverMapUrl}" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#03C75A] hover:bg-[#02b351] text-white text-[11px] font-extrabold transition-colors"
+                                    >
+                                        <span>지도 ↗</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- 하단 웨이팅 / 주차 / 정확한 입장·예약 방식 텍스트 -->
-                    <div class="pt-3 border-t border-amber-100 space-y-2">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            ${getWalkInBadgeHtml(ev.walkIn)}
-                            ${getParkingBadgeHtml(ev.parking)}
-                        </div>
+                        <!-- 티켓 절취선(Perforated Line) -->
+                        <div class="ticket-divider my-3.5 border-t border-dashed border-stone-300"></div>
 
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="text-xs text-slate-500 truncate">
-                                입장/예약: <strong class="text-slate-800">${ev.bookingMethod}</strong>
+                        <!-- 티켓 하단 스텁: 웨이팅·주차 배지 + 직통 예약 버튼 -->
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${getWalkInBadgeHtml(ev.walkIn)}
+                                ${getParkingBadgeHtml(ev.parking)}
                             </div>
-                            ${showBookingBtn ? `
-                                <a 
-                                    href="${ev.bookingUrl}" 
-                                    target="_blank" 
-                                    rel="noopener noreferrer"
-                                    onclick="event.stopPropagation()"
-                                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-[11px] font-extrabold transition-colors shadow-2xs"
-                                >
-                                    <span>${ev.bookingLabel || '예약 바로가기 ↗'}</span>
-                                </a>
-                            ` : ''}
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-xs text-stone-500 truncate">
+                                    입장: <strong class="text-stone-800">${ev.bookingMethod}</strong>
+                                </div>
+                                ${showBookingBtn ? `
+                                    <a 
+                                        href="${ev.bookingUrl}" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        onclick="event.stopPropagation()"
+                                        class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-800 hover:bg-rose-900 text-amber-100 text-[11px] font-extrabold transition-colors"
+                                    >
+                                        <span>${ev.bookingLabel || '예약 바로가기 ↗'}</span>
+                                    </a>
+                                ` : ''}
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -1851,7 +1893,7 @@
             let cellsHtml = '';
 
             for (let i = 0; i < firstDay; i++) {
-                cellsHtml += `<div class="bg-slate-50/50 min-h-[115px] p-1.5"></div>`;
+                cellsHtml += `<div class="bg-stone-100/50 min-h-[115px] p-1.5"></div>`;
             }
 
             for (let day = 1; day <= daysInMonth; day++) {
@@ -1868,9 +1910,9 @@
                 const isSelected = dateStr === state.selectedCalDate;
                 const dayOfWeek = (firstDay + day - 1) % 7;
 
-                let dayColor = 'text-slate-700';
-                if (dayOfWeek === 0) dayColor = 'text-rose-500';
-                if (dayOfWeek === 6) dayColor = 'text-blue-500';
+                let dayColor = 'text-stone-700';
+                if (dayOfWeek === 0) dayColor = 'text-rose-600';
+                if (dayOfWeek === 6) dayColor = 'text-emerald-700';
 
                 const visibleItems = activeOnDay.slice(0, 3);
                 const hiddenCount = activeOnDay.length - visibleItems.length;
@@ -1880,8 +1922,8 @@
                     const isStart = ev.startDate === dateStr;
                     const isEnd = ev.endDate === dateStr;
                     let edgeTag = '';
-                    if (isStart) edgeTag = `<span class="font-black text-[9px] px-1 rounded bg-white/80 text-slate-900 mr-0.5">시작</span>`;
-                    else if (isEnd) edgeTag = `<span class="font-black text-[9px] px-1 rounded bg-rose-600 text-white mr-0.5">마감</span>`;
+                    if (isStart) edgeTag = `<span class="font-black text-[9px] px-1 rounded bg-white/80 text-stone-900 mr-0.5">시작</span>`;
+                    else if (isEnd) edgeTag = `<span class="font-black text-[9px] px-1 rounded bg-rose-700 text-white mr-0.5">마감</span>`;
 
                     return `
                         <div 
@@ -1898,15 +1940,15 @@
                     <div 
                         onclick="selectCalendarDate('${dateStr}')"
                         class="min-h-[115px] p-1.5 cursor-pointer transition-colors flex flex-col justify-between
-                        ${isSelected ? 'bg-indigo-50/60 ring-2 ring-inset ring-indigo-600' : 'hover:bg-slate-50'}"
+                        ${isSelected ? 'bg-rose-50/70 ring-2 ring-inset ring-rose-700' : 'hover:bg-amber-50/40'}"
                     >
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold
-                                    ${isToday ? 'bg-slate-900 text-white shadow-2xs' : dayColor}">
+                                    ${isToday ? 'bg-rose-800 text-white shadow-2xs' : dayColor}">
                                     ${day}
                                 </span>
-                                ${activeOnDay.length > 0 ? `<span class="text-[10px] font-bold text-slate-400">${activeOnDay.length}</span>` : ''}
+                                ${activeOnDay.length > 0 ? `<span class="text-[10px] font-bold text-stone-400">${activeOnDay.length}</span>` : ''}
                             </div>
                             <div class="space-y-1">
                                 ${pillsHtml}
@@ -1915,7 +1957,7 @@
                         ${hiddenCount > 0 ? `
                             <button 
                                 onclick="event.stopPropagation(); openDayOverflowModal('${dateStr}')"
-                                class="mt-1 text-left text-[10px] font-extrabold text-indigo-600 hover:text-indigo-800 pl-1"
+                                class="mt-1 text-left text-[10px] font-extrabold text-rose-700 hover:text-rose-900 pl-1"
                             >
                                 +${hiddenCount}개 더보기
                             </button>
@@ -1943,8 +1985,8 @@
             const listContainer = document.getElementById('selectedDateEventList');
             if (activeList.length === 0) {
                 listContainer.innerHTML = `
-                    <div class="py-10 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                        <p class="text-xs font-semibold text-slate-400">선택한 날짜에 운영 중인 팝업이 없습니다.</p>
+                    <div class="py-10 text-center bg-[#F6F1E9] rounded-xl border border-dashed border-stone-300">
+                        <p class="text-xs font-semibold text-stone-500">선택한 날짜에 운영 중인 팝업이 없습니다.</p>
                     </div>
                 `;
                 return;
@@ -1957,22 +1999,22 @@
                 const showBookingBtn = hasValidBookingUrl(ev);
 
                 return `
-                    <div onclick="openDetailModal(${ev.id})" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-slate-400 cursor-pointer transition-all">
+                    <div onclick="openDetailModal(${ev.id})" class="p-3.5 rounded-xl border border-stone-200 bg-[#F6F1E9]/70 hover:bg-white hover:border-rose-700 cursor-pointer transition-all">
                         <div class="flex items-center justify-between gap-1.5 mb-1.5">
                             <div class="flex items-center gap-1.5">
-                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200/80 text-slate-800">${regObj.label}·${ev.subArea}</span>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-stone-200/80 text-stone-800">${regObj.label}·${ev.subArea}</span>
                                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${catObj.badgeClass}">${catObj.label}</span>
                             </div>
-                            ${ev.startDate === dateStr ? '<span class="text-[10px] font-extrabold text-indigo-600">오픈일</span>' : ''}
-                            ${ev.endDate === dateStr ? '<span class="text-[10px] font-extrabold text-rose-600">마감일</span>' : ''}
+                            ${ev.startDate === dateStr ? '<span class="text-[10px] font-extrabold text-emerald-700">오픈일</span>' : ''}
+                            ${ev.endDate === dateStr ? '<span class="text-[10px] font-extrabold text-rose-700">마감일</span>' : ''}
                         </div>
-                        <h4 class="text-xs font-extrabold text-slate-900 leading-snug mb-1">${ev.title}</h4>
-                        <p class="text-[11px] font-bold text-indigo-600 mb-1.5">${formatPeriod(ev.startDate, ev.endDate)}</p>
-                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60" onclick="event.stopPropagation()">
-                            <span class="text-[11px] text-slate-500 truncate">${ev.roadAddress}</span>
+                        <h4 class="text-xs font-extrabold text-stone-900 leading-snug mb-1">${ev.title}</h4>
+                        <p class="text-[11px] font-bold text-emerald-800 mb-1.5">${formatPeriod(ev.startDate, ev.endDate)}</p>
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-stone-300" onclick="event.stopPropagation()">
+                            <span class="text-[11px] text-stone-500 truncate">${ev.roadAddress}</span>
                             <div class="flex items-center gap-1 shrink-0">
                                 ${showBookingBtn ? `
-                                    <a href="${ev.bookingUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold">
+                                    <a href="${ev.bookingUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-rose-800 text-white text-[10px] font-extrabold">
                                         예약 ↗
                                     </a>
                                 ` : ''}
@@ -2040,11 +2082,11 @@
             const calBtn = document.getElementById('btnViewCalendar');
 
             if (mode === 'list') {
-                listBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-2xs transition-all';
-                calBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+                listBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-stone-900 shadow-2xs transition-all';
+                calBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition-all';
             } else {
-                calBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-2xs transition-all';
-                listBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+                calBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-stone-900 shadow-2xs transition-all';
+                listBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition-all';
             }
             renderCurrentView();
         }
@@ -2076,10 +2118,10 @@
             const idx = state.savedIds.indexOf(id);
             if (idx > -1) {
                 state.savedIds.splice(idx, 1);
-                showToast('관심 일정에서 해제되었습니다.');
+                showToast('찜한 코스에서 해제되었습니다.');
             } else {
                 state.savedIds.push(id);
-                showToast('관심 일정에 저장되었습니다.');
+                showToast('찜한 코스에 저장되었습니다.');
             }
             persistSavedIds(state.savedIds);
             renderFilterUI();
@@ -2115,8 +2157,8 @@
             const status = getEventStatus(ev);
 
             document.getElementById('modalBadges').innerHTML = `
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-800">${regObj.label} · ${ev.subArea}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${catObj.badgeClass}">${catObj.label}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#F3EDE3] text-stone-800">${regObj.label} · ${ev.subArea}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${catObj.badgeClass}">${catObj.label}</span>
                 ${getWalkInBadgeHtml(ev.walkIn)}
             `;
 
@@ -2128,16 +2170,15 @@
             const statusBadge = document.getElementById('modalStatusBadge');
             if (status === 'ended') {
                 statusBadge.textContent = '종료됨';
-                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-600 text-white shrink-0';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-stone-600 text-white shrink-0';
             } else if (status === 'upcoming') {
                 statusBadge.textContent = '오픈 예정';
-                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-500 text-white shrink-0';
+                statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-600 text-white shrink-0';
             } else {
                 statusBadge.textContent = '진행중';
                 statusBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-white shrink-0';
             }
 
-            // 검증된 직통 예약 링크가 존재할 때만 모달 액션 박스 표시
             const actionBox = document.getElementById('modalBookingActionBox');
             const openInfoEl = document.getElementById('modalBookingOpenInfo');
             const directLinkEl = document.getElementById('modalDirectBookingLink');
@@ -2172,11 +2213,11 @@
             const btn = document.getElementById('modalBookmarkBtn');
             const isSaved = state.savedIds.includes(state.activeModalId);
             if (isSaved) {
-                btn.className = 'flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-indigo-50 border border-indigo-200 text-indigo-700 transition-all';
-                btn.innerHTML = `<i data-lucide="bookmark-check" class="w-4 h-4"></i><span>관심 일정 저장됨</span>`;
+                btn.className = 'flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-rose-50 border border-rose-300 text-rose-800 transition-all';
+                btn.innerHTML = `<i data-lucide="bookmark-check" class="w-4 h-4"></i><span>찜한 코스에 저장됨</span>`;
             } else {
-                btn.className = 'flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-slate-200 hover:bg-slate-50 text-slate-800 transition-all';
-                btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4"></i><span>관심 일정 저장</span>`;
+                btn.className = 'flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-stone-300 hover:bg-stone-100 text-stone-800 transition-all';
+                btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4"></i><span>찜한 코스에 저장</span>`;
             }
             lucide.createIcons();
         }
@@ -2201,13 +2242,13 @@
             document.getElementById('overflowModalList').innerHTML = activeOnDay.map(ev => {
                 const catObj = getCategoryObj(ev.category);
                 return `
-                    <div onclick="closeDayOverflowModal(); openDetailModal(${ev.id})" class="p-3 rounded-xl border border-slate-200 hover:border-slate-400 cursor-pointer transition-all">
+                    <div onclick="closeDayOverflowModal(); openDetailModal(${ev.id})" class="p-3 rounded-xl border border-stone-200 hover:border-rose-700 cursor-pointer transition-all">
                         <div class="flex items-center gap-1.5 mb-1">
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${ev.subArea}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-stone-100 text-stone-700">${ev.subArea}</span>
                             <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${catObj.badgeClass}">${catObj.label}</span>
                         </div>
-                        <p class="text-xs font-extrabold text-slate-900">${ev.title}</p>
-                        <p class="text-[11px] font-bold text-indigo-600 mt-0.5">${formatPeriod(ev.startDate, ev.endDate)}</p>
+                        <p class="text-xs font-extrabold text-stone-900">${ev.title}</p>
+                        <p class="text-[11px] font-bold text-emerald-800 mt-0.5">${formatPeriod(ev.startDate, ev.endDate)}</p>
                     </div>
                 `;
             }).join('');
@@ -2222,7 +2263,6 @@
             }
         }
 
-        // ==================== 사이트 소개 / 개인정보처리방침 / 문의 모달 제어 ====================
         function openInfoModal(type) {
             const titleEl = document.getElementById('infoModalTitle');
             const bodyEl = document.getElementById('infoModalBody');
@@ -2230,26 +2270,26 @@
             if (type === 'about') {
                 titleEl.textContent = 'POP:SPOT 사이트 소개';
                 bodyEl.innerHTML = `
-                    <p><strong class="text-slate-900">POP:SPOT (팝스팟)</strong>은 서울 성수동·여의도 더현대·홍대·한남·잠실을 비롯해 경기, 부산, 대구, 대전·광주 등 전국 주요 상권의 팝업스토어와 특별 전시 일정을 한곳에서 조회할 수 있는 큐레이션 레이더 서비스입니다.</p>
-                    <p>브랜드 공식 채널과 예매처 공지를 바탕으로 <strong>운영 기간, 입장·예약 방식, 현장 웨이팅 가능 여부, 주차 안내, 정확한 도로명주소</strong>를 정제하여 제공하며, 리스트 뷰와 월간 캘린더 뷰를 통해 방문 일정을 직관적으로 계획할 수 있습니다.</p>
+                    <p><strong class="text-stone-900">POP:SPOT (팝스팟)</strong>은 서울 성수동·여의도 더현대·홍대·한남·잠실을 비롯해 경기, 부산, 대구, 대전·광주 등 전국 주요 상권의 팝업스토어와 특별 전시 일정을 한곳에서 조회할 수 있는 큐레이션 레이더 서비스입니다.</p>
+                    <p>브랜드 공식 채널과 예매처 공지를 바탕으로 <strong>운영 기간, 입장·예약 방식, 현장 웨이팅 가능 여부, 주차 안내, 정확한 도로명주소</strong>를 정제하여 제공하며, 티켓북 리스트와 월간 캘린더를 통해 방문 일정을 직관적으로 계획할 수 있습니다.</p>
                 `;
             } else if (type === 'privacy') {
                 titleEl.textContent = '개인정보처리방침';
                 bodyEl.innerHTML = `
-                    <p><strong class="text-slate-900">1. 개인정보의 수집 및 이용 목적</strong><br>POP:SPOT은 별도의 회원가입 없이 누구나 이용할 수 있으며, 이용자의 성명·연락처 등 민감한 개인정보를 서버에 수집하거나 저장하지 않습니다. 관심 일정 저장 기능은 이용자 기기 브라우저의 로컬 스토리지(LocalStorage)에만 저장됩니다.</p>
-                    <p><strong class="text-slate-900">2. 쿠키(Cookie) 및 맞춤형 광고 안내 (Google AdSense)</strong><br>본 사이트는 서비스 운영 및 콘텐츠 제공을 위해 Google 애드센스 등 제3자 광고 서비스를 게재할 수 있습니다. Google을 포함한 제3자 공급업체는 이용자의 이전 웹사이트 방문 기록을 기반으로 광고를 게재하기 위해 쿠키를 사용합니다. 이용자는 Google 광고 설정(<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">adssettings.google.com</a>)에서 맞춤형 광고를 언제든지 해제할 수 있습니다.</p>
-                    <p><strong class="text-slate-900">3. 면책 고지</strong><br>각 팝업스토어의 운영 시간 및 입장·예약 정책은 주최 측 사정에 따라 예고 없이 변경될 수 있으므로 방문 전 공식 채널 공지를 함께 확인하시기 바랍니다.</p>
+                    <p><strong class="text-stone-900">1. 개인정보의 수집 및 이용 목적</strong><br>POP:SPOT은 별도의 회원가입 없이 누구나 이용할 수 있으며, 이용자의 성명·연락처 등 민감한 개인정보를 서버에 수집하거나 저장하지 않습니다. 찜한 코스 저장 기능은 이용자 기기 브라우저의 로컬 스토리지(LocalStorage)에만 저장됩니다.</p>
+                    <p><strong class="text-stone-900">2. 쿠키(Cookie) 및 맞춤형 광고 안내 (Google AdSense)</strong><br>본 사이트는 서비스 운영 및 콘텐츠 제공을 위해 Google 애드센스 등 제3자 광고 서비스를 게재할 수 있습니다. Google을 포함한 제3자 공급업체는 이용자의 이전 웹사이트 방문 기록을 기반으로 광고를 게재하기 위해 쿠키를 사용합니다. 이용자는 Google 광고 설정(<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-rose-700 underline">adssettings.google.com</a>)에서 맞춤형 광고를 언제든지 해제할 수 있습니다.</p>
+                    <p><strong class="text-stone-900">3. 면책 고지</strong><br>각 팝업스토어의 운영 시간 및 입장·예약 정책은 주최 측 사정에 따라 예고 없이 변경될 수 있으므로 방문 전 공식 채널 공지를 함께 확인하시기 바랍니다.</p>
                 `;
             } else if (type === 'contact') {
                 titleEl.textContent = '문의 및 신규 팝업 제보';
                 bodyEl.innerHTML = `
                     <p>신규 팝업스토어·전시 일정 등록 요청, 정보 수정 제보, 제휴 및 기타 문의 사항은 아래 이메일로 연락해 주시면 확인 후 신속히 반영하겠습니다.</p>
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                    <div class="p-3.5 rounded-xl bg-[#F6F1E9] border border-stone-200 flex items-center justify-between gap-2">
                         <div>
-                            <span class="text-[11px] font-bold text-slate-400 block">공식 문의 메일</span>
-                            <strong class="text-slate-900 text-sm">contact@popspot.kr</strong>
+                            <span class="text-[11px] font-bold text-stone-400 block">공식 문의 메일</span>
+                            <strong class="text-stone-900 text-sm">contact@popspot.kr</strong>
                         </div>
-                        <button onclick="copyText('contact@popspot.kr', '이메일 주소가 복사되었습니다.')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800 transition-colors">
+                        <button onclick="copyText('contact@popspot.kr', '이메일 주소가 복사되었습니다.')" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-[11px] font-bold hover:bg-rose-900 transition-colors">
                             주소 복사
                         </button>
                     </div>
@@ -2310,8 +2350,8 @@
         function showToast(msg) {
             const container = document.getElementById('toastContainer');
             const el = document.createElement('div');
-            el.className = 'bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 fade-in';
-            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${msg}</span>`;
+            el.className = 'bg-[#3B0712] text-amber-100 border border-amber-300/30 text-xs font-bold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 fade-in';
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>${msg}</span>`;
             container.appendChild(el);
 
             setTimeout(() => {
