@@ -151,11 +151,115 @@
     </div>
 
     <!-- ==================== 에디토리얼 2단 비대칭 워크스페이스 ==================== -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-8">
+        
+        <!-- ==================== [모바일 전용 (< lg): 초슬림 스티키 헤더 & 접이식 상세필터 드로어] ==================== -->
+        <div class="lg:hidden sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-2.5 pb-2 bg-[#FAF5EE]/95 backdrop-blur-md border-b border-stone-300/80 mb-4 shadow-2xs">
+            <!-- 1단: 브랜드 로고 + 찜 + 검색/상세필터 토글 버튼 -->
+            <div class="flex items-center justify-between gap-2 pb-2">
+                <div onclick="window.location.reload()" title="페이지 새로고침" class="cursor-pointer inline-flex items-center gap-2 shrink-0">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#881337] to-[#064E3B] text-amber-300 font-black text-xs flex items-center justify-center shadow-2xs border border-amber-300/40">
+                        P:S
+                    </div>
+                    <div>
+                        <span class="font-black text-base tracking-tight text-stone-900 block leading-none">POP<span class="text-rose-700">:</span>SPOT</span>
+                        <span class="font-editorial italic text-[10px] text-rose-800 font-bold">Holiday Radar</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <!-- 모바일 찜 필터 버튼 -->
+                    <button 
+                        id="mobileSavedFilterBtn"
+                        onclick="toggleSavedOnly()"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-stone-700 border border-stone-300 transition-all"
+                        title="저장한 찜 코스만 보기"
+                    >
+                        <i data-lucide="gift" class="w-3.5 h-3.5 text-rose-700"></i>
+                        <span id="mobileSavedCountBadge" class="font-black">2</span>
+                    </button>
+
+                    <!-- 모바일 검색·상세필터 드로어 토글 버튼 -->
+                    <button 
+                        id="mobileFilterDrawerToggleBtn"
+                        onclick="toggleMobileFilterDrawer()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#881337] text-amber-100 shadow-2xs transition-all"
+                    >
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <span>검색·필터</span>
+                        <span id="mobileActiveFilterBadge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-300 text-rose-950 text-[10px] font-black">0</span>
+                        <i id="mobileDrawerChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2단: 한 줄 가로 스크롤 권역 칩 (전체·서울·경기/인천·부산·대구·대전/광주) -->
+            <div id="mobileRegionTabContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                <!-- JS 렌더링 -->
+            </div>
+
+            <!-- 3단: 기본 접힘 상태의 모바일 상세필터 드로어 -->
+            <div id="mobileFilterDrawer" class="hidden mt-2.5 pt-3 border-t border-dashed border-stone-300 space-y-3 max-h-[72vh] overflow-y-auto pr-0.5 fade-in">
+                <!-- 통합 검색 -->
+                <div class="relative">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-rose-800/70 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="mobileSearchInput"
+                        placeholder="팝업명, 브랜드, 성수, 더현대 검색..." 
+                        class="w-full pl-9 pr-8 py-2 bg-white border border-stone-300 focus:border-rose-800 rounded-xl text-xs font-medium outline-none"
+                        oninput="handleSearch(this.value)"
+                    >
+                    <button id="mobileClearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- 세부 상권 -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-rose-900/80">세부 상권 · 스팟</span>
+                        <button onclick="resetAllFilters()" id="mobileResetFilterChip" class="hidden text-[11px] font-extrabold text-rose-700 underline">
+                            필터 초기화 ↺
+                        </button>
+                    </div>
+                    <div id="mobileSubAreaContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- 카테고리 -->
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-rose-900/80 block mb-1.5">카테고리</span>
+                    <div id="mobileCategoryContainer" class="flex flex-wrap gap-1.5">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- 실용 조건 퀵 체크 -->
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button id="mobileToggleWalkInBtn" onclick="toggleQuickFilter('walkInOnly')" class="px-2 py-2 rounded-xl text-[11px] font-bold border border-stone-200 bg-white text-stone-700 text-center transition-all">
+                        현장웨이팅
+                    </button>
+                    <button id="mobileToggleParkingBtn" onclick="toggleQuickFilter('parkingOnly')" class="px-2 py-2 rounded-xl text-[11px] font-bold border border-stone-200 bg-white text-stone-700 text-center transition-all">
+                        주차가능
+                    </button>
+                    <button id="mobileToggleBookingLinkBtn" onclick="toggleQuickFilter('bookingLinkOnly')" class="px-2 py-2 rounded-xl text-[11px] font-bold border border-stone-200 bg-white text-stone-700 text-center transition-all">
+                        예약링크
+                    </button>
+                </div>
+
+                <!-- 드로어 닫기 / 결과 보기 버튼 -->
+                <button onclick="toggleMobileFilterDrawer(false)" class="w-full py-2.5 rounded-xl bg-stone-900 text-amber-200 text-xs font-extrabold tracking-wide">
+                    선택 조건으로 결과 보기
+                </button>
+            </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-            <!-- ==================== [좌측 고정 사이드바: 홀리데이 컨시어지 인덱스 (4컬럼)] ==================== -->
-            <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-6 space-y-4">
+            <!-- ==================== [좌측 고정 사이드바: 데스크톱 전용 홀리데이 컨시어지 인덱스 (lg 이상)] ==================== -->
+            <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 lg:sticky lg:top-6 space-y-4">
                 
                 <!-- 1. 매거진 마스트헤드(제호) & 크리스마스 트리 아트워크 카드 -->
                 <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#881337] via-[#7F1D1D] to-[#064E3B] text-white p-5 shadow-sm border border-amber-300/35">
@@ -1778,6 +1882,7 @@
             bookingLinkOnly: false,
             savedOnly: false,
             searchQuery: '',
+            mobileDrawerOpen: false,
             viewMode: 'list',
             calYear: TODAY_PARTS[0],
             calMonth: TODAY_PARTS[1],
@@ -1785,6 +1890,14 @@
             savedIds: loadSavedIds(),
             activeModalId: null
         };
+
+        function toggleMobileFilterDrawer(forceState) {
+            state.mobileDrawerOpen = typeof forceState === 'boolean' ? forceState : !state.mobileDrawerOpen;
+            const drawer = document.getElementById('mobileFilterDrawer');
+            const chevron = document.getElementById('mobileDrawerChevron');
+            if (drawer) drawer.classList.toggle('hidden', !state.mobileDrawerOpen);
+            if (chevron) chevron.style.transform = state.mobileDrawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
 
         function init() {
             const dotDate = TODAY_STR.replace(/-/g, '.');
@@ -1950,38 +2063,47 @@
         }
 
         function renderFilterUI() {
-            document.getElementById('regionTabContainer').innerHTML = REGIONS.map(reg => {
+            const regionButtonsHtml = REGIONS.map(reg => {
                 const active = state.region === reg.id;
                 return `
-                    <button onclick="selectRegion('${reg.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all
+                    <button onclick="selectRegion('${reg.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition-all
                         ${active ? 'bg-[#064E3B] text-white shadow-2xs' : 'bg-[#F3EDE3] text-stone-700 hover:bg-stone-200/80'}">
                         ${reg.label}
                     </button>
                 `;
             }).join('');
+            document.getElementById('regionTabContainer').innerHTML = regionButtonsHtml;
+            const mobRegionEl = document.getElementById('mobileRegionTabContainer');
+            if (mobRegionEl) mobRegionEl.innerHTML = regionButtonsHtml;
 
             const currentRegionObj = getRegionObj(state.region);
             const subAreas = ['all', ...currentRegionObj.subAreas];
-            document.getElementById('subAreaContainer').innerHTML = subAreas.map(sub => {
+            const subAreaButtonsHtml = subAreas.map(sub => {
                 const active = state.subArea === sub;
                 const label = sub === 'all' ? `${currentRegionObj.label === '전체' ? '전국 전체' : currentRegionObj.label + ' 전체'}` : sub;
                 return `
-                    <button onclick="selectSubArea('${sub}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all
+                    <button onclick="selectSubArea('${sub}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border shrink-0 transition-all
                         ${active ? 'bg-rose-50 border-rose-700 text-rose-800' : 'bg-white border-stone-200 text-stone-600 hover:bg-amber-50/40'}">
                         ${label}
                     </button>
                 `;
             }).join('');
+            document.getElementById('subAreaContainer').innerHTML = subAreaButtonsHtml;
+            const mobSubEl = document.getElementById('mobileSubAreaContainer');
+            if (mobSubEl) mobSubEl.innerHTML = subAreaButtonsHtml;
 
-            document.getElementById('categoryContainer').innerHTML = CATEGORIES.map(cat => {
+            const categoryButtonsHtml = CATEGORIES.map(cat => {
                 const active = state.category === cat.id;
                 return `
-                    <button onclick="selectCategory('${cat.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all
+                    <button onclick="selectCategory('${cat.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all
                         ${active ? 'bg-[#881337] text-white shadow-2xs' : 'bg-white border border-stone-200 text-stone-600 hover:bg-amber-50/40'}">
                         ${cat.label}
                     </button>
                 `;
             }).join('');
+            document.getElementById('categoryContainer').innerHTML = categoryButtonsHtml;
+            const mobCatEl = document.getElementById('mobileCategoryContainer');
+            if (mobCatEl) mobCatEl.innerHTML = categoryButtonsHtml;
 
             document.getElementById('statusFilterContainer').innerHTML = STATUS_TABS.map(tab => {
                 const active = state.statusFilter === tab.id;
@@ -1997,22 +2119,65 @@
             walkBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
                 state.walkInOnly ? 'border-sky-600 bg-sky-50 text-sky-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
             }`;
+            const mobWalkBtn = document.getElementById('mobileToggleWalkInBtn');
+            if (mobWalkBtn) {
+                mobWalkBtn.className = `px-2 py-2 rounded-xl text-[11px] font-bold border text-center transition-all ${
+                    state.walkInOnly ? 'border-sky-600 bg-sky-50 text-sky-900' : 'border-stone-200 bg-white text-stone-700'
+                }`;
+            }
 
             const parkBtn = document.getElementById('toggleParkingBtn');
             parkBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
                 state.parkingOnly ? 'border-emerald-700 bg-emerald-50 text-emerald-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
             }`;
+            const mobParkBtn = document.getElementById('mobileToggleParkingBtn');
+            if (mobParkBtn) {
+                mobParkBtn.className = `px-2 py-2 rounded-xl text-[11px] font-bold border text-center transition-all ${
+                    state.parkingOnly ? 'border-emerald-700 bg-emerald-50 text-emerald-900' : 'border-stone-200 bg-white text-stone-700'
+                }`;
+            }
 
             const bookBtn = document.getElementById('toggleBookingLinkBtn');
             bookBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
                 state.bookingLinkOnly ? 'border-rose-700 bg-rose-50 text-rose-900' : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
             }`;
+            const mobBookBtn = document.getElementById('mobileToggleBookingLinkBtn');
+            if (mobBookBtn) {
+                mobBookBtn.className = `px-2 py-2 rounded-xl text-[11px] font-bold border text-center transition-all ${
+                    state.bookingLinkOnly ? 'border-rose-700 bg-rose-50 text-rose-900' : 'border-stone-200 bg-white text-stone-700'
+                }`;
+            }
+
+            // 모바일 상세필터 활성 카운트 배지 업데이트
+            let activeDetailCount = 0;
+            if (state.subArea !== 'all') activeDetailCount++;
+            if (state.category !== 'all') activeDetailCount++;
+            if (state.walkInOnly) activeDetailCount++;
+            if (state.parkingOnly) activeDetailCount++;
+            if (state.bookingLinkOnly) activeDetailCount++;
+            if (state.searchQuery.trim() !== '') activeDetailCount++;
+
+            const mobBadge = document.getElementById('mobileActiveFilterBadge');
+            if (mobBadge) {
+                mobBadge.textContent = activeDetailCount;
+                mobBadge.classList.toggle('hidden', activeDetailCount === 0);
+            }
 
             document.getElementById('savedCountBadge').textContent = state.savedIds.length;
+            const mobSavedBadge = document.getElementById('mobileSavedCountBadge');
+            if (mobSavedBadge) mobSavedBadge.textContent = state.savedIds.length;
+
             const savedBtn = document.getElementById('savedFilterBtn');
             savedBtn.className = state.savedOnly
                 ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-300 text-rose-950 border border-amber-200 transition-all'
                 : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-all';
+
+            const mobSavedBtn = document.getElementById('mobileSavedFilterBtn');
+            if (mobSavedBtn) {
+                mobSavedBtn.className = state.savedOnly
+                    ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-300 text-rose-950 border border-amber-400 transition-all'
+                    : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-stone-700 border border-stone-300 transition-all';
+            }
         }
 
         function renderCurrentView() {
@@ -2027,6 +2192,8 @@
                                state.statusFilter !== 'all' ||
                                state.walkInOnly || state.parkingOnly || state.bookingLinkOnly || state.savedOnly || state.searchQuery !== '';
             document.getElementById('resetFilterChip').classList.toggle('hidden', !isFiltered);
+            const mobResetChip = document.getElementById('mobileResetFilterChip');
+            if (mobResetChip) mobResetChip.classList.toggle('hidden', !isFiltered);
 
             const listEl = document.getElementById('listViewSection');
             const calEl = document.getElementById('calendarViewSection');
@@ -2045,7 +2212,7 @@
             if (state.viewMode === 'list') {
                 calEl.classList.add('hidden');
                 listEl.classList.remove('hidden');
-                renderEditorialTicketList(listEl, filtered);
+                renderEditorialSections(filtered, listEl);
             } else {
                 listEl.classList.add('hidden');
                 calEl.classList.remove('hidden');
@@ -2055,11 +2222,10 @@
             lucide.createIcons();
         }
 
-        // 에디토리얼 티켓북 스타일 2단 그리드 렌더링
-        function renderEditorialTicketList(container, filtered) {
-            const activeEvents = filtered.filter(ev => getEventStatus(ev) === 'active');
-            const upcomingEvents = filtered.filter(ev => getEventStatus(ev) === 'upcoming');
-            const endedEvents = filtered.filter(ev => getEventStatus(ev) === 'ended');
+        function renderEditorialSections(filteredEvents, container) {
+            const activeEvents = filteredEvents.filter(ev => getEventStatus(ev) === 'active');
+            const upcomingEvents = filteredEvents.filter(ev => getEventStatus(ev) === 'upcoming');
+            const endedEvents = filteredEvents.filter(ev => getEventStatus(ev) === 'ended');
 
             let html = '';
 
@@ -2072,7 +2238,7 @@
                                 <h2 class="text-base sm:text-lg font-black text-stone-900">현재 진행 중인 크리스마스·연말 팝업</h2>
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#064E3B] text-amber-200">${activeEvents.length}곳</span>
                             </div>
-                            <p class="text-xs text-stone-500 font-medium">오늘 바로 방문 가능하거나 사전예약·현장 웨이팅이 운영 중입니다.</p>
+                            <p class="text-xs text-stone-500 font-medium">오늘 바로 방문할 수 있는 운영 중 일정입니다.</p>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             ${activeEvents.map((ev, idx) => createEditorialTicketHtml(ev, idx + 1)).join('')}
@@ -2424,12 +2590,25 @@
 
         function handleSearch(val) {
             state.searchQuery = val;
-            document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim().length === 0);
+            const deskInput = document.getElementById('searchInput');
+            const mobInput = document.getElementById('mobileSearchInput');
+            if (deskInput && deskInput.value !== val) deskInput.value = val;
+            if (mobInput && mobInput.value !== val) mobInput.value = val;
+
+            const hasVal = val.trim().length > 0;
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !hasVal);
+            const mobClear = document.getElementById('mobileClearSearchBtn');
+            if (mobClear) mobClear.classList.toggle('hidden', !hasVal);
+
+            renderFilterUI();
             renderCurrentView();
         }
 
         function clearSearch() {
-            document.getElementById('searchInput').value = '';
+            const deskInput = document.getElementById('searchInput');
+            const mobInput = document.getElementById('mobileSearchInput');
+            if (deskInput) deskInput.value = '';
+            if (mobInput) mobInput.value = '';
             handleSearch('');
         }
 
@@ -2498,8 +2677,13 @@
             state.bookingLinkOnly = false;
             state.savedOnly = false;
             state.searchQuery = '';
-            document.getElementById('searchInput').value = '';
+            const deskInput = document.getElementById('searchInput');
+            const mobInput = document.getElementById('mobileSearchInput');
+            if (deskInput) deskInput.value = '';
+            if (mobInput) mobInput.value = '';
             document.getElementById('clearSearchBtn').classList.add('hidden');
+            const mobClear = document.getElementById('mobileClearSearchBtn');
+            if (mobClear) mobClear.classList.add('hidden');
             renderFilterUI();
             renderCurrentView();
         }
