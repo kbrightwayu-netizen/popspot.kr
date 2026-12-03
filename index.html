@@ -671,10 +671,10 @@
     </div>
 
     <!-- ==================== 5. 상세 정보 모달 ==================== -->
-    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" onclick="closeDetailModal(event)">
-        <div class="bg-[#FFFDF9] rounded-2xl max-w-4xl w-full border-2 border-rose-200 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
-            <div class="h-1.5 w-full candy-cane-bar"></div>
-            <div class="p-5 sm:p-6 border-b border-dashed border-stone-300 flex items-start justify-between gap-4">
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="closeDetailModal(event)">
+        <div class="bg-[#FFFDF9] rounded-2xl max-w-4xl w-full max-h-[90dvh] flex flex-col border-2 border-rose-200 shadow-2xl overflow-hidden fade-in my-auto" onclick="event.stopPropagation()">
+            <div class="h-1.5 w-full candy-cane-bar shrink-0"></div>
+            <div class="p-4 sm:p-6 border-b border-dashed border-stone-300 flex items-start justify-between gap-4 shrink-0">
                 <div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-2" id="modalBadges"></div>
                     <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-stone-900 leading-snug">팝업 타이틀</h3>
@@ -685,9 +685,9 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 <!-- 좌측 컬럼: 기존 상세 정보 및 일정/찜 버튼 -->
-                <div class="lg:col-span-7 p-5 sm:p-6 space-y-4 overflow-y-auto max-h-[78vh]">
+                <div class="lg:col-span-7 p-4 sm:p-6 space-y-4 lg:overflow-y-auto lg:max-h-[75vh]">
                     <div class="bg-gradient-to-r from-[#4C0519] to-[#064E3B] text-white rounded-xl p-4 space-y-3">
                         <div class="flex items-start justify-between gap-3">
                             <div>
@@ -778,7 +778,7 @@
                 </div>
 
                 <!-- 우측 컬럼: 실시간 현장 톡 · 방문 후기 사이드 패널 -->
-                <div class="lg:col-span-5 bg-[#F8F4EC] border-t lg:border-t-0 lg:border-l border-dashed border-stone-300 p-4 sm:p-5 flex flex-col justify-between max-h-[78vh]">
+                <div class="lg:col-span-5 bg-[#F8F4EC] border-t lg:border-t-0 lg:border-l border-dashed border-stone-300 p-4 sm:p-5 flex flex-col justify-between lg:overflow-y-auto lg:max-h-[75vh]">
                     <!-- 상단 헤더 & 정렬 토글 -->
                     <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-200/90 shrink-0">
                         <div class="flex items-center gap-1.5">
@@ -793,7 +793,7 @@
                     </div>
 
                     <!-- 중앙 스크롤 댓글 피드 -->
-                    <div id="modalCommentList" class="flex-1 overflow-y-auto space-y-2.5 my-3 pr-1 min-h-[220px]">
+                    <div id="modalCommentList" class="lg:flex-1 lg:overflow-y-auto space-y-2.5 my-3 pr-1 min-h-[160px] lg:min-h-[220px]">
                         <!-- JS 렌더링 -->
                     </div>
 
