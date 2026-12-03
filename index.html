@@ -671,8 +671,8 @@
     </div>
 
     <!-- ==================== 5. 상세 정보 모달 ==================== -->
-    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDetailModal(event)">
-        <div class="bg-[#FFFDF9] rounded-2xl max-w-lg w-full border-2 border-rose-200 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" onclick="closeDetailModal(event)">
+        <div class="bg-[#FFFDF9] rounded-2xl max-w-4xl w-full border-2 border-rose-200 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
             <div class="h-1.5 w-full candy-cane-bar"></div>
             <div class="p-5 sm:p-6 border-b border-dashed border-stone-300 flex items-start justify-between gap-4">
                 <div>
@@ -685,93 +685,136 @@
                 </button>
             </div>
 
-            <div class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
-                <div class="bg-gradient-to-r from-[#4C0519] to-[#064E3B] text-white rounded-xl p-4 space-y-3">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-200/80 block">전체 운영 기간 & 입장/예약 방식</span>
-                            <p id="modalPeriodHighlight" class="text-sm font-extrabold mt-0.5">2026.12.01 ~ 2026.12.07</p>
-                            <p id="modalBookingHighlight" class="text-xs text-rose-100 mt-0.5">입장 및 예약 안내</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- 좌측 컬럼: 기존 상세 정보 및 일정/찜 버튼 -->
+                <div class="lg:col-span-7 p-5 sm:p-6 space-y-4 overflow-y-auto max-h-[78vh]">
+                    <div class="bg-gradient-to-r from-[#4C0519] to-[#064E3B] text-white rounded-xl p-4 space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-200/80 block">전체 운영 기간 & 입장/예약 방식</span>
+                                <p id="modalPeriodHighlight" class="text-sm font-extrabold mt-0.5">2026.12.01 ~ 2026.12.07</p>
+                                <p id="modalBookingHighlight" class="text-xs text-rose-100 mt-0.5">입장 및 예약 안내</p>
+                            </div>
+                            <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-white shrink-0">
+                                진행중
+                            </span>
                         </div>
-                        <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-white shrink-0">
-                            진행중
-                        </span>
-                    </div>
 
-                    <div id="modalBookingActionBox" class="hidden pt-2.5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="text-[11px] text-amber-300 font-bold flex items-center gap-1.5">
-                            <i data-lucide="bell-ring" class="w-3.5 h-3.5 shrink-0"></i>
-                            <span id="modalBookingOpenInfo">예약 안내</span>
-                        </div>
-                        <a id="modalDirectBookingLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-colors shrink-0 shadow-xs">
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                            <span id="modalDirectBookingLabel">예약 페이지 바로가기</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-extrabold text-emerald-950 flex items-center gap-1">
-                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-700"></i>
-                            장소 및 도로명주소
-                        </span>
-                        <div class="flex items-center gap-1.5">
-                            <button id="modalCopyAddrBtn" class="px-2 py-1 rounded-lg bg-white hover:bg-stone-50 border border-stone-200 text-[11px] font-bold text-stone-700 transition-colors">
-                                주소 복사
-                            </button>
-                            <a id="modalNaverMapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#03C75A] hover:bg-[#02b351] text-white text-[11px] font-extrabold transition-colors shadow-2xs">
-                                <span>네이버 지도 ↗</span>
+                        <div id="modalBookingActionBox" class="hidden pt-2.5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div class="text-[11px] text-amber-300 font-bold flex items-center gap-1.5">
+                                <i data-lucide="bell-ring" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span id="modalBookingOpenInfo">예약 안내</span>
+                            </div>
+                            <a id="modalDirectBookingLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-colors shrink-0 shadow-xs">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                <span id="modalDirectBookingLabel">예약 페이지 바로가기</span>
                             </a>
                         </div>
                     </div>
-                    <p id="modalVenueName" class="text-xs font-extrabold text-stone-900 mt-1">엠엠성수</p>
-                    <p id="modalRoadAddress" class="text-xs text-stone-600 mt-0.5">서울 성동구 연무장길 95</p>
-                </div>
 
-                <div class="bg-[#F6F1E9] rounded-xl p-4 border border-stone-200 space-y-3 text-xs">
-                    <div class="flex items-start gap-3">
-                        <i data-lucide="car" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="font-bold text-stone-800">주차 안내</span>
-                                <span id="modalParkingPill"></span>
+                    <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[11px] font-extrabold text-emerald-950 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-700"></i>
+                                장소 및 도로명주소
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button id="modalCopyAddrBtn" class="px-2 py-1 rounded-lg bg-white hover:bg-stone-50 border border-stone-200 text-[11px] font-bold text-stone-700 transition-colors">
+                                    주소 복사
+                                </button>
+                                <a id="modalNaverMapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#03C75A] hover:bg-[#02b351] text-white text-[11px] font-extrabold transition-colors shadow-2xs">
+                                    <span>네이버 지도 ↗</span>
+                                </a>
                             </div>
-                            <p id="modalParkingNote" class="text-stone-600 mt-0.5">주차 세부 안내</p>
+                        </div>
+                        <p id="modalVenueName" class="text-xs font-extrabold text-stone-900 mt-1">엠엠성수</p>
+                        <p id="modalRoadAddress" class="text-xs text-stone-600 mt-0.5">서울 성동구 연무장길 95</p>
+                    </div>
+
+                    <div class="bg-[#F6F1E9] rounded-xl p-4 border border-stone-200 space-y-3 text-xs">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="car" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-stone-800">주차 안내</span>
+                                    <span id="modalParkingPill"></span>
+                                </div>
+                                <p id="modalParkingNote" class="text-stone-600 mt-0.5">주차 세부 안내</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 pt-2 border-t border-stone-200/80">
+                            <i data-lucide="footprints" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-stone-800 block">현장 웨이팅 및 입장 정책</span>
+                                <p id="modalWalkInPolicy" class="text-stone-600 mt-0.5">현장 웨이팅 정책</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 pt-2 border-t border-stone-200/80">
+                            <i data-lucide="clock" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-stone-800 block">운영 시간</span>
+                                <p id="modalHours" class="text-stone-600 mt-0.5">11:00 - 20:00</p>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 pt-2 border-t border-stone-200/80">
-                        <i data-lucide="footprints" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
-                        <div>
-                            <span class="font-bold text-stone-800 block">현장 웨이팅 및 입장 정책</span>
-                            <p id="modalWalkInPolicy" class="text-stone-600 mt-0.5">현장 웨이팅 정책</p>
-                        </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                        <p id="modalTip" class="leading-relaxed font-medium">방문 꿀팁</p>
                     </div>
 
-                    <div class="flex items-start gap-3 pt-2 border-t border-stone-200/80">
-                        <i data-lucide="clock" class="w-4 h-4 text-stone-500 shrink-0 mt-0.5"></i>
-                        <div>
-                            <span class="font-bold text-stone-800 block">운영 시간</span>
-                            <p id="modalHours" class="text-stone-600 mt-0.5">11:00 - 20:00</p>
-                        </div>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-stone-300 hover:bg-stone-100 text-stone-800 transition-all">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i>
+                            <span>찜한 코스에 저장</span>
+                        </button>
+                        <button onclick="downloadICS()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-rose-800 hover:bg-rose-900 text-white transition-all">
+                            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                            <span>일정 저장 (.ics)</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5">
-                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                    <p id="modalTip" class="leading-relaxed font-medium">방문 꿀팁</p>
-                </div>
+                <!-- 우측 컬럼: 실시간 현장 톡 · 방문 후기 사이드 패널 -->
+                <div class="lg:col-span-5 bg-[#F8F4EC] border-t lg:border-t-0 lg:border-l border-dashed border-stone-300 p-4 sm:p-5 flex flex-col justify-between max-h-[78vh]">
+                    <!-- 상단 헤더 & 정렬 토글 -->
+                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-200/90 shrink-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-rose-700 animate-pulse"></span>
+                            <h4 class="text-xs font-black text-stone-900">실시간 현장 톡 · 방문 후기</h4>
+                            <span id="modalCommentCount" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900 text-[10px] font-black">0</span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-[#EFEAE1] p-0.5 rounded-lg text-[10px] font-bold">
+                            <button type="button" id="sortCommentLatestBtn" onclick="changeCommentSort('latest')" class="px-2 py-0.5 rounded-md bg-white text-stone-900 shadow-2xs">최신순</button>
+                            <button type="button" id="sortCommentHelpfulBtn" onclick="changeCommentSort('helpful')" class="px-2 py-0.5 rounded-md text-stone-500 hover:text-stone-900">도움됨순</button>
+                        </div>
+                    </div>
 
-                <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button id="modalBookmarkBtn" onclick="toggleModalBookmark()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold border border-stone-300 hover:bg-stone-100 text-stone-800 transition-all">
-                        <i data-lucide="bookmark" class="w-4 h-4"></i>
-                        <span>찜한 코스에 저장</span>
-                    </button>
-                    <button onclick="downloadICS()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-bold bg-rose-800 hover:bg-rose-900 text-white transition-all">
-                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-                        <span>일정 저장 (.ics)</span>
-                    </button>
+                    <!-- 중앙 스크롤 댓글 피드 -->
+                    <div id="modalCommentList" class="flex-1 overflow-y-auto space-y-2.5 my-3 pr-1 min-h-[220px]">
+                        <!-- JS 렌더링 -->
+                    </div>
+
+                    <!-- 하단 고정 입력 컴포저 -->
+                    <form onsubmit="submitPopupComment(event)" class="bg-white p-3 rounded-xl border border-stone-200/90 shadow-2xs space-y-2 shrink-0">
+                        <div id="commentTagSelector" class="flex flex-wrap gap-1">
+                            <!-- JS 렌더링 -->
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <input
+                                type="text"
+                                id="commentContentInput"
+                                maxlength="200"
+                                placeholder="웨이팅 시간, 굿즈 재고 등 현장 상황을 공유해주세요"
+                                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#F6F1E9] focus:bg-white border border-stone-300 focus:border-rose-800 text-xs outline-none transition-colors"
+                            >
+                            <button type="submit" id="commentSubmitBtn" class="px-3.5 py-2 rounded-xl bg-[#064E3B] hover:bg-emerald-950 text-amber-200 text-xs font-extrabold shrink-0 transition-colors">
+                                등록
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -939,6 +982,16 @@
             doc,
             getDoc,
             setDoc,
+            collection,
+            addDoc,
+            deleteDoc,
+            updateDoc,
+            query,
+            orderBy,
+            onSnapshot,
+            arrayUnion,
+            arrayRemove,
+            increment,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -3352,6 +3405,8 @@
             document.getElementById('modalTip').textContent = ev.tip;
 
             updateModalBookmarkBtn();
+            renderCommentTagSelector();
+            subscribeModalComments(id);
             document.getElementById('detailModal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -3377,6 +3432,10 @@
             if (!e || e.target.id === 'detailModal') {
                 document.getElementById('detailModal').classList.add('hidden');
                 state.activeModalId = null;
+                if (commentState.unsubscribe) {
+                    commentState.unsubscribe();
+                    commentState.unsubscribe = null;
+                }
             }
         }
 
@@ -3508,6 +3567,316 @@
             }, 2500);
         }
 
+        // ==================== 실시간 현장 댓글(톡) 기능 ====================
+        const COMMENT_TAGS = ['웨이팅 없음', '재고 여유', '굿즈 품절', '포토존 예쁨', '혼잡함', '질문/동행'];
+        const DEMO_GUEST_UID = 'preview-guest-user';
+
+        let commentState = {
+            selectedTag: '웨이팅 없음',
+            sortBy: 'latest',
+            items: [],
+            unsubscribe: null,
+            usingLocalFallback: false
+        };
+
+        // 미리보기 체험 및 Firestore 규칙 미게시 상태 대비 로컬 시드 저장소
+        let localCommentsStore = {
+            20: [
+                { id: 'seed-20-1', uid: 'user-a', authorName: '여의도산책러', tag: '포토존 예쁨', content: '2차 예약 성공해서 다녀왔는데 클리닉 컨셉 포토존 디테일이 진짜 귀여워요! 파우치는 오후 3시 기준 여유 있었습니다.', helpfulCount: 12, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 28 },
+                { id: 'seed-20-2', uid: 'user-b', authorName: '치이카와덕후', tag: '재고 여유', content: '1인당 구매 수량 제한이 있어서 인기 키링도 꽤 넉넉하게 남아있네요.', helpfulCount: 5, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 110 }
+            ],
+            19: [
+                { id: 'seed-19-1', uid: 'user-c', authorName: '크리스마스요정', tag: '혼잡함', content: '주말 오후엔 현장 웨이팅 금방 마감돼요. 평일 10시 30분 오픈 직후 QR 찍으면 20분 내로 입장 가능합니다!', helpfulCount: 19, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 45 }
+            ],
+            103: [
+                { id: 'seed-103-1', uid: 'user-e', authorName: '성수드라이버', tag: '웨이팅 없음', content: '평일 오후 방문했는데 일반 전시는 대기 없이 바로 입장 가능했어요. 차량 전시 조명 연출이 깔끔해서 사진 잘 나옵니다!', helpfulCount: 9, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 35 },
+                { id: 'seed-103-2', uid: 'user-f', authorName: '연무장산책', tag: '포토존 예쁨', content: '도슨트 투어는 공식 홈페이지에서 미리 시간대 예약하고 가시면 설명이 훨씬 알차요.', helpfulCount: 4, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 140 }
+            ],
+            1: [
+                { id: 'seed-1-1', uid: 'user-d', authorName: '성수동주민', tag: '웨이팅 없음', content: '오후 2시쯤 일반 회차 현장 등록했는데 대기 거의 없이 바로 들어갔어요. 앨범 포토존 조명 잘 나옵니다.', helpfulCount: 8, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 75 }
+            ]
+        };
+
+        function getInitialSeedComments(popupId) {
+            const key = String(popupId);
+            if (localCommentsStore[key]) return localCommentsStore[key];
+            const ev = EVENTS.find(e => String(e.id) === key);
+            if (!ev) return [];
+            const isEnded = getEventStatus(ev) === 'ended';
+            if (isEnded) {
+                localCommentsStore[key] = [
+                    { id: `seed-${key}-1`, uid: 'user-arch', authorName: '팝업기록가', tag: '포토존 예쁨', content: `${ev.venueName}에서 진행됐던 팝업 다녀온 기록 남깁니다. 공간 연출이 인상 깊었어요!`, helpfulCount: 3, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 60 * 24 }
+                ];
+            } else {
+                localCommentsStore[key] = [
+                    { id: `seed-${key}-1`, uid: 'user-tip1', authorName: `${ev.subArea}탐방러`, tag: ev.walkIn ? '웨이팅 없음' : '질문/동행', content: ev.walkIn ? `${ev.venueName} 오픈 시간 맞춰서 방문했는데 동선이 깔끔하고 구경하기 좋았어요!` : `사전예약 성공해서 방문 예정입니다! 다녀오신 분들 굿즈 후기 공유 부탁드려요.`, helpfulCount: 6, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 42 },
+                    { id: `seed-${key}-2`, uid: 'user-tip2', authorName: '홀리데이큐레이터', tag: '포토존 예쁨', content: `${ev.roadAddress} 인근 방문하실 때 같이 들르기 딱 좋은 코스예요.`, helpfulCount: 2, helpfulUsers: [], createdAtMs: Date.now() - 1000 * 60 * 135 }
+                ];
+            }
+            return localCommentsStore[key];
+        }
+
+        function getActiveCommentActor() {
+            if (state.user) {
+                return {
+                    uid: state.user.uid,
+                    name: state.user.displayName || (state.user.email ? state.user.email.split('@')[0] : '팝스팟 회원'),
+                    isRealAuth: true
+                };
+            }
+            return {
+                uid: DEMO_GUEST_UID,
+                name: '미리보기 방문객',
+                isRealAuth: false
+            };
+        }
+
+        function formatRelativeTime(ts, fallbackMs) {
+            let millis = fallbackMs || null;
+            if (ts && typeof ts.toMillis === 'function') {
+                millis = ts.toMillis();
+            }
+            if (!millis) return '방금 전';
+            const diffSec = Math.floor((Date.now() - millis) / 1000);
+            if (diffSec < 60) return '방금 전';
+            if (diffSec < 3600) return `${Math.floor(diffSec / 60)}분 전`;
+            if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}시간 전`;
+            return `${Math.floor(diffSec / 86400)}일 전`;
+        }
+
+        function renderCommentTagSelector() {
+            const container = document.getElementById('commentTagSelector');
+            if (!container) return;
+            container.innerHTML = COMMENT_TAGS.map(tag => {
+                const active = commentState.selectedTag === tag;
+                return `<button type="button" onclick="selectCommentTag('${tag}')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border transition-all ${
+                    active ? 'bg-rose-800 text-amber-100 border-rose-800' : 'bg-white text-stone-600 border-stone-200 hover:border-rose-400'
+                }">#${tag}</button>`;
+            }).join('');
+
+            const inputEl = document.getElementById('commentContentInput');
+            if (inputEl) {
+                inputEl.placeholder = state.user
+                    ? `${state.user.displayName || '회원'}님, 현장 웨이팅·재고 상황을 남겨주세요`
+                    : '미리보기 모드: 지금 바로 현장 톡을 작성·테스트해 보세요! (로그인 시 DB 영구 저장)';
+            }
+        }
+
+        function selectCommentTag(tag) {
+            commentState.selectedTag = tag;
+            renderCommentTagSelector();
+        }
+
+        function changeCommentSort(sortBy) {
+            commentState.sortBy = sortBy;
+            const latestBtn = document.getElementById('sortCommentLatestBtn');
+            const helpfulBtn = document.getElementById('sortCommentHelpfulBtn');
+            if (latestBtn && helpfulBtn) {
+                latestBtn.className = sortBy === 'latest'
+                    ? 'px-2 py-0.5 rounded-md bg-white text-stone-900 shadow-2xs'
+                    : 'px-2 py-0.5 rounded-md text-stone-500 hover:text-stone-900';
+                helpfulBtn.className = sortBy === 'helpful'
+                    ? 'px-2 py-0.5 rounded-md bg-white text-stone-900 shadow-2xs'
+                    : 'px-2 py-0.5 rounded-md text-stone-500 hover:text-stone-900';
+            }
+            if (state.activeModalId) {
+                applySortedCommentsAndRender(state.activeModalId);
+            }
+        }
+
+        function applySortedCommentsAndRender(popupId) {
+            const key = String(popupId);
+            let list = [...getInitialSeedComments(popupId)];
+            if (commentState.sortBy === 'helpful') {
+                list.sort((a, b) => (b.helpfulCount || 0) - (a.helpfulCount || 0));
+            } else {
+                list.sort((a, b) => {
+                    const aTime = (a.createdAt && typeof a.createdAt.toMillis === 'function') ? a.createdAt.toMillis() : (a.createdAtMs || 0);
+                    const bTime = (b.createdAt && typeof b.createdAt.toMillis === 'function') ? b.createdAt.toMillis() : (b.createdAtMs || 0);
+                    return bTime - aTime;
+                });
+            }
+            commentState.items = list;
+            renderCommentList();
+        }
+
+        function subscribeModalComments(popupId) {
+            if (commentState.unsubscribe) {
+                commentState.unsubscribe();
+                commentState.unsubscribe = null;
+            }
+            const key = String(popupId);
+            commentState.usingLocalFallback = false;
+            applySortedCommentsAndRender(popupId);
+
+            if (!fbDb) {
+                commentState.usingLocalFallback = true;
+                return;
+            }
+
+            try {
+                const commentsRef = collection(fbDb, 'popups', key, 'comments');
+                const q = query(commentsRef, orderBy('createdAt', 'desc'));
+
+                commentState.unsubscribe = onSnapshot(q, (snapshot) => {
+                    const remoteList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    if (remoteList.length > 0 || !localCommentsStore[key]) {
+                        localCommentsStore[key] = remoteList;
+                    }
+                    applySortedCommentsAndRender(popupId);
+                }, (err) => {
+                    commentState.usingLocalFallback = true;
+                    console.info('Firestore 규칙 게시 전 미리보기 모드로 동작 중:', err.code);
+                });
+            } catch (err) {
+                commentState.usingLocalFallback = true;
+            }
+        }
+
+        function renderCommentList() {
+            const listEl = document.getElementById('modalCommentList');
+            const countEl = document.getElementById('modalCommentCount');
+            if (!listEl) return;
+
+            const items = commentState.items;
+            const actor = getActiveCommentActor();
+            if (countEl) countEl.textContent = items.length;
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="py-5 text-center bg-white rounded-xl border border-dashed border-stone-200">
+                        <p class="text-[11px] font-bold text-stone-500">아직 등록된 현장 톡이 없습니다.</p>
+                        <p class="text-[10px] text-stone-400 mt-0.5">첫 번째 현장 웨이팅·재고 정보를 공유해 보세요!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = items.map(c => {
+                const isOwner = c.uid === actor.uid || c.uid === DEMO_GUEST_UID;
+                const isHelpful = Array.isArray(c.helpfulUsers) && c.helpfulUsers.includes(actor.uid);
+                const safeText = String(c.content || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                return `
+                    <div class="p-3 rounded-xl bg-white border border-stone-200/90 space-y-1.5 fade-in">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 text-[10px] font-extrabold shrink-0">#${c.tag || '현장후기'}</span>
+                                <strong class="text-[11px] font-extrabold text-stone-900 truncate">${c.authorName || '회원'}</strong>
+                                <span class="text-[10px] text-stone-400 shrink-0">· ${formatRelativeTime(c.createdAt, c.createdAtMs)}</span>
+                            </div>
+                            ${isOwner ? `<button type="button" onclick="deletePopupComment('${c.id}')" class="text-[10px] font-bold text-stone-400 hover:text-rose-700 shrink-0">삭제</button>` : ''}
+                        </div>
+                        <p class="text-xs text-stone-700 leading-relaxed break-words">${safeText}</p>
+                        <div class="pt-0.5">
+                            <button type="button" onclick="toggleCommentHelpful('${c.id}', ${!!isHelpful})" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold border transition-colors ${
+                                isHelpful ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-stone-50 border-stone-200 text-stone-500 hover:text-stone-800'
+                            }">
+                                <span>👍 도움됨</span>
+                                <span>${c.helpfulCount || 0}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function submitPopupComment(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('commentContentInput');
+            const text = inputEl ? inputEl.value.trim() : '';
+            if (!text || !state.activeModalId) return;
+
+            const key = String(state.activeModalId);
+            const actor = getActiveCommentActor();
+
+            if (actor.isRealAuth && fbDb && !commentState.usingLocalFallback) {
+                try {
+                    const commentsRef = collection(fbDb, 'popups', key, 'comments');
+                    await addDoc(commentsRef, {
+                        uid: actor.uid,
+                        authorName: actor.name,
+                        tag: commentState.selectedTag,
+                        content: text,
+                        helpfulCount: 0,
+                        helpfulUsers: [],
+                        createdAt: serverTimestamp()
+                    });
+                    inputEl.value = '';
+                    showToast('실시간 현장 톡이 등록되었습니다.');
+                    return;
+                } catch (err) {
+                    console.warn('Firestore 저장 폴백:', err);
+                }
+            }
+
+            if (!localCommentsStore[key]) localCommentsStore[key] = [];
+            localCommentsStore[key].unshift({
+                id: `local-${Date.now()}`,
+                uid: actor.uid,
+                authorName: actor.name,
+                tag: commentState.selectedTag,
+                content: text,
+                helpfulCount: 0,
+                helpfulUsers: [],
+                createdAtMs: Date.now()
+            });
+            inputEl.value = '';
+            applySortedCommentsAndRender(state.activeModalId);
+            showToast(actor.isRealAuth ? '현장 톡이 등록되었습니다.' : '미리보기 현장 톡이 등록되었습니다.');
+        }
+
+        async function toggleCommentHelpful(commentId, isAlreadyHelpful) {
+            if (!state.activeModalId) return;
+            const key = String(state.activeModalId);
+            const actor = getActiveCommentActor();
+
+            if (actor.isRealAuth && fbDb && !commentState.usingLocalFallback && !String(commentId).startsWith('seed-') && !String(commentId).startsWith('local-')) {
+                try {
+                    const commentRef = doc(fbDb, 'popups', key, 'comments', commentId);
+                    await updateDoc(commentRef, {
+                        helpfulCount: increment(isAlreadyHelpful ? -1 : 1),
+                        helpfulUsers: isAlreadyHelpful ? arrayRemove(actor.uid) : arrayUnion(actor.uid)
+                    });
+                    return;
+                } catch (err) {}
+            }
+
+            const list = localCommentsStore[key] || [];
+            const target = list.find(item => item.id === commentId);
+            if (target) {
+                if (!Array.isArray(target.helpfulUsers)) target.helpfulUsers = [];
+                if (isAlreadyHelpful) {
+                    target.helpfulCount = Math.max(0, (target.helpfulCount || 1) - 1);
+                    target.helpfulUsers = target.helpfulUsers.filter(u => u !== actor.uid);
+                } else {
+                    target.helpfulCount = (target.helpfulCount || 0) + 1;
+                    target.helpfulUsers.push(actor.uid);
+                }
+                applySortedCommentsAndRender(state.activeModalId);
+            }
+        }
+
+        async function deletePopupComment(commentId) {
+            if (!state.activeModalId) return;
+            const key = String(state.activeModalId);
+            const actor = getActiveCommentActor();
+
+            if (actor.isRealAuth && fbDb && !commentState.usingLocalFallback && !String(commentId).startsWith('seed-') && !String(commentId).startsWith('local-')) {
+                try {
+                    const commentRef = doc(fbDb, 'popups', key, 'comments', commentId);
+                    await deleteDoc(commentRef);
+                    showToast('댓글이 삭제되었습니다.');
+                    return;
+                } catch (err) {}
+            }
+
+            if (localCommentsStore[key]) {
+                localCommentsStore[key] = localCommentsStore[key].filter(item => item.id !== commentId);
+                applySortedCommentsAndRender(state.activeModalId);
+                showToast('댓글이 삭제되었습니다.');
+            }
+        }
+
         // 전역 window 바인딩 (ES Module 스코프에서 HTML onclick 호출 지원)
         Object.assign(window, {
             toggleMobileFilterDrawer,
@@ -3541,7 +3910,12 @@
             submitAuthForm,
             loginWithGoogle,
             saveUserPreferences,
-            logoutUser
+            logoutUser,
+            selectCommentTag,
+            changeCommentSort,
+            submitPopupComment,
+            toggleCommentHelpful,
+            deletePopupComment
         });
 
         if (document.readyState === 'loading') {
