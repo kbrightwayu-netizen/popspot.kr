@@ -49,6 +49,26 @@
     <style>
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 좌측 검색조건창 전용 슬림 에디토리얼 스크롤바 */
+        .editorial-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(136, 19, 55, 0.28) transparent;
+        }
+        .editorial-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .editorial-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .editorial-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(136, 19, 55, 0.25);
+            border-radius: 9999px;
+        }
+        .editorial-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(136, 19, 55, 0.5);
+        }
+
         .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
@@ -151,7 +171,7 @@
     </div>
 
     <!-- ==================== 에디토리얼 2단 비대칭 워크스페이스 ==================== -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-8">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:pt-6 lg:pb-8">
         
         <!-- ==================== [모바일 전용 (< lg): 초슬림 스티키 헤더 & 접이식 상세필터 드로어] ==================== -->
         <div class="lg:hidden sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-2.5 pb-2 bg-[#FAF5EE]/95 backdrop-blur-md border-b border-stone-300/80 mb-4 shadow-2xs">
@@ -258,8 +278,8 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-            <!-- ==================== [좌측 고정 사이드바: 데스크톱 전용 홀리데이 컨시어지 인덱스 (lg 이상)] ==================== -->
-            <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 lg:sticky lg:top-6 space-y-4">
+            <!-- ==================== [좌측 고정 사이드바: 데스크톱 전용 홀리데이 컨시어지 인덱스 (독립 스크롤)] ==================== -->
+            <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 lg:sticky lg:top-5 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1.5 editorial-scrollbar space-y-4">
                 
                 <!-- 1. 매거진 마스트헤드(제호) & 크리스마스 트리 아트워크 카드 -->
                 <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#881337] via-[#7F1D1D] to-[#064E3B] text-white p-5 shadow-sm border border-amber-300/35">
@@ -351,7 +371,7 @@
                     <!-- 세부 상권 -->
                     <div class="pt-3 border-t border-dashed border-stone-300">
                         <span class="text-[10px] font-black uppercase tracking-widest text-rose-900/70 block mb-2">03 · DISTRICT &amp; SPOT</span>
-                        <div id="subAreaContainer" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1">
+                        <div id="subAreaContainer" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto overscroll-contain editorial-scrollbar pr-1">
                             <!-- JS 렌더링 -->
                         </div>
                     </div>
@@ -823,134 +843,7 @@
             { id: 'ended', label: '종료됨' }
         ];
 
-        // 기존 pop_spot (7).html 48개 + 이전 아카이브 고유 6개 합집합 (중복 3개 제거 -> 총 54곳)
-        const RAW_EVENTS = [
-            {
-                id: 302,
-                title: '짱구는 못말려 시공간 대모험 체험 전시',
-                brand: 'CRAYON SHINCHAN EXHIBITION',
-                region: 'seoul',
-                subArea: '성수',
-                category: 'character',
-                startDate: '2026-10-17',
-                endDate: '2027-01-24',
-                hours: '10:30 - 20:00 (입장 마감 19:00)',
-                bookingMethod: '티켓 구매 (예매/현장)',
-                bookingUrl: 'https://search.naver.com/search.naver?query=%EC%A7%B1%EA%B5%AC%EB%8A%94+%EB%AA%BB%EB%A7%90%EB%A0%A4+%EC%8B%9C%EA%B3%B5%EA%B0%84+%EB%8C%80%EB%AA%A8%ED%97%98+%EC%B2%B4%ED%97%98+%EC%A0%84%EC%8B%9C+%EC%84%B1%EC%88%98',
-                bookingLabel: '전시 예매 바로가기 ↗',
-                walkIn: true,
-                walkInPolicy: '온라인 사전 티켓 예매 및 현장 키오스크 발권 후 웨이팅 순차 입장',
-                parking: 'none',
-                parkingNote: '주차 불가 (인근 성수동 공영주차장 이용)',
-                venueName: '성수 체험 전시관',
-                roadAddress: '서울 성동구 연무장5길 9-29',
-                tip: '성수역 4번 출구 인근. 시공간 대모험 테마 인터랙티브 포토존과 한정판 굿즈샵을 함께 즐길 수 있습니다.'
-            },
-            {
-                id: 303,
-                title: 'UGG 홀리데이 시즌 팝업',
-                brand: 'UGG KOREA',
-                region: 'seoul',
-                subArea: '성수',
-                category: 'fashion',
-                startDate: '2026-11-05',
-                endDate: '2026-12-30',
-                hours: '11:00 - 20:00',
-                bookingMethod: '현장방문 (워크인)',
-                bookingUrl: 'https://search.naver.com/search.naver?query=UGG+%ED%99%80%EB%A6%AC%EB%8D%B0%EC%9D%B4+%EC%8B%9C%EC%A6%8C+%ED%8C%9D%EC%97%85+%EC%84%B1%EC%88%98%ED%8F%AC%ED%83%88',
-                bookingLabel: '팝업 안내 바로가기 ↗',
-                walkIn: true,
-                walkInPolicy: '별도 사전예약 없이 현장 워크인 및 대기 등록 후 순차 입장',
-                parking: 'none',
-                parkingNote: '주차 불가 (인근 공영주차장 이용)',
-                venueName: '성수포탈',
-                roadAddress: '서울 성동구 연무장7길 16',
-                tip: '올리브영N 성수 바로 맞은편에 위치해 홀리데이 시즌 슈즈 컬렉션과 포토존을 함께 둘러보기 좋습니다.'
-            },
-            {
-                id: 304,
-                title: '포켓몬·원피스·유희왕 TCG 팝업',
-                brand: 'TCG COLLECTORS POP-UP',
-                region: 'seoul',
-                subArea: '성수',
-                category: 'character',
-                startDate: '2026-11-12',
-                endDate: '2026-12-12',
-                hours: '11:00 - 20:00',
-                bookingMethod: '사전예약 & 현장 웨이팅 등록',
-                bookingUrl: 'https://search.naver.com/search.naver?query=%ED%8F%AC%EC%BC%93%EB%AA%AC+%EC%9B%90%ED%94%BC%EC%8A%A4+%EC%9C%A0%ED%9D%AC%EC%99%95+TCG+%ED%8C%9D%EC%97%85+%EC%84%B1%EC%88%98',
-                bookingLabel: '팝업 안내 바로가기 ↗',
-                walkIn: true,
-                walkInPolicy: '주말 오전 사전예약 우선 입장 및 평일·오후 현장 웨이팅 등록 운영',
-                parking: 'none',
-                parkingNote: '주차 불가 (인근 성수 공영주차장 이용)',
-                venueName: '성수 팝업 스페이스',
-                roadAddress: '서울 성동구 연무장길 57',
-                tip: '한정판 부스터 팩·카드 슬리브 판매와 카드 배틀 체험 존이 함께 운영됩니다.'
-            },
-            {
-                id: 305,
-                title: '러브라이브! 15주년 기념 전시',
-                brand: 'LOVE LIVE! 15TH ANNIVERSARY',
-                region: 'seoul',
-                subArea: '성수',
-                category: 'character',
-                startDate: '2026-11-14',
-                endDate: '2026-12-31',
-                hours: '11:00 - 20:00',
-                bookingMethod: '온라인 예매 & 현장 티켓 발권',
-                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%9F%AC%EB%B8%8C%EB%9D%BC%EC%9D%B4%EB%B8%8C+15%EC%A3%BC%EB%85%84+%EA%B8%B0%EB%85%90+%EC%A0%84%EC%8B%9C+%EC%84%B1%EC%88%98',
-                bookingLabel: '전시 예매 바로가기 ↗',
-                walkIn: true,
-                walkInPolicy: '온라인 회차 예매자 우선 입장 및 잔여 회차 현장 티켓 구매 가능',
-                parking: 'none',
-                parkingNote: '주차 불가 (인근 공영주차장 이용)',
-                venueName: '성수 전시장',
-                roadAddress: '서울 성동구 성수이로 88',
-                tip: '시리즈 15주년 아카이브 원화·의상 전시와 한국 전시 한정 특전 굿즈를 만나볼 수 있습니다.'
-            },
-            {
-                id: 306,
-                title: '도레도레 모찌치즈케이크 팝업',
-                brand: 'DOREDORE',
-                region: 'seoul',
-                subArea: '성수',
-                category: 'fnb',
-                startDate: '2026-11-18',
-                endDate: '2026-12-31',
-                hours: '11:00 - 21:00',
-                bookingMethod: '현장 방문 (워크인)',
-                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%8F%84%EB%A0%88%EB%8F%84%EB%A0%88+%EB%AA%A8%EC%B0%8C%EC%B9%98%EC%A6%88%EC%BC%80%EC%9D%B4%ED%81%AC+%ED%8C%9D%EC%97%85+%EC%84%B1%EC%88%98',
-                bookingLabel: '팝업 안내 바로가기 ↗',
-                walkIn: true,
-                walkInPolicy: '별도 사전예약 없이 현장 줄서기 순차 구매 및 테이크아웃 가능',
-                parking: 'none',
-                parkingNote: '주차 불가 (인근 공영주차장 이용)',
-                venueName: '성수이로7가길 팝업 스토어',
-                roadAddress: '서울 성동구 성수이로7가길 22',
-                tip: '연말 시즌 한정 모찌치즈케이크 플레이버와 홀리데이 패키지 박스를 구매할 수 있습니다.'
-            },
-            {
-                id: 301,
-                title: "화해 '피부랑 화해하자' 팝업",
-                brand: 'HWAHAE',
-                region: 'seoul',
-                subArea: '성수',
-                category: 'fashion',
-                startDate: '2026-12-04',
-                endDate: '2026-12-06',
-                hours: '11:00 - 20:00',
-                bookingMethod: '사전예약 & 현장 웨이팅 등록 운영',
-                bookingUrl: 'https://search.naver.com/search.naver?query=%ED%99%94%ED%95%B4+%ED%94%BC%EB%B6%80%EB%9E%91+%ED%99%94%ED%95%B4%ED%95%98%EC%9E%90+%ED%8C%9D%EC%97%85+%EC%84%B1%EC%88%98',
-                bookingLabel: '팝업 안내 바로가기 ↗',
-                walkIn: true,
-                walkInPolicy: '사전예약 우선 입장 및 현장 웨이팅 등록 후 순차 입장 가능',
-                parking: 'none',
-                parkingNote: '전용 주차장 없음 (성수동 공영주차장 이용)',
-                venueName: '성수 연무장길 팝업 스페이스',
-                roadAddress: '서울 성동구 연무장길 41',
-                tip: '내 피부 타입 진단 테스트와 맞춤형 스킨케어 샘플 키트 증정 이벤트가 진행됩니다.'
-            },
+        const EVENTS = [
             {
                 id: 20,
                 title: '치이카와 클리닉 팝업',
@@ -1045,16 +938,16 @@
                 startDate: '2026-11-20',
                 endDate: '2026-12-03',
                 hours: '10:30 - 20:00',
-                bookingMethod: '현장 웨이팅 (별도 사전예약 없음)',
+                bookingMethod: '현장 웨이팅 (별도 사전예약 없음 · 오늘 마감)',
                 bookingUrl: 'https://www.ehyundai.com/newPortal/DP/DP000000_V.do?branchCd=B00140000',
                 bookingLabel: '더현대 서울 안내 ↗',
                 walkIn: true,
-                walkInPolicy: '별도 사전예약 없이 현장 웨이팅 등록 후 순차 입장',
+                walkInPolicy: '별도 사전예약 없이 현장 웨이팅 등록 후 순차 입장 (12월 3일 오늘 마감)',
                 parking: 'paid',
                 parkingNote: '유료 (더현대 서울 주차장)',
                 venueName: '더현대 서울 5F',
                 roadAddress: '서울 영등포구 여의대로 108',
-                tip: '30주년 기념 한정 기기 및 아카이브 굿즈를 선보인 더현대 서울 5층 팝업입니다.'
+                tip: '오늘(12월 3일) 운영 마지막 날이므로 한정판 30주년 기기 및 굿즈 재고를 확인하세요.'
             },
             {
                 id: 1,
@@ -1402,16 +1295,16 @@
                 startDate: '2026-11-23',
                 endDate: '2026-12-03',
                 hours: '10:30 - 20:00',
-                bookingMethod: '현장 방문 전용 (별도 사전예약 없음)',
+                bookingMethod: '현장 방문 전용 (별도 사전예약 없음 · 오늘 마감)',
                 bookingUrl: 'https://www.ehyundai.com/newPortal/DP/DP000000_V.do?branchCd=B00147000',
                 bookingLabel: '현대백화점 판교점 ↗',
                 walkIn: true,
-                walkInPolicy: '백화점 운영 시간 내 별도 예약 없이 현장 자유 방문',
+                walkInPolicy: '백화점 운영 시간 내 별도 예약 없이 현장 자유 방문 (오늘 마감)',
                 parking: 'paid',
                 parkingNote: '유료 (현대백화점 구매 금액별 무료 주차 지원)',
                 venueName: '현대백화점 판교점 5층',
                 roadAddress: '경기 성남시 분당구 판교역로146번길 20',
-                tip: '현대백화점 판교점 5층에서 진행된 시즌 패션·라이프 팝업입니다.'
+                tip: '오늘(12월 3일) 마지막 날이므로 판교역 인근 방문 시 마감 전 들러보세요.'
             },
             {
                 id: 107,
@@ -1423,16 +1316,16 @@
                 startDate: '2026-11-27',
                 endDate: '2026-12-03',
                 hours: '10:30 - 20:00',
-                bookingMethod: '현장 방문 전용 (별도 사전예약 없음)',
+                bookingMethod: '현장 방문 전용 (별도 사전예약 없음 · 오늘 마감)',
                 bookingUrl: 'https://www.lotteshopping.com/',
                 bookingLabel: '롯데백화점 안내 ↗',
                 walkIn: true,
-                walkInPolicy: '베이커리 현장 줄서기 순차 구매',
+                walkInPolicy: '베이커리 현장 줄서기 순차 구매 (오늘 마감)',
                 parking: 'paid',
                 parkingNote: '유료 (롯데백화점 구매 금액별 무료 주차 지원)',
                 venueName: '롯데백화점 인천점 B1 식품관',
                 roadAddress: '인천 미추홀구 연남로 35',
-                tip: '롯데백화점 인천점 지하 1층 식품관 디저트·베이커리 팝업입니다.'
+                tip: '오늘(12월 3일) 마감되는 디저트·리빙 팝업으로 인기 바게트는 조기 품절될 수 있습니다.'
             },
             {
                 id: 206,
@@ -1444,16 +1337,16 @@
                 startDate: '2026-11-20',
                 endDate: '2026-12-03',
                 hours: '10:30 - 20:00',
-                bookingMethod: '현장 방문 전용 (별도 사전예약 없음)',
+                bookingMethod: '현장 방문 전용 (별도 사전예약 없음 · 오늘 마감)',
                 bookingUrl: 'https://www.lotteshopping.com/',
                 bookingLabel: '롯데백화점 수원점 ↗',
                 walkIn: true,
-                walkInPolicy: '별도 사전예약 없이 현장 자유 방문',
+                walkInPolicy: '별도 사전예약 없이 현장 자유 방문 (12월 3일 오늘 마감)',
                 parking: 'paid',
                 parkingNote: '유료 (백화점 구매 금액별 무료 주차 지원)',
                 venueName: '롯데백화점 수원점',
                 roadAddress: '경기 수원시 권선구 세화로 134',
-                tip: '수원역 롯데백화점 수원점에서 진행된 시즌 팝업스토어입니다.'
+                tip: '오늘(12월 3일) 마지막 운영일로 수원역 롯데백화점 방문 시 함께 둘러보기 좋습니다.'
             },
             {
                 id: 207,
@@ -1633,16 +1526,16 @@
                 startDate: '2026-11-19',
                 endDate: '2026-12-03',
                 hours: '10:30 - 20:00',
-                bookingMethod: '현장 방문 전용 (별도 사전예약 없음)',
+                bookingMethod: '현장 방문 전용 (별도 사전예약 없음 · 오늘 마감)',
                 bookingUrl: 'https://www.shinsegae.com/store/main.do?storeCd=SC00008',
                 bookingLabel: '신세계 센텀시티 ↗',
                 walkIn: true,
-                walkInPolicy: '별도 사전예약 없이 지하 2층 팝업 존 현장 자유 방문',
+                walkInPolicy: '별도 사전예약 없이 지하 2층 팝업 존 현장 자유 방문 (오늘 마감)',
                 parking: 'paid',
                 parkingNote: '유료 (신세계 센텀시티 주차장)',
                 venueName: '신세계백화점 센텀시티 B2',
                 roadAddress: '부산 해운대구 센텀남대로 35',
-                tip: '신세계백화점 센텀시티 지하 2층 연말 패션·컬처 릴레이 팝업입니다.'
+                tip: '오늘(12월 3일) 종료되는 연말 패션·컬처 릴레이 팝업입니다.'
             },
             {
                 id: 109,
@@ -1655,7 +1548,7 @@
                 endDate: '2026-12-13',
                 hours: '10:30 - 20:00 (금-일 20:30)',
                 bookingMethod: '카카오/네이버 예매처 사전예약 & 오전 현장 웨이팅',
-                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%AC%B4%ED%95%9C%EB%8F%84%EC%A0%84+%EB%AA%85%EC%88%98%EB%8A%94+12%EC%82%B4+%EB%B6%80%EC%82%B0+%ED%8C%9D%EC%97%85+%EC%98%88%EC%95%BD',
+                bookingUrl: 'https://search.naver.com/search.naver?query=%EB%AC%B4%ED%95%9C%EB%8F%84%EC%A0%84+%EB%AA%85%EC%88%98%EB%8A%94+12%EC%82%B4+%EB%B6%80%EC%82%B0+%ED%8C%9D%EC%97%85+%EC%98%88%EB%A7%A4',
                 bookingLabel: '예약 안내 바로가기 ↗',
                 walkIn: true,
                 walkInPolicy: '사전예약 링크 예매자 우선 입장 및 오전 백화점 오픈런 현장 웨이팅 등록 가능',
@@ -1960,20 +1853,6 @@
                 tip: '전남·광주 청년문화기획자들이 참여한 로컬 문화 네트워킹 행사입니다.'
             }
         ];
-
-        // 정규화된 행사명 + 시작일 기준 합집합 중복 제거
-        function deduplicateEvents(list) {
-            const seen = new Set();
-            return list.filter(ev => {
-                const normTitle = ev.title.replace(/\s+/g, '').toLowerCase();
-                const key = `${normTitle}_${ev.startDate}_${ev.subArea}`;
-                if (seen.has(key)) return false;
-                seen.add(key);
-                return true;
-            });
-        }
-
-        const EVENTS = deduplicateEvents(RAW_EVENTS);
 
         function loadSavedIds() {
             try {
