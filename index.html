@@ -671,7 +671,7 @@
                                 <span class="text-stone-500">계좌번호</span>
                                 <div class="flex items-center gap-2">
                                     <span id="account-number" class="font-mono text-sm font-extrabold text-charcoal">3333-00-0000000</span>
-                                    <button type="button" onclick="copyText('3333-00-0000000', '계좌번호가 복사되었습니다.')"
+                                    <button type="button" onclick="copyText(elById('account-number').textContent.trim(), '계좌번호가 복사되었습니다.')"
                                         class="px-2.5 py-1 rounded-lg bg-charcoal hover:bg-stone-800 text-white font-bold text-[11px] flex items-center gap-1 transition-colors shrink-0">
                                         <i class="ph-bold ph-copy"></i> 복사
                                     </button>
@@ -1262,6 +1262,7 @@
 
     function reviewApplication(d) {
         pending = d;
+        elById('finish').textContent = '신청 완료';
         elById('review-error').textContent = '';
         elById('review-insta').textContent = '@' + d.insta;
         elById('review-basic').textContent = [
@@ -1360,137 +1361,42 @@
         reviewApplication(data);
     }
 
+    const bridgeURL = 'https://popspot.quiet-angel-5929.chatgpt.site';
+    const adminURL = 'https://popup-xmas-desk.quiet-angel-5929.chatgpt.site/api/receive';
+
+    async function postApplication(url, body) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 23000);
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                credentials: 'omit',
+                redirect: 'error',
+                headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+                body,
+                signal: controller.signal
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                if (response.status === 410) throw Error('closed');
+                if (response.status === 400) throw Error('invalid');
+                throw Error('failed');
+            }
+            return {status: response.status, result};
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
     async function finishApplication() {
         if (!pending || page !== 3 || sending || received) return;
         const button = elById('finish');
-        received = true;
-        pending = null;
-        document.querySelectorAll('.edit-link').forEach(b => b.hidden = true);
-        elById('review-stage').textContent = '✓ 신청 접수 완료';
-        elById('review-title').textContent = '신청이 정상적으로 접수되었어요!';
-        elById('review-caption').textContent = '입금 확인 후 매칭이 진행되며, 매칭 완료일 저녁 6시에 전용 조회창에서 결과를 확인하실 수 있어요.';
-        elById('prev-review').hidden = true;
-        button.textContent = '첫 화면으로';
-        button.onclick = home;
-        window.scrollTo(0, 0);
-        elById('review-title').focus({ preventScroll: true });
-    }
-
-    // ==========================================
-    // 6. 테마 상태 · 마감 카운트다운 · 클립보드 & 토스트
-    // ==========================================
-    const themeId = new URLSearchParams(window.location.search).get('theme') ?? 'xmas2026';
-
-    function countdownText(end, now) {
-        if (now >= end) return '접수 마감';
-        const kstDay = t => Math.floor((t + 9 * 3600000) / 86400000);
-        const days = kstDay(end) - kstDay(now);
-        if (days) return 'D-' + days;
-        const seconds = Math.ceil((end - now) / 1000);
-        const clock = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
-        return 'D-DAY · ' + clock.map(n => String(n).padStart(2, '0')).join(':');
-    }
-
-    function startDeadline(theme, app, loading) {
-        if (!theme.endsAt) return;
-        const badge = elById('hero-countdown');
-        const offset = theme.now - Date.now();
-        badge.hidden = false;
-        elById('deadline-note').hidden = false;
-        const tick = () => {
-            const now = Date.now() + offset;
-            const label = countdownText(theme.endsAt, now);
-            if (badge.textContent !== label) badge.textContent = label;
-            if (now < theme.endsAt || sending) return;
-            clearInterval(timer);
-            document.removeEventListener('visibilitychange', tick);
-            if (received) return;
-            app.style.display = 'none';
-            loading.hidden = false;
-            loading.textContent = theme.name + ' 신청은 12월 21일 오후 6시에 마감됐어요. 추가 입금은 하지 마세요.';
-            window.scrollTo(0, 0);
-        };
-        const timer = setInterval(tick, 1000);
-        document.addEventListener('visibilitychange', tick);
-        tick();
-    }
-
-    async function showTheme() {
-        const loading = document.getElementById('theme-loading');
-        const theme = {
-            id: themeId,
-            name: '2026 크리스마스 이벤트',
-            status: 'open',
-            now: Date.parse('2026-12-14T18:00:00+09:00'),
-            endsAt: Date.parse('2026-12-21T18:00:00+09:00')
-        };
-        document.title = '팝업소개팅 | ' + theme.name;
-        if (theme.status !== 'open') {
-            loading.textContent = theme.name + ' 신청이 마감되었습니다.';
-            return;
-        }
-        const app = document.querySelector('.app-container');
-        if (themeId !== 'xmas2026') {
-            const walker = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
-            while (walker.nextNode()) {
-                const n = walker.currentNode;
-                n.data = n.data
-                    .replaceAll('🎄', '✦')
-                    .replaceAll('올겨울, 여러분에게 건네는 연말의 선물', '당신의 취향을 담은 만남')
-                    .replaceAll('한 해 동안 수고한 여러분께', '여러분께')
-                    .replaceAll('올겨울 ', '')
-                    .replaceAll('당신을 위한 크리스마스 이벤트', '당신을 위한 만남')
-                    .replaceAll('크리스마스 선물 매칭', '매칭')
-                    .replaceAll('크리스마스 ', '')
-                    .replaceAll('❄', '✧');
-            }
-            document.querySelector('h1').textContent = theme.name;
-            document.querySelectorAll('.snowflake').forEach(el => el.remove());
-        }
-        document.getElementById('theme-tag').textContent = (themeId === 'xmas2026' ? '🎄 ' : '') + theme.name;
-        loading.hidden = true;
-        app.style.display = '';
-        startDeadline(theme, app, loading);
-    }
-
-    function copyText(text, successMessage) {
+        const error = elById('review-error');
+        const controls = document.querySelectorAll('#review button, #brand-home');
+        sending = true;
+        controls.forEach(b => b.disabled = true);
+        error.textContent = '';
+        button.textContent = '저장 중…';
         try {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            tempInput.setAttribute('readonly', '');
-            tempInput.style.position = 'fixed';
-            tempInput.style.left = '-9999px';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(successMessage || '복사되었습니다!');
-        } catch (err) {
-            showToast('복사에 실패했습니다. 계좌번호를 직접 선택해 복사해 주세요.');
-        }
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
-        const toast = document.getElementById('toast-msg');
-        const textEl = document.getElementById('toast-text');
-        textEl.textContent = message;
-        toast.classList.remove('hidden');
-
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-            toast.classList.add('hidden');
-        }, 2600);
-    }
-
-    // 페이지 로드 시 전체 초기화 실행
-    window.addEventListener('DOMContentLoaded', () => {
-        initBirthYears();
-        toggleAgeAny();
-        initRegions();
-        renderAllKeywords();
-        showTheme();
-    });
-</script>
-</body>
-</html>
+            let reply = await postApplication(bridgeURL + '/api/submit', JSON.stringify(pending));
+            if (
