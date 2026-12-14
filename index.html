@@ -353,7 +353,7 @@ font-weight: 700;
 <span class="w-6 h-6 rounded-full bg-forest-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
 <div class="flex-1 min-w-0">
 <p class="text-sm font-bold text-charcoal leading-snug">매칭 오픈 및 상대 조회</p>
-<p class="text-xs text-stone-600 mt-1 leading-relaxed">매칭 완료일 저녁 6시에 오픈되는 조회창에서 신청한 인스타그램 아이디를 입력하면 상대방의 매칭 정보를 확인할 수 있습니다.</p>
+<p class="text-xs text-stone-600 mt-1 leading-relaxed">매칭 완료일 저녁 6시에 오픈되는 조회창에서 신청한 인스타그램 아이디와 매칭용 비밀번호를 입력하면 상대방의 매칭 정보를 확인할 수 있습니다.</p>
 </div>
 </div>
 <div class="flex items-start gap-3 min-w-0">
@@ -609,9 +609,21 @@ class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:t
 class="w-full pl-8 pr-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white">
 </div>
 <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
-• 매칭 오픈일 전용 조회창에 <strong>본인 인스타그램 아이디를 입력하면</strong> 상대방의 매칭 프로필이 열립니다.<br/>
+
 • 상대방에게는 <strong>양쪽 모두 하트를 눌렀을 때만</strong> 인스타그램 아이디가 공개됩니다.
 </p>
+</div>
+<div class="space-y-3" id="match-security">
+<div>
+<label for="match-pin" class="block text-sm font-bold text-charcoal mb-1.5">비밀번호 <span class="text-burgundy-600">*</span></label>
+<input id="match-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="new-password" placeholder="숫자 4자리" aria-describedby="pin-note pin-error" class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white" style="font-size:16px">
+</div>
+<div>
+<label for="match-confirm" class="block text-sm font-bold text-charcoal mb-1.5">비밀번호 확인 <span class="text-burgundy-600">*</span></label>
+<input id="match-confirm" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="new-password" placeholder="숫자 4자리 다시 입력" aria-describedby="pin-note pin-error" class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white" style="font-size:16px">
+<p id="pin-error" role="alert" class="text-xs text-burgundy-700 font-bold mt-1.5"></p>
+<p id="pin-note" class="text-xs text-stone-600 mt-1.5 leading-relaxed">매칭 당일 결과를 조회할 때 인스타그램 아이디와 함께 본인 확인에 사용해요. 이번 매칭 전용으로 숫자 4자리를 정하고 꼭 기억해 주세요.</p>
+</div>
 </div>
 <!-- 신청 입금 계좌 안내 -->
 <div class="pt-3 border-t border-stone-100 space-y-3">
@@ -1193,6 +1205,24 @@ warnEl.classList.add('hidden');
 return true;
 }
 }
+const pinBox = document.getElementById('match-pin');
+const pinRepeat = document.getElementById('match-confirm');
+function checkMatchPin(force = false) {
+ const valid = /^[0-9]{4}$/.test(pinBox.value);
+ const same = valid && pinBox.value === pinRepeat.value;
+ const msg = !valid ? '비밀번호는 숫자 4자리로 입력해 주세요.' :
+ pinRepeat.value.length !== 4 ? '확인란에도 숫자 4자리를 입력해 주세요.' :
+ same ? '' : '비밀번호가 서로 달라요. 다시 확인해 주세요.';
+ pinBox.setCustomValidity(valid ? '' : msg);
+ pinRepeat.setCustomValidity(valid ? msg : '');
+ document.getElementById('pin-error').textContent = force || pinRepeat.value.length === 4 || /[^0-9]/.test(pinBox.value+pinRepeat.value) ? msg : '';
+ return same;
+}
+for (const field of [pinBox, pinRepeat]) {
+ field.addEventListener('input', () => checkMatchPin());
+ field.addEventListener('invalid', () => checkMatchPin(true));
+ field.addEventListener('blur', () => checkMatchPin(field.value.length>0 && (field===pinRepeat || field.value.length!==4)));
+}
 async function handleFormSubmit(event) {
 event.preventDefault();
 if (page !== 2 || received || sending) return;
@@ -1200,7 +1230,8 @@ if (!validateStep1()) {
 goToStep1();
 return;
 }
-const instaRaw = document.getElementById('insta-id').value.trim().replace(/^@+/, '');
+if (!checkMatchPin(true)) { pinBox.form.reportValidity(); return; }
+        const instaRaw = document.getElementById('insta-id').value.trim().replace(/^@+/, '');
 if (!instaRaw) {
 showToast('본인 인스타그램 아이디를 입력해 주세요.');
 return;
@@ -1231,7 +1262,7 @@ if (!data.consent || instaRaw.length > 80 || depositor.length > 60) {
 error.textContent = '필수 동의, 인스타그램 ID(80자 이내), 입금자명(60자 이내)을 확인해 주세요.';
 return;
 }
-reviewApplication(data);
+data.formVersion=2; data.pin=pinBox.value; reviewApplication(data);;
 }
 const bridgeURL = 'https://popspot.quiet-angel-5929.chatgpt.site';
 const adminURL = 'https://popup-xmas-desk.quiet-angel-5929.chatgpt.site/api/receive';
@@ -1249,6 +1280,7 @@ signal: controller.signal
 });
 const result = await response.json();
 if (!response.ok) {
+if (response.status === 409) throw Error('conflict');
 if (response.status === 410) throw Error('closed');
 if (response.status === 400) throw Error('invalid');
 throw Error('failed');
@@ -1278,10 +1310,10 @@ if (reply.result.id !== expected) throw Error('failed');
 }
 if (reply.status !== 200 || reply.result.saved !== true ||
 !/^frm-[0-9a-f]{64}$/.test(reply.result.id)) throw Error('failed');
-received = true;
+received = true; pinBox.value=pinRepeat.value='';
 pending = null;
 } catch (e) {
-error.textContent = e.message === 'closed' ? '접수가 마감됐어요. 추가 입금은 하지 마세요.' :
+error.textContent = e.message === 'conflict' ? '이미 접수된 신청이에요. 비밀번호는 변경되지 않았어요. 운영진에게 문의해 주세요.' : e.message === 'closed' ? '접수가 마감됐어요. 추가 입금은 하지 마세요.' :
 e.message === 'invalid' ? '입력한 내용과 선택 항목을 다시 확인해 주세요.' :
 '저장 여부를 확인하지 못했어요. 다시 입금하지 말고, 입력 내용을 그대로 두고 다시 시도해 주세요.';
 button.textContent = '다시 시도';
