@@ -1,2992 +1,1407 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>팝업소개팅 | 🎄 크리스마스 이벤트 · 키워드 정밀매칭</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Pretendard Font -->
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FAF8F5',
-                        charcoal: '#1C1B1F',
-                        gold: {
-                            100: '#FBF5E8',
-                            200: '#F2E2C4',
-                            500: '#C59B49',
-                            600: '#A87E32',
-                        },
-                        burgundy: {
-                            50: '#FDF4F5',
-                            100: '#FCE7EA',
-                            200: '#F8D0D6',
-                            600: '#9E2A3B',
-                            700: '#831F2E',
-                            800: '#691824',
-                        },
-                        forest: {
-                            50: '#F2F7F4',
-                            100: '#E0EDE5',
-                            600: '#245842',
-                            700: '#1B4332',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #E9EFEA;
-            background-image:
-                repeating-linear-gradient(45deg, rgba(27, 67, 50, 0.045) 0px, rgba(27, 67, 50, 0.045) 12px, transparent 12px, transparent 24px),
-                repeating-linear-gradient(-45deg, rgba(158, 42, 59, 0.04) 0px, rgba(158, 42, 59, 0.04) 12px, transparent 12px, transparent 24px);
-            color: #1C1B1F;
-            -webkit-tap-highlight-color: transparent;
-            word-break: keep-all;
-            overflow-wrap: break-word;
-        }
-        .app-container {
-            max-width: 500px;
-            width: 100%;
-            margin: 0 auto;
-            background-color: #FAF8F5;
-            min-height: 100vh;
-            box-shadow: 0 12px 40px rgba(27, 67, 50, 0.12);
-            border-left: 1px solid rgba(27, 67, 50, 0.12);
-            border-right: 1px solid rgba(27, 67, 50, 0.12);
-            overflow-x: clip;
-        }
-        .fade-in {
-            animation: fadeIn 0.25s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* 은은한 크리스마스 눈송이 효과 */
-        @keyframes snowfall {
-            0% { transform: translateY(-10px) translateX(0); opacity: 0; }
-            20% { opacity: 0.85; }
-            80% { opacity: 0.75; }
-            100% { transform: translateY(260px) translateX(12px); opacity: 0; }
-        }
-        .snowflake {
-            position: absolute;
-            top: -12px;
-            pointer-events: none;
-            user-select: none;
-            animation: snowfall linear infinite;
-        }
-        .gift-ribbon-top {
-            background: repeating-linear-gradient(
-                -45deg,
-                #831F2E,
-                #831F2E 14px,
-                #1B4332 14px,
-                #1B4332 28px,
-                #C59B49 28px,
-                #C59B49 32px
-            );
-        }
-        .xmas-hero-pattern {
-            background-color: #FDF8F6;
-            background-image:
-                radial-gradient(circle at 18px 18px, rgba(27, 67, 50, 0.06) 2px, transparent 0),
-                radial-gradient(circle at 46px 46px, rgba(158, 42, 59, 0.06) 2px, transparent 0);
-            background-size: 56px 56px;
-        }
-        .xmas-card-garland {
-            background: linear-gradient(90deg, rgba(158, 42, 59, 0.08) 0%, rgba(27, 67, 50, 0.08) 100%);
-        }
-
-        /* 공통 유틸 및 3단계 최종 확인 화면 스타일 */
-        [hidden] { display: none !important; }
-        #age-stepper-wrapper button:disabled {
-            opacity: 0.38;
-            cursor: not-allowed;
-            background: #e6e4df;
-        }
-        #brand-home { position: relative; }
-        #brand-home > span:first-child { transform-origin: 50% 85%; }
-        #brand-home::before, #brand-home::after {
-            content: "";
-            position: absolute;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0;
-            width: 12px;
-            height: 12px;
-            left: -10px;
-            top: 3px;
-            background: #dca332;
-            clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
-        }
-        #brand-home::after {
-            left: 30px;
-            top: -5px;
-            width: 9px;
-            height: 9px;
-            background: #ce5268;
-        }
-        @keyframes giftHop {
-            0%, 100% { transform: none; }
-            15% { transform: scale(1.07, 0.92); }
-            40% { transform: translateY(-5px) rotate(-11deg); }
-            65% { transform: translateY(0) rotate(7deg); }
-            82% { transform: translateY(-2px) rotate(-3deg); }
-        }
-        @keyframes giftSpark {
-            0% { opacity: 0; transform: translateY(6px) scale(0.2) rotate(-30deg); }
-            40% { opacity: 1; transform: scale(1.12); }
-            100% { opacity: 0; transform: translateY(-6px) scale(0.35) rotate(35deg); }
-        }
-        @media (hover: hover) {
-            #brand-home:hover > span:last-child { color: #882e45; }
-        }
-        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-            #brand-home > span:last-child { transition: color 0.18s; }
-            #brand-home:hover > span:first-child { animation: giftHop 0.58s ease-in-out; }
-            #brand-home:hover::before, #brand-home:hover::after { animation: giftSpark 0.56s ease-out 0.08s; }
-            #brand-home:hover::after { animation-delay: 0.2s; }
-        }
-        #brand-home, .back, .review-action, .edit-link { cursor: pointer; }
-        .back {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            min-height: 42px;
-            padding: 0 12px;
-            border: 1px solid #d8dfd8;
-            background: #fff;
-            color: #34534a;
-            font-size: 13px;
-            font-weight: 700;
-            border-radius: 12px;
-        }
-        #prev-info { margin-top: 12px; }
-        #review {
-            padding: 24px 18px 0;
-            color: #263831;
-            overflow-wrap: anywhere;
-        }
-        #review h2 {
-            font-size: clamp(19px, 5.4vw, 23px);
-            font-weight: 850;
-            line-height: 1.4;
-            letter-spacing: -0.04em;
-            margin: 6px 0;
-            word-break: keep-all;
-        }
-        #review p {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #596760;
-        }
-        #review #review-stage {
-            font-size: 13px;
-            font-weight: 800;
-            color: #923547;
-        }
-        #review-profile {
-            background: #154837;
-            border-radius: 18px;
-            color: white;
-            padding: 15px 18px;
-            margin-top: 16px;
-        }
-        #review-profile strong {
-            font-size: 21px;
-            display: block;
-            line-height: 1.35;
-        }
-        #review-profile span {
-            font-size: 14px;
-            color: #e7ede5;
-        }
-        .review-card {
-            margin-top: 12px;
-            padding: 13px 16px;
-            background: white;
-            border: 1px solid #dce2dc;
-            border-radius: 16px;
-        }
-        .review-card h3 {
-            font-size: 16px;
-            font-weight: 800;
-            color: #154837;
-        }
-        .review-card dl {
-            display: grid;
-            grid-template-columns: 76px minmax(0, 1fr);
-            font-size: 14px;
-            gap: 7px 8px;
-            line-height: 1.55;
-            margin-top: 8px;
-        }
-        .review-card dt { color: #68726b; }
-        .review-card dd { font-weight: 650; }
-        .edit-link {
-            float: right;
-            font-size: 13px;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            color: #85364a;
-            padding: 3px 0 5px 10px;
-        }
-        #review-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 16px;
-        }
-        .review-action {
-            flex: 1;
-            padding: 15px 8px;
-            background: #882e45;
-            color: white;
-            font-weight: 800;
-            border-radius: 14px;
-        }
-        #review :disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
-        #review #review-error {
-            color: #96203d;
-            margin-top: 10px;
-            font-weight: 700;
-        }
-
-        /* =========================================================
-           관리자 로그인 및 테마별 신청 관리 대시보드 스타일
-        ========================================================== */
-        .admin-shell {
-            min-height: 100vh;
-            background-color: #F4F3EE;
-            background-image:
-                linear-gradient(45deg, rgba(27, 67, 50, 0.03) 25%, transparent 25%),
-                linear-gradient(-45deg, rgba(27, 67, 50, 0.03) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, rgba(27, 67, 50, 0.03) 75%),
-                linear-gradient(-45deg, transparent 75%, rgba(27, 67, 50, 0.03) 75%);
-            background-size: 36px 36px;
-            background-position: 0 0, 0 18px, 18px -18px, -18px 0;
-        }
-        .admin-table-wrap::-webkit-scrollbar {
-            height: 7px;
-        }
-        .admin-table-wrap::-webkit-scrollbar-thumb {
-            background: #CBD5CE;
-            border-radius: 999px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팝업소개팅 | 🎄 크리스마스 이벤트 · 키워드 정밀매칭</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Pretendard Font -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<!-- Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+},
+colors: {
+cream: '#FAF8F5',
+charcoal: '#1C1B1F',
+gold: {
+100: '#FBF5E8',
+200: '#F2E2C4',
+500: '#C59B49',
+600: '#A87E32',
+},
+burgundy: {
+50: '#FDF4F5',
+100: '#FCE7EA',
+200: '#F8D0D6',
+600: '#9E2A3B',
+700: '#831F2E',
+800: '#691824',
+},
+forest: {
+50: '#F2F7F4',
+100: '#E0EDE5',
+600: '#245842',
+700: '#1B4332',
+}
+}
+}
+}
+}
+</script>
+<style>
+*, *::before, *::after {
+box-sizing: border-box;
+}
+body {
+background-color: #E9EFEA;
+background-image:
+repeating-linear-gradient(45deg, rgba(27, 67, 50, 0.045) 0px, rgba(27, 67, 50, 0.045) 12px, transparent 12px, transparent 24px),
+repeating-linear-gradient(-45deg, rgba(158, 42, 59, 0.04) 0px, rgba(158, 42, 59, 0.04) 12px, transparent 12px, transparent 24px);
+color: #1C1B1F;
+-webkit-tap-highlight-color: transparent;
+word-break: keep-all;
+overflow-wrap: break-word;
+}
+.app-container {
+max-width: 500px;
+width: 100%;
+margin: 0 auto;
+background-color: #FAF8F5;
+min-height: 100vh;
+box-shadow: 0 12px 40px rgba(27, 67, 50, 0.12);
+border-left: 1px solid rgba(27, 67, 50, 0.12);
+border-right: 1px solid rgba(27, 67, 50, 0.12);
+overflow-x: clip;
+}
+.fade-in {
+animation: fadeIn 0.25s ease-out forwards;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(6px); }
+to { opacity: 1; transform: translateY(0); }
+}
+/* 은은한 크리스마스 눈송이 효과 */
+@keyframes snowfall {
+0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+20% { opacity: 0.85; }
+80% { opacity: 0.75; }
+100% { transform: translateY(260px) translateX(12px); opacity: 0; }
+}
+.snowflake {
+position: absolute;
+top: -12px;
+pointer-events: none;
+user-select: none;
+animation: snowfall linear infinite;
+}
+.gift-ribbon-top {
+background: repeating-linear-gradient(
+-45deg,
+#831F2E,
+#831F2E 14px,
+#1B4332 14px,
+#1B4332 28px,
+#C59B49 28px,
+#C59B49 32px
+);
+}
+.xmas-hero-pattern {
+background-color: #FDF8F6;
+background-image:
+radial-gradient(circle at 18px 18px, rgba(27, 67, 50, 0.06) 2px, transparent 0),
+radial-gradient(circle at 46px 46px, rgba(158, 42, 59, 0.06) 2px, transparent 0);
+background-size: 56px 56px;
+}
+.xmas-card-garland {
+background: linear-gradient(90deg, rgba(158, 42, 59, 0.08) 0%, rgba(27, 67, 50, 0.08) 100%);
+}
+/* 공통 유틸 및 3단계 최종 확인 화면 스타일 */
+[hidden] { display: none !important; }
+#age-stepper-wrapper button:disabled {
+opacity: 0.38;
+cursor: not-allowed;
+background: #e6e4df;
+}
+#brand-home { position: relative; }
+#brand-home > span:first-child { transform-origin: 50% 85%; }
+#brand-home::before, #brand-home::after {
+content: "";
+position: absolute;
+pointer-events: none;
+z-index: 1;
+opacity: 0;
+width: 12px;
+height: 12px;
+left: -10px;
+top: 3px;
+background: #dca332;
+clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+}
+#brand-home::after {
+left: 30px;
+top: -5px;
+width: 9px;
+height: 9px;
+background: #ce5268;
+}
+@keyframes giftHop {
+0%, 100% { transform: none; }
+15% { transform: scale(1.07, 0.92); }
+40% { transform: translateY(-5px) rotate(-11deg); }
+65% { transform: translateY(0) rotate(7deg); }
+82% { transform: translateY(-2px) rotate(-3deg); }
+}
+@keyframes giftSpark {
+0% { opacity: 0; transform: translateY(6px) scale(0.2) rotate(-30deg); }
+40% { opacity: 1; transform: scale(1.12); }
+100% { opacity: 0; transform: translateY(-6px) scale(0.35) rotate(35deg); }
+}
+@media (hover: hover) {
+#brand-home:hover > span:last-child { color: #882e45; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+#brand-home > span:last-child { transition: color 0.18s; }
+#brand-home:hover > span:first-child { animation: giftHop 0.58s ease-in-out; }
+#brand-home:hover::before, #brand-home:hover::after { animation: giftSpark 0.56s ease-out 0.08s; }
+#brand-home:hover::after { animation-delay: 0.2s; }
+}
+#brand-home, .back, .review-action, .edit-link { cursor: pointer; }
+.back {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+min-height: 42px;
+padding: 0 12px;
+border: 1px solid #d8dfd8;
+background: #fff;
+color: #34534a;
+font-size: 13px;
+font-weight: 700;
+border-radius: 12px;
+}
+#prev-info { margin-top: 12px; }
+#review {
+padding: 24px 18px 0;
+color: #263831;
+overflow-wrap: anywhere;
+}
+#review h2 {
+font-size: clamp(19px, 5.4vw, 23px);
+font-weight: 850;
+line-height: 1.4;
+letter-spacing: -0.04em;
+margin: 6px 0;
+word-break: keep-all;
+}
+#review p {
+font-size: 14px;
+line-height: 1.6;
+color: #596760;
+}
+#review #review-stage {
+font-size: 13px;
+font-weight: 800;
+color: #923547;
+}
+#review-profile {
+background: #154837;
+border-radius: 18px;
+color: white;
+padding: 15px 18px;
+margin-top: 16px;
+}
+#review-profile strong {
+font-size: 21px;
+display: block;
+line-height: 1.35;
+}
+#review-profile span {
+font-size: 14px;
+color: #e7ede5;
+}
+.review-card {
+margin-top: 12px;
+padding: 13px 16px;
+background: white;
+border: 1px solid #dce2dc;
+border-radius: 16px;
+}
+.review-card h3 {
+font-size: 16px;
+font-weight: 800;
+color: #154837;
+}
+.review-card dl {
+display: grid;
+grid-template-columns: 76px minmax(0, 1fr);
+font-size: 14px;
+gap: 7px 8px;
+line-height: 1.55;
+margin-top: 8px;
+}
+.review-card dt { color: #68726b; }
+.review-card dd { font-weight: 650; }
+.edit-link {
+float: right;
+font-size: 13px;
+text-decoration: underline;
+text-underline-offset: 3px;
+color: #85364a;
+padding: 3px 0 5px 10px;
+}
+#review-actions {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-top: 16px;
+}
+.review-action {
+flex: 1;
+padding: 15px 8px;
+background: #882e45;
+color: white;
+font-weight: 800;
+border-radius: 14px;
+}
+#review :disabled {
+opacity: 0.6;
+cursor: wait;
+}
+#review #review-error {
+color: #96203d;
+margin-top: 10px;
+font-weight: 700;
+}
+</style>
 </head>
 <body class="antialiased selection:bg-burgundy-200 selection:text-charcoal">
-
 <p id="theme-loading" style="margin:15vh auto;padding:24px;text-align:center;font-weight:bold;color:#164936">접수 상태를 확인하고 있어요…</p>
-
 <div class="app-container relative pb-14" style="display:none">
-    <!-- 최상단 크리스마스 선물 리본 라인 -->
-    <div class="gift-ribbon-top h-2 w-full"></div>
-
-    <!-- 상단 고정 헤더 -->
-    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-forest-600/20 px-5 py-3.5 flex items-center justify-between gap-2">
-        <button id="brand-home" type="button" onclick="home()" aria-label="팝업소개팅 첫 화면" class="flex items-center gap-2 min-w-0">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-burgundy-700 text-gold-100 font-bold text-base shadow-xs shrink-0 border border-forest-600/40">
-                <i class="ph-fill ph-gift"></i>
-            </span>
-            <span class="font-extrabold text-xl tracking-tight text-charcoal truncate">팝업소개팅</span>
-        </button>
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-forest-700 text-white shadow-2xs shrink-0">
-            <span id="theme-tag" style="max-width:43vw;white-space:normal;overflow-wrap:anywhere">🎄 크리스마스 이벤트</span>
-        </span>
-    </header>
-
-    <!-- =========================================================
-         단일 소개팅 신청 뷰
-    ========================================================== -->
-    <main class="fade-in">
-        <!-- 1. 크리스마스 선물 히어로 & 진행 안내 -->
-        <section id="welcome" class="relative overflow-hidden px-5 pt-6 pb-7 xmas-hero-pattern border-b border-forest-600/20">
-            <!-- 은은한 눈송이 & 크리스마스 데코레이션 -->
-            <span class="snowflake text-xs text-burgundy-600/60" style="left: 10%; animation-duration: 7s; animation-delay: 0s;">❄</span>
-            <span class="snowflake text-[11px] text-forest-700/60" style="left: 28%; animation-duration: 9s; animation-delay: 2s;">🎄</span>
-            <span class="snowflake text-xs text-gold-600/70" style="left: 52%; animation-duration: 6.5s; animation-delay: 1s;">❄</span>
-            <span class="snowflake text-[11px] text-burgundy-600/60" style="left: 74%; animation-duration: 8.5s; animation-delay: 3s;">🔔</span>
-            <span class="snowflake text-xs text-forest-700/60" style="left: 89%; animation-duration: 7.5s; animation-delay: 0.5s;">❄</span>
-
-            <!-- 상단 배지 그룹: 마감 타이머 + 수도권 한정 배지 -->
-            <div class="relative z-10 flex flex-wrap items-center gap-2 mb-4">
-                <div class="inline-flex items-center gap-2 bg-forest-700 text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs">
-                    <span class="w-2 h-2 rounded-full bg-burgundy-200 animate-ping shrink-0"></span>
-                    <span>신청 접수 중</span>
-                    <span id="hero-countdown" hidden style="border-left:1px solid #ffffff55;padding-left:9px;color:#ffe59f;font-size:14px;font-weight:850;font-variant-numeric:tabular-nums" role="timer"></span>
-                </div>
-                <span class="inline-flex items-center gap-1 bg-white border border-burgundy-600/30 text-burgundy-700 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-2xs">
-                    📍 서울 · 경기 · 인천 수도권 한정
-                </span>
-                <time id="deadline-note" hidden datetime="2026-12-21T18:00:00+09:00" style="width:100%;font-weight:750;font-size:14px;color:#803347">12월 21일(월) 오후 6시 마감 · 한국 시간</time>
-            </div>
-
-            <div class="relative z-10">
-                <p class="text-xs font-extrabold text-forest-700 tracking-wide mb-1.5 flex items-center gap-1.5">
-                    <span>🎄 올겨울, 여러분에게 건네는 연말의 선물</span>
-                </p>
-                <h1 class="text-[25px] sm:text-[27px] leading-[1.35] font-extrabold text-charcoal tracking-tight mb-3.5">
-                    올 크리스마스,<br/>
-                    <span class="text-burgundy-700">선물처럼 찾아오는 팝업소개팅</span>
-                </h1>
-
-                <!-- 진심을 담은 크리스마스 선물 초대 카드 -->
-                <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-4 border-2 border-forest-600/20 shadow-2xs mb-5 relative">
-                    <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-burgundy-700 text-gold-100 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                            <i class="ph-fill ph-envelope-open text-lg"></i>
-                        </div>
-                        <div class="space-y-1.5 text-xs text-stone-600 leading-relaxed min-w-0">
-                            <p class="font-extrabold text-charcoal text-[13px]">한 해 동안 수고한 여러분께 따뜻한 인연을 선물합니다</p>
-                            <p>
-                                가벼운 스침이 아닌, 일상과 대화의 결이 닮은 사람과의 진심 어린 만남이 올겨울 가장 기분 좋은 선물이 되길 바라는 마음을 담았습니다. 정해진 기한까지만 신청을 받아 <strong>20개 세부 키워드</strong>로 정성껏 연결해 드릴게요.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3단계 진행 안내 + 성비 밸런스 자동 매칭 안내 카드 -->
-            <div class="relative z-10 bg-white rounded-2xl p-4 sm:p-5 border-2 border-burgundy-700/20 shadow-xs space-y-4 w-full">
-                <div class="flex items-center text-xs font-extrabold text-stone-500 pb-2.5 border-b border-forest-600/15">
-                    <span class="flex items-center gap-1.5 text-forest-700">
-                        <span>🎄</span> 진행 안내
-                    </span>
-                </div>
-
-                <div class="flex items-start gap-3 min-w-0">
-                    <span class="w-6 h-6 rounded-full bg-burgundy-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-bold text-charcoal leading-snug">기한 한정 수요 모집</p>
-                        <p class="text-xs text-stone-600 mt-1 leading-relaxed">정해진 마감 기한까지만 신청을 받으며, 마감 즉시 폼이 종료됩니다.</p>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-3 min-w-0">
-                    <span class="w-6 h-6 rounded-full bg-forest-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-bold text-charcoal leading-snug">매칭 오픈 및 상대 조회</p>
-                        <p class="text-xs text-stone-600 mt-1 leading-relaxed">매칭 완료일 저녁 6시에 오픈되는 조회창에서 신청한 인스타그램 아이디를 입력하면 상대방의 매칭 정보를 확인할 수 있습니다.</p>
-                    </div>
-                </div>
-
-                <div class="flex items-start gap-3 min-w-0">
-                    <span class="w-6 h-6 rounded-full bg-burgundy-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-bold text-charcoal leading-snug">상호 하트 공개 및 자동 리매칭</p>
-                        <p class="text-xs text-stone-600 mt-1 leading-relaxed">양쪽 모두 하트를 누르면 인스타그램 아이디가 열립니다. 한쪽이라도 미선택해 불발되면 남은 분들끼리 즉시 2차 리매칭을 이어드립니다.</p>
-                    </div>
-                </div>
-
-                <!-- 진행안내 3번 하단: 성비 밸런스 유연 매칭 운영 원칙 -->
-                <div class="pt-3.5 mt-1 border-t border-dashed border-forest-600/25">
-                    <div class="p-3.5 rounded-xl bg-gradient-to-r from-forest-50 to-burgundy-50 border border-forest-600/20 space-y-1.5">
-                        <p class="text-xs font-extrabold text-burgundy-800 flex items-center gap-1.5">
-                            <span>🔔</span>
-                            <span>성비 밸런스 유연 매칭 운영 안내</span>
-                        </p>
-                        <p class="text-xs text-stone-700 leading-relaxed">
-                            한 분이라도 더 좋은 인연을 만나실 수 있도록, 특정 성별 신청자가 많아 1:1 매칭이 바로 성사되지 않을 경우 운영진이 키워드와 조건을 정밀 분석하여 복수 추천 후보군 매칭까지 유연하게 조율해 드립니다.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 신청 폼 시작 -->
-        <form id="popup-application-form" onsubmit="handleFormSubmit(event)" class="px-5 pt-5 space-y-6 scroll-mt-16">
-
-            <!-- =========================================================
-                 STEP 1: 1~3번 질문 (기본정보 · 키워드 정밀매칭 · 한 줄 소개)
-            ========================================================== -->
-            <div id="form-step-1" class="space-y-6 fade-in">
-
-                <!-- 크리스마스 가랜드 장식 바 -->
-                <div class="flex items-center justify-center gap-3 py-2 px-4 rounded-full xmas-card-garland border border-forest-600/15 text-sm select-none">
-                    <span>🎄</span>
-                    <span class="text-xs font-extrabold text-forest-700 tracking-wide">MERRY CHRISTMAS MATCHING</span>
-                    <span>🔔</span>
-                </div>
-
-                <!-- =========================================================
-                     SECTION 1: 기본 정보
-                ========================================================== -->
-                <section class="bg-white rounded-2xl p-5 border-2 border-forest-600/20 shadow-2xs space-y-5 relative overflow-hidden">
-                    <div class="flex items-center justify-between border-b border-forest-600/15 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-lg bg-forest-700 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                            <h2 class="font-bold text-base text-charcoal">기본 정보</h2>
-                        </div>
-                        <span class="text-base select-none" aria-hidden="true">🎄</span>
-                    </div>
-
-                    <!-- 성별 선택 -->
-                    <div>
-                        <label class="block text-sm font-bold text-charcoal mb-2">성별 <span class="text-burgundy-600">*</span></label>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" id="btn-gender-male" onclick="selectGender('male')"
-                                class="py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-stone-600 transition-all flex items-center justify-center gap-1.5">
-                                <i class="ph-bold ph-gender-male text-base"></i> 남성
-                            </button>
-                            <button type="button" id="btn-gender-female" onclick="selectGender('female')"
-                                class="py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-stone-600 transition-all flex items-center justify-center gap-1.5">
-                                <i class="ph-bold ph-gender-female text-base"></i> 여성
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 출생연도 (1990년생 ~ 2007년생) -->
-                    <div>
-                        <label for="birth-year" class="block text-sm font-bold text-charcoal mb-2">출생연도 <span class="text-burgundy-600">*</span></label>
-                        <select id="birth-year" required onchange="updatePreferredAgeDisplay()"
-                            class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white transition-colors">
-                            <option value="">출생연도를 선택해 주세요 (1990~2007년생)</option>
-                        </select>
-                        <p class="mt-2 text-xs text-stone-500 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200/60 leading-relaxed">
-                            ※ 90년생 이전 출생분들은 다음 팝업을 기대해주세요.
-                        </p>
-                    </div>
-
-                    <!-- 만나고 싶은 선호 나이 범위 -->
-                    <div class="pt-2 border-t border-stone-100">
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
-                            <label class="text-sm font-bold text-charcoal">만나고 싶은 나이 범위</label>
-                            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none shrink-0">
-                                <input type="checkbox" id="age-any-toggle" onchange="toggleAgeAny()"
-                                    class="w-4 h-4 rounded accent-burgundy-700">
-                                <span class="text-xs font-bold text-stone-600">상관없어요</span>
-                            </label>
-                        </div>
-
-                        <div id="age-stepper-wrapper" class="grid grid-cols-2 gap-2.5">
-                            <!-- 연상 스테퍼 -->
-                            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col items-center">
-                                <span class="text-[11px] font-bold text-stone-500 mb-1.5">연상 허용 범위</span>
-                                <div class="flex items-center gap-2.5">
-                                    <button type="button" onclick="adjustAgeOffset('older', -1)" disabled id="older-less" aria-label="연상 허용 범위 줄이기"
-                                        class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">−</button>
-                                    <span id="older-offset-label" class="text-xs font-extrabold text-charcoal w-14 text-center">—</span>
-                                    <button type="button" onclick="adjustAgeOffset('older', 1)" disabled id="older-more" aria-label="연상 허용 범위 늘리기"
-                                        class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">+</button>
-                                </div>
-                            </div>
-
-                            <!-- 연하 스테퍼 -->
-                            <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col items-center">
-                                <span class="text-[11px] font-bold text-stone-500 mb-1.5">연하 허용 범위</span>
-                                <div class="flex items-center gap-2.5">
-                                    <button type="button" onclick="adjustAgeOffset('younger', -1)" disabled id="younger-less" aria-label="연하 허용 범위 줄이기"
-                                        class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">−</button>
-                                    <span id="younger-offset-label" class="text-xs font-extrabold text-charcoal w-14 text-center">—</span>
-                                    <button type="button" onclick="adjustAgeOffset('younger', 1)" disabled id="younger-more" aria-label="연하 허용 범위 늘리기"
-                                        class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">+</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="calculated-age-range" aria-live="polite" class="mt-2.5 text-center text-xs font-bold text-forest-700 bg-forest-50/80 py-2 px-3 rounded-lg border border-forest-600/15">
-                            출생연도를 선택하면 매칭 희망 연도 범위가 표시됩니다.
-                        </div>
-                    </div>
-
-                    <!-- 거주 및 선호 지역 (서울 · 인천 · 경기) -->
-                    <div class="pt-3 border-t border-stone-100 space-y-4">
-                        <div>
-                            <label for="my-region" class="block text-sm font-bold text-charcoal mb-2">내 거주 지역 <span class="text-burgundy-600">*</span></label>
-                            <select id="my-region" required
-                                class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white">
-                                <option value="">거주 중인 지역을 선택해 주세요</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <label class="text-sm font-bold text-charcoal">만나고 싶은 선호 지역 <span class="text-burgundy-600">*</span></label>
-                                <button type="button" onclick="toggleAllRegions()" id="btn-region-all"
-                                    class="text-xs font-bold text-burgundy-700 bg-burgundy-50 px-2.5 py-1 rounded-lg border border-burgundy-200 hover:bg-burgundy-100 transition-colors shrink-0">
-                                    수도권 전체 상관없어요
-                                </button>
-                            </div>
-                            <p class="text-xs text-stone-500 mb-3">복수 선택이 가능하며, 생활권이 겹치는 지역을 넓게 고를수록 매칭 확률이 높아집니다.</p>
-                            <div id="preferred-region-groups" class="space-y-3">
-                                <!-- JS로 서울 / 인천 / 경기 그룹별 칩 렌더링 -->
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =========================================================
-                     SECTION 2: 핵심 매칭 기준 · 키워드 정밀매칭 (2개 카테고리 x 10개 = 20개)
-                ========================================================== -->
-                <section class="bg-white rounded-2xl p-5 border-2 border-burgundy-700/25 shadow-sm space-y-6 relative overflow-hidden">
-                    <div class="border-b border-burgundy-200/70 pb-3.5">
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-6 h-6 rounded-lg bg-burgundy-700 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
-                                <h2 class="font-extrabold text-base text-charcoal">키워드 정밀매칭</h2>
-                            </div>
-                            <span class="text-base select-none shrink-0" aria-hidden="true">🔔</span>
-                        </div>
-                        <p class="text-xs text-stone-500 leading-relaxed mt-1">
-                            평소 쉬는 날엔 뭘 하고, 좋아하는 사람과는 어떻게 연락하나요? 나와 상대에게 어울리는 키워드를 각각 골라 주세요.
-                        </p>
-                    </div>
-
-                    <!-- PART A: 나의 키워드 선택 (2~6개) -->
-                    <div class="space-y-3.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <label class="text-sm font-extrabold text-charcoal">
-                                A. 평소 내 모습 <span class="text-burgundy-600">*</span>
-                            </label>
-                            <span id="my-kw-counter" class="text-xs font-extrabold text-burgundy-700 bg-burgundy-50 px-2.5 py-1 rounded-full shrink-0">
-                                0 / 2~6개 선택
-                            </span>
-                        </div>
-
-                        <div id="my-keywords-container" class="space-y-4">
-                            <!-- JS로 2개 카테고리 x 10개 키워드 렌더링 -->
-                        </div>
-                    </div>
-
-                    <!-- PART B: 원하는 상대 키워드 선택 -->
-                    <div class="pt-5 border-t border-stone-200/80 space-y-3.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <label class="text-sm font-extrabold text-charcoal">
-                                B. 이런 상대가 좋아요 <span class="text-burgundy-600">*</span>
-                            </label>
-                            <span id="partner-kw-counter" class="text-xs font-bold text-stone-500 shrink-0">0개 선택</span>
-                        </div>
-
-                        <!-- 빠른 선택 유틸리티 버튼 -->
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="copyMyKeywordsToPartner()"
-                                class="px-3 py-1.5 rounded-lg bg-forest-50 border border-forest-600/20 text-forest-700 text-xs font-bold hover:bg-forest-100 transition-colors flex items-center gap-1">
-                                <i class="ph-bold ph-magic-wand"></i> 내 키워드와 같게 선택
-                            </button>
-                            <button type="button" onclick="toggleAnyPartnerKeywords()" id="btn-partner-kw-any"
-                                class="px-3 py-1.5 rounded-lg bg-stone-100 border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-200 transition-colors">
-                                키워드 상관없어요
-                            </button>
-                        </div>
-
-                        <div id="partner-keywords-container" class="space-y-4">
-                            <!-- JS로 상대 희망 20개 키워드 렌더링 -->
-                        </div>
-                    </div>
-                </section>
-
-                <!-- =========================================================
-                     SECTION 3: 가벼운 한 줄 소개
-                ========================================================== -->
-                <section class="bg-white rounded-2xl p-5 border-2 border-forest-600/20 shadow-2xs space-y-2.5 relative overflow-hidden">
-                    <div class="flex items-center justify-between gap-2 border-b border-forest-600/15 pb-3">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="w-6 h-6 rounded-lg bg-forest-700 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-                            <h2 class="font-bold text-base text-charcoal">나를 표현하는 가벼운 한 줄 소개</h2>
-                        </div>
-                        <span class="text-base select-none shrink-0" aria-hidden="true">🎄</span>
-                    </div>
-
-                    <div class="flex items-center justify-between pt-1">
-                        <label for="short-intro" class="text-xs text-stone-500">부담 없이 한 줄만 남겨주셔도 충분해요.</label>
-                        <span id="short-intro-len" class="text-xs font-mono text-stone-400 shrink-0">0/40</span>
-                    </div>
-
-                    <input type="text" id="short-intro" maxlength="40" oninput="validateShortIntro()"
-                        placeholder="예: 주말엔 한강 산책이나 분위기 좋은 카페 가는 걸 좋아해요. 비워두셔도 키워드로 정밀 매칭됩니다."
-                        class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-burgundy-600 focus:bg-white transition-colors">
-
-                    <!-- 연락처/SNS 금지 실시간 경고 -->
-                    <div id="short-intro-warning" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-bold flex items-center gap-1.5">
-                        <i class="ph-fill ph-warning-circle text-sm shrink-0"></i>
-                        <span>한 줄 소개에는 '@' 아이디나 전화번호 등 개인 연락처를 적을 수 없습니다.</span>
-                    </div>
-                </section>
-
-                <!-- 1단계 → 2단계 이동 버튼 -->
-                <div class="pt-1">
-                    <button type="button" onclick="goToStep2()"
-                        class="w-full py-4 rounded-2xl bg-forest-700 hover:bg-forest-600 active:scale-[0.99] text-white font-extrabold text-base shadow-lg border border-gold-500/30 transition-all flex items-center justify-center gap-2">
-                        <span>다음 단계로 이동하기</span>
-                        <i class="ph-bold ph-arrow-right"></i>
-                    </button>
-                </div>
-
-            </div><!-- /#form-step-1 -->
-
-            <!-- =========================================================
-                 STEP 2: 인스타 조회 등록 및 신청 계좌
-            ========================================================== -->
-            <div id="form-step-2" class="hidden space-y-6 fade-in">
-
-                <!-- 상단 단계 이동 바 -->
-                <div class="flex items-center justify-between gap-2">
-                    <button type="button" onclick="goToStep1()"
-                        class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-charcoal bg-white px-3 py-2 rounded-xl border border-stone-200 shadow-2xs transition-colors">
-                        <i class="ph-bold ph-arrow-left"></i>
-                        <span>이전 단계 수정하기</span>
-                    </button>
-                    <span class="text-xs font-extrabold text-burgundy-700 bg-burgundy-50 px-3 py-1.5 rounded-full border border-burgundy-200">
-                        2 / 3 · 연락처와 입금 정보
-                    </span>
-                </div>
-
-                <!-- 인스타 조회 등록 및 신청 계좌 -->
-                <section class="bg-white rounded-2xl p-5 border-2 border-burgundy-700/20 shadow-2xs space-y-5 relative overflow-hidden">
-                    <div class="flex items-center justify-between border-b border-burgundy-200/70 pb-3">
-                        <div class="flex items-center gap-2">
-                            <i class="ph-fill ph-gift text-burgundy-700 text-lg shrink-0"></i>
-                            <h2 class="font-extrabold text-base text-charcoal">인스타 조회 등록 및 신청 계좌</h2>
-                        </div>
-                        <span class="text-base select-none" aria-hidden="true">🔔</span>
-                    </div>
-
-                    <!-- 인스타그램 아이디 입력 -->
-                    <div>
-                        <div class="mb-1.5">
-                            <label for="insta-id" class="text-sm font-bold text-charcoal">본인 인스타그램 아이디 <span class="text-burgundy-600">*</span></label>
-                        </div>
-                        <div class="relative">
-                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-bold text-sm">@</span>
-                            <input type="text" id="insta-id" required placeholder="본인의 인스타그램 ID (예: popup_xmas)"
-                                class="w-full pl-8 pr-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white">
-                        </div>
-                        <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
-                            • 매칭 오픈일 전용 조회창에 <strong>본인 인스타그램 아이디를 입력하면</strong> 상대방의 매칭 프로필이 열립니다.<br/>
-                            • 상대방에게는 <strong>양쪽 모두 하트를 눌렀을 때만</strong> 인스타그램 아이디가 공개됩니다.
-                        </p>
-                    </div>
-
-                    <!-- 신청 입금 계좌 안내 -->
-                    <div class="pt-3 border-t border-stone-100 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <label class="text-sm font-bold text-charcoal">신청 입금 계좌</label>
-                            <span class="text-xs font-extrabold text-burgundy-700">참가비 1,500원</span>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-cream border border-gold-200 space-y-2.5 text-xs">
-                            <div class="flex items-center justify-between">
-                                <span class="text-stone-500">은행 / 예금주</span>
-                                <span id="bank-holder-display" class="font-bold text-charcoal">카카오뱅크 · 팝업소개팅</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-stone-500">계좌번호</span>
-                                <div class="flex items-center gap-2">
-                                    <span id="account-number" class="font-mono text-sm font-extrabold text-charcoal">3333-00-0000000</span>
-                                    <button type="button" id="btn-copy-account" onclick="copyAccountNumber()"
-                                        class="px-2.5 py-1 rounded-lg bg-charcoal hover:bg-stone-800 text-white font-bold text-[11px] flex items-center gap-1 transition-colors shrink-0">
-                                        <i class="ph-bold ph-copy"></i> 복사
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="depositor-name" class="block text-xs font-bold text-stone-600 mb-1.5">입금자명 <span class="text-burgundy-600">*</span></label>
-                            <input type="text" id="depositor-name" required placeholder="실제 입금하신 분의 성함을 입력해 주세요"
-                                class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white">
-                        </div>
-
-                        <!-- 입금 확인 필수 주의 문구 -->
-                        <div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200 flex items-start gap-2.5 text-xs text-burgundy-800 leading-relaxed">
-                            <i class="ph-fill ph-warning-circle text-burgundy-600 text-base shrink-0 mt-0.5"></i>
-                            <div>
-                                <p class="font-extrabold text-burgundy-900">입금 확인 필수 주의 안내</p>
-                                <p class="mt-0.5 text-burgundy-800">
-                                    신청 폼만 작성하시고 <strong>참가비 입금 확인이 되지 않을 경우 매칭 대상에서 제외</strong>될 수 있습니다. 반드시 위 계좌로 입금을 완료하신 뒤 아래 신청 완료 버튼을 눌러주세요.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 최종 결제 요약 및 크리스마스 선물 신청 버튼 -->
-                <section class="bg-gradient-to-br from-forest-700 via-charcoal to-burgundy-800 text-white rounded-2xl p-5 shadow-md border-2 border-gold-500/40 space-y-4">
-                    <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3.5">
-                        <div>
-                            <p class="text-xs text-gold-200 font-semibold">🎄 크리스마스 선물 매칭 참가비</p>
-                            <p class="text-xl font-extrabold mt-0.5">1,500원</p>
-                        </div>
-                        <span class="text-2xl select-none" aria-hidden="true">🎁</span>
-                    </div>
-
-                    <div class="space-y-2.5 text-xs text-stone-300">
-                        <label class="flex items-start gap-2.5 cursor-pointer">
-                            <input type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-burgundy-600 shrink-0">
-                            <span>[필수] 불발 시 자동 2차 리매칭 규칙 및 매칭 목적 개인정보 수집·이용에 동의합니다.</span>
-                        </label>
-                    </div>
-
-                    <p id="send-error" role="alert" style="color:#ffe6aa;font-size:14px"></p>
-                    <button type="submit"
-                        class="w-full py-4 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 active:scale-[0.99] text-white font-extrabold text-base shadow-lg border border-gold-500/40 transition-all flex items-center justify-center gap-2">
-                        <i class="ph-fill ph-check-circle text-gold-200 text-lg"></i>
-                        <span>입금 완료 · 신청 내용 확인하기</span>
-                    </button>
-                </section>
-
-                <button type="button" class="back" id="prev-info" onclick="goToStep1()">← 이전 화면</button>
-
-            </div><!-- /#form-step-2 -->
-        </form>
-
-        <!-- =========================================================
-             STEP 3: 최종 확인 화면 (3 / 3 · 최종 확인)
-        ========================================================== -->
-        <section id="review" hidden aria-labelledby="review-title">
-            <p id="review-stage">3 / 3 · 최종 확인</p>
-            <h2 id="review-title" tabindex="-1">이대로 신청하시겠어요?</h2>
-            <p id="review-caption">인스타그램 아이디와 선택한 조건을 확인해 주세요. 아래 신청 완료 버튼을 눌러야 접수돼요.</p>
-
-            <div id="review-profile">
-                <strong id="review-insta"></strong>
-                <span id="review-basic"></span>
-            </div>
-
-            <div class="review-card">
-                <button type="button" class="edit-link" onclick="goToStep1()">수정</button>
-                <h3>내 소개</h3>
-                <dl id="review-me"></dl>
-            </div>
-
-            <div class="review-card">
-                <button type="button" class="edit-link" onclick="goToStep1()">수정</button>
-                <h3>만나고 싶은 상대</h3>
-                <dl id="review-partner"></dl>
-            </div>
-
-            <div class="review-card">
-                <button type="button" class="edit-link" onclick="showPage(2)">수정</button>
-                <h3>연락처와 입금 정보</h3>
-                <dl id="review-pay"></dl>
-            </div>
-
-            <p id="review-error" role="alert"></p>
-
-            <div id="review-actions">
-                <button type="button" class="back" id="prev-review" onclick="showPage(2)">← 이전 화면</button>
-                <button type="button" class="review-action" id="finish" onclick="finishApplication()">신청 완료</button>
-            </div>
-        </section>
-    </main>
-
-    <!-- 하단 푸터 (일반 URL에서는 관리자 항목 숨김, URL 뒤에 YongDoLAB 포함 시 관리자 하이퍼링크 활성화) -->
-    <footer class="px-5 pt-8 mt-6 border-t border-stone-200/70 text-center text-[11px] text-stone-400 space-y-1.5">
-        <p class="font-bold text-stone-500">팝업소개팅 · 🎁 올겨울 당신을 위한 크리스마스 이벤트</p>
-        <p class="flex items-center justify-center gap-2">
-            <span>매칭 완료일 저녁 6시 전용 조회창 오픈</span>
-            <span id="admin-footer-slot" hidden></span>
-        </p>
-    </footer>
-</div>
-
+<!-- 최상단 크리스마스 선물 리본 라인 -->
+<div class="gift-ribbon-top h-2 w-full"></div>
+<!-- 상단 고정 헤더 -->
+<header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-forest-600/20 px-5 py-3.5 flex items-center justify-between gap-2">
+<button id="brand-home" type="button" onclick="home()" aria-label="팝업소개팅 첫 화면" class="flex items-center gap-2 min-w-0">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-burgundy-700 text-gold-100 font-bold text-base shadow-xs shrink-0 border border-forest-600/40">
+<i class="ph-fill ph-gift"></i>
+</span>
+<span class="font-extrabold text-xl tracking-tight text-charcoal truncate">팝업소개팅</span>
+</button>
+<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-forest-700 text-white shadow-2xs shrink-0">
+<span id="theme-tag" style="max-width:43vw;white-space:normal;overflow-wrap:anywhere">🎄 크리스마스 이벤트</span>
+</span>
+</header>
 <!-- =========================================================
-     VIEW A: 관리자 로그인 화면
+단일 소개팅 신청 뷰
 ========================================================== -->
-<div id="admin-login-view" hidden class="admin-shell flex items-center justify-center px-4 py-10">
-    <div class="w-full max-w-[440px] bg-[#FAF9F6] rounded-[28px] shadow-xl border border-stone-200/90 overflow-hidden fade-in">
-        <!-- 상단 다크 그린 포인트 라인 -->
-        <div class="h-3.5 bg-[#224235] w-full"></div>
-
-        <div class="p-7 sm:p-9 space-y-6">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2 text-burgundy-700 font-extrabold text-base">
-                    <i class="ph-bold ph-lock-simple text-xl"></i>
-                    <span>팝업소개팅</span>
-                </div>
-                <button type="button" onclick="exitAdminToForm()"
-                    class="text-xs font-bold text-stone-500 hover:text-charcoal px-2.5 py-1 rounded-lg hover:bg-stone-200/60 transition-colors">
-                    신청서로 돌아가기
-                </button>
-            </div>
-
-            <div class="space-y-1.5">
-                <h1 class="text-[28px] font-extrabold text-[#1E352B] tracking-tight">관리자 로그인</h1>
-                <p class="text-sm text-stone-500">신청자 명단을 보려면 보안 키를 입력하세요.</p>
-            </div>
-
-            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                <div>
-                    <label for="admin-secret-input" class="block text-sm font-bold text-[#1E352B] mb-2">보안 키</label>
-                    <input type="password" id="admin-secret-input" required autocomplete="current-password"
-                        placeholder="보안 키 입력 (초기값: popup2026)"
-                        class="w-full px-4 py-3.5 rounded-2xl bg-white border border-stone-300 text-sm font-semibold text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-[#224235] transition-colors">
-                </div>
-
-                <p id="admin-login-error" role="alert" class="hidden text-xs font-bold text-burgundy-700 bg-burgundy-50 border border-burgundy-200 px-3.5 py-2.5 rounded-xl"></p>
-
-                <button type="submit" id="btn-admin-login"
-                    class="w-full py-4 rounded-2xl bg-[#224235] hover:bg-[#193329] active:scale-[0.99] text-white font-extrabold text-base shadow-md transition-all">
-                    명단 열기
-                </button>
-            </form>
-        </div>
-    </div>
+<main class="fade-in">
+<!-- 1. 크리스마스 선물 히어로 & 진행 안내 -->
+<section id="welcome" class="relative overflow-hidden px-5 pt-6 pb-7 xmas-hero-pattern border-b border-forest-600/20">
+<!-- 은은한 눈송이 & 크리스마스 데코레이션 -->
+<span class="snowflake text-xs text-burgundy-600/60" style="left: 10%; animation-duration: 7s; animation-delay: 0s;">❄</span>
+<span class="snowflake text-[11px] text-forest-700/60" style="left: 28%; animation-duration: 9s; animation-delay: 2s;">🎄</span>
+<span class="snowflake text-xs text-gold-600/70" style="left: 52%; animation-duration: 6.5s; animation-delay: 1s;">❄</span>
+<span class="snowflake text-[11px] text-burgundy-600/60" style="left: 74%; animation-duration: 8.5s; animation-delay: 3s;">🔔</span>
+<span class="snowflake text-xs text-forest-700/60" style="left: 89%; animation-duration: 7.5s; animation-delay: 0.5s;">❄</span>
+<!-- 상단 배지 그룹: 마감 타이머 + 수도권 한정 배지 -->
+<div class="relative z-10 flex flex-wrap items-center gap-2 mb-4">
+<div class="inline-flex items-center gap-2 bg-forest-700 text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-xs">
+<span class="w-2 h-2 rounded-full bg-burgundy-200 animate-ping shrink-0"></span>
+<span>신청 접수 중</span>
+<span id="hero-countdown" hidden style="border-left:1px solid #ffffff55;padding-left:9px;color:#ffe59f;font-size:14px;font-weight:850;font-variant-numeric:tabular-nums" role="timer"></span>
 </div>
-
+<span class="inline-flex items-center gap-1 bg-white border border-burgundy-600/30 text-burgundy-700 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-2xs">
+📍 서울 · 경기 · 인천 수도권 한정
+</span>
+<time id="deadline-note" hidden datetime="2026-12-21T18:00:00+09:00" style="width:100%;font-weight:750;font-size:14px;color:#803347">12월 21일(월) 오후 6시 마감 · 한국 시간</time>
+</div>
+<div class="relative z-10">
+<p class="text-xs font-extrabold text-forest-700 tracking-wide mb-1.5 flex items-center gap-1.5">
+<span>🎄 올겨울, 여러분에게 건네는 연말의 선물</span>
+</p>
+<h1 class="text-[25px] sm:text-[27px] leading-[1.35] font-extrabold text-charcoal tracking-tight mb-3.5">
+올 크리스마스,<br/>
+<span class="text-burgundy-700">선물처럼 찾아오는 팝업소개팅</span>
+</h1>
+<!-- 진심을 담은 크리스마스 선물 초대 카드 -->
+<div class="bg-white/95 backdrop-blur-xs rounded-2xl p-4 border-2 border-forest-600/20 shadow-2xs mb-5 relative">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-burgundy-700 text-gold-100 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+<i class="ph-fill ph-envelope-open text-lg"></i>
+</div>
+<div class="space-y-1.5 text-xs text-stone-600 leading-relaxed min-w-0">
+<p class="font-extrabold text-charcoal text-[13px]">한 해 동안 수고한 여러분께 따뜻한 인연을 선물합니다</p>
+<p>
+가벼운 스침이 아닌, 일상과 대화의 결이 닮은 사람과의 진심 어린 만남이 올겨울 가장 기분 좋은 선물이 되길 바라는 마음을 담았습니다. 정해진 기한까지만 신청을 받아 <strong>20개 세부 키워드</strong>로 정성껏 연결해 드릴게요.
+</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 3단계 진행 안내 + 성비 밸런스 자동 매칭 안내 카드 -->
+<div class="relative z-10 bg-white rounded-2xl p-4 sm:p-5 border-2 border-burgundy-700/20 shadow-xs space-y-4 w-full">
+<div class="flex items-center text-xs font-extrabold text-stone-500 pb-2.5 border-b border-forest-600/15">
+<span class="flex items-center gap-1.5 text-forest-700">
+<span>🎄</span> 진행 안내
+</span>
+</div>
+<div class="flex items-start gap-3 min-w-0">
+<span class="w-6 h-6 rounded-full bg-burgundy-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-charcoal leading-snug">기한 한정 수요 모집</p>
+<p class="text-xs text-stone-600 mt-1 leading-relaxed">정해진 마감 기한까지만 신청을 받으며, 마감 즉시 폼이 종료됩니다.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 min-w-0">
+<span class="w-6 h-6 rounded-full bg-forest-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-charcoal leading-snug">매칭 오픈 및 상대 조회</p>
+<p class="text-xs text-stone-600 mt-1 leading-relaxed">매칭 완료일 저녁 6시에 오픈되는 조회창에서 신청한 인스타그램 아이디를 입력하면 상대방의 매칭 정보를 확인할 수 있습니다.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 min-w-0">
+<span class="w-6 h-6 rounded-full bg-burgundy-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-charcoal leading-snug">상호 하트 공개 및 자동 리매칭</p>
+<p class="text-xs text-stone-600 mt-1 leading-relaxed">양쪽 모두 하트를 누르면 인스타그램 아이디가 열립니다. 한쪽이라도 미선택해 불발되면 남은 분들끼리 즉시 2차 리매칭을 이어드립니다.</p>
+</div>
+</div>
+<!-- 진행안내 3번 하단: 성비 밸런스 유연 매칭 운영 원칙 -->
+<div class="pt-3.5 mt-1 border-t border-dashed border-forest-600/25">
+<div class="p-3.5 rounded-xl bg-gradient-to-r from-forest-50 to-burgundy-50 border border-forest-600/20 space-y-1.5">
+<p class="text-xs font-extrabold text-burgundy-800 flex items-center gap-1.5">
+<span>🔔</span>
+<span>성비 밸런스 유연 매칭 운영 안내</span>
+</p>
+<p class="text-xs text-stone-700 leading-relaxed">
+한 분이라도 더 좋은 인연을 만나실 수 있도록, 특정 성별 신청자가 많아 1:1 매칭이 바로 성사되지 않을 경우 운영진이 키워드와 조건을 정밀 분석하여 복수 추천 후보군 매칭까지 유연하게 조율해 드립니다.
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 신청 폼 시작 -->
+<form id="popup-application-form" onsubmit="handleFormSubmit(event)" class="px-5 pt-5 space-y-6 scroll-mt-16">
 <!-- =========================================================
-     VIEW B: 관리자 대시보드 (테마별 신청 관리)
+STEP 1: 1~3번 질문 (기본정보 · 키워드 정밀매칭 · 한 줄 소개)
 ========================================================== -->
-<div id="admin-dashboard-view" hidden class="min-h-screen bg-[#F7F6F2] text-charcoal pb-16">
-    <!-- 상단 다크 그린 네비게이션 바 -->
-    <header class="bg-[#214033] text-white px-4 sm:px-8 py-3.5 shadow-xs">
-        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gold-500/20 text-gold-200 shrink-0">
-                    <i class="ph-fill ph-gift text-lg"></i>
-                </span>
-                <span class="font-extrabold text-lg tracking-tight shrink-0">팝업소개팅</span>
-                <span class="text-white/30">|</span>
-                <span class="text-xs sm:text-sm font-semibold text-emerald-100/80 truncate">테마별 신청 관리</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="exitAdminToForm()"
-                    class="inline-flex px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors">
-                    신청서 보기
-                </button>
-                <button type="button" onclick="logoutAdmin()"
-                    class="px-4 py-2 rounded-xl bg-white hover:bg-stone-100 text-[#214033] text-xs font-extrabold shadow-2xs transition-colors">
-                    로그아웃
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 space-y-6">
-        <!-- 이벤트 테마 선택 및 링크 복사 배너 -->
-        <section class="bg-[#214033] text-white rounded-2xl p-5 sm:px-7 sm:py-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="space-y-2">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="text-xs font-bold text-gold-200">이벤트 테마</span>
-                    <select id="admin-theme-select" onchange="onAdminThemeChange()"
-                        class="px-3.5 py-2 rounded-xl bg-white text-charcoal text-sm font-extrabold focus:outline-none cursor-pointer">
-                    </select>
-                    <span id="admin-theme-status-badge" class="text-xs font-extrabold text-gold-200">접수 중</span>
-                </div>
-                <p class="text-xs text-emerald-100/75">이 테마의 신청 링크로 접수된 명단입니다.</p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                <button type="button" onclick="openThemeManagerModal()"
-                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold transition-colors">
-                    테마 기록 · 관리
-                </button>
-                <button type="button" onclick="copyApplicantThemeLink()"
-                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold transition-colors">
-                    신청 링크 복사
-                </button>
-            </div>
-        </section>
-
-        <!-- 신청자 명단 타이틀 및 액션 버튼 -->
-        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <div>
-                <h2 class="text-2xl font-extrabold text-[#1E352B] tracking-tight">신청자 명단</h2>
-                <p class="text-xs text-stone-500 mt-1 flex items-center gap-1.5">
-                    <span id="admin-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                    <span id="admin-sync-status">연동 중 · 동기화 대기 중</span>
-                </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btn-toggle-sample" onclick="toggleAdminSampleData()"
-                    class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-bold text-stone-700 shadow-2xs transition-colors">
-                    예시 보기
-                </button>
-                <button type="button" onclick="refreshAdminSync()" title="새로고침"
-                    class="w-9 h-9 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 flex items-center justify-center shadow-2xs transition-colors">
-                    <i class="ph-bold ph-arrows-clockwise text-base"></i>
-                </button>
-                <button type="button" onclick="exportApplicantsCSV()"
-                    class="px-4 py-2.5 rounded-xl bg-[#245842] hover:bg-[#1B4332] text-white text-xs font-extrabold shadow-2xs flex items-center gap-1.5 transition-colors">
-                    <i class="ph-bold ph-download-simple text-sm"></i>
-                    <span>엑셀 다운로드</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- 성별 / 전체 신청 요약 바 -->
-        <section class="bg-white rounded-2xl border border-stone-200/90 shadow-2xs grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80 overflow-hidden">
-            <div class="p-4 sm:px-6 bg-forest-50/70 border-b-[3px] border-b-[#245842] flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-[#245842]"></span>
-                    <span class="text-xs font-bold text-stone-600">전체 신청</span>
-                    <strong id="stat-total-count" class="text-2xl font-extrabold text-charcoal ml-1">0</strong>
-                    <span class="text-xs font-bold text-stone-500">명</span>
-                </div>
-            </div>
-
-            <div class="p-4 sm:px-6 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                    <span class="text-xs font-bold text-stone-600">남성</span>
-                    <strong id="stat-male-count" class="text-2xl font-extrabold text-charcoal ml-1">0</strong>
-                    <span class="text-xs font-bold text-stone-500">명</span>
-                </div>
-                <span id="stat-male-pct" class="text-xs font-bold text-stone-400">0.0%</span>
-            </div>
-
-            <div class="p-4 sm:px-6 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-burgundy-600"></span>
-                    <span class="text-xs font-bold text-stone-600">여성</span>
-                    <strong id="stat-female-count" class="text-2xl font-extrabold text-charcoal ml-1">0</strong>
-                    <span class="text-xs font-bold text-stone-500">명</span>
-                </div>
-                <span id="stat-female-pct" class="text-xs font-bold text-stone-400">0.0%</span>
-            </div>
-        </section>
-
-        <!-- 조회한 N명의 주요 특성 아코디언 -->
-        <section class="bg-white rounded-2xl border border-stone-200/90 shadow-2xs overflow-hidden">
-            <button type="button" onclick="toggleInsightsAccordion()"
-                class="w-full px-5 py-3.5 text-left flex items-center justify-between text-xs font-extrabold text-[#1E352B] hover:bg-stone-50/70 transition-colors">
-                <span id="insights-summary-title">▶ 조회한 0명의 주요 특성</span>
-                <span class="text-[11px] font-semibold text-stone-400">클릭하여 요약 보기</span>
-            </button>
-            <div id="insights-summary-body" hidden class="px-5 pb-4 pt-1 border-t border-stone-100 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/60">
-                    <p class="font-bold text-stone-400 mb-1">주요 거주 권역</p>
-                    <p id="insight-top-regions" class="font-extrabold text-charcoal">데이터 없음</p>
-                </div>
-                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/60">
-                    <p class="font-bold text-stone-400 mb-1">인기 본인 키워드 TOP 3</p>
-                    <p id="insight-top-keywords" class="font-extrabold text-forest-700">데이터 없음</p>
-                </div>
-                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/60">
-                    <p class="font-bold text-stone-400 mb-1">출생연도 분포</p>
-                    <p id="insight-age-dist" class="font-extrabold text-charcoal">데이터 없음</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 필터 + 검색 + 테이블 통합 카드 -->
-        <section class="bg-white rounded-2xl border border-stone-200/90 shadow-2xs overflow-hidden">
-            <!-- 상단 입금 상태 탭 & 일괄 확인 버튼 -->
-            <div class="p-4 sm:px-6 border-b border-stone-100 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="tab-deposit-all" onclick="setAdminDepositFilter('all')"
-                        class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-[#245842] bg-forest-50 text-[#245842] transition-colors">
-                        전체 0명
-                    </button>
-                    <button type="button" id="tab-deposit-unpaid" onclick="setAdminDepositFilter('unpaid')"
-                        class="px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition-colors">
-                        미입금 0명
-                    </button>
-                    <button type="button" id="tab-deposit-paid" onclick="setAdminDepositFilter('paid')"
-                        class="px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition-colors">
-                        입금 완료 0명
-                    </button>
-                </div>
-
-                <button type="button" onclick="openBatchVerifyModal()"
-                    class="px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition-colors">
-                    접수 ID로 일괄 확인
-                </button>
-            </div>
-
-            <!-- 검색어 & 드롭다운 필터 바 -->
-            <div class="p-4 sm:px-6 border-b border-stone-200/80 flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5">
-                <div class="relative flex-1 min-w-0">
-                    <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-                    <input type="text" id="admin-search-input" oninput="renderAdminDashboard()"
-                        placeholder="인스타 ID, 입금자명, 지역, 키워드 검색"
-                        class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-[#245842]">
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="admin-filter-region" onchange="renderAdminDashboard()"
-                        class="px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-stone-700 focus:outline-none">
-                        <option value="">전체 거주 지역</option>
-                    </select>
-
-                    <select id="admin-filter-keyword" onchange="renderAdminDashboard()"
-                        class="px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-stone-700 focus:outline-none">
-                        <option value="">본인 키워드 전체</option>
-                    </select>
-
-                    <select id="admin-sort-select" onchange="renderAdminDashboard()"
-                        class="px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-xs font-bold text-stone-700 focus:outline-none">
-                        <option value="newest">최신 접수순</option>
-                        <option value="oldest">오래된 접수순</option>
-                        <option value="year">출생연도순</option>
-                        <option value="depositor">입금자명순</option>
-                    </select>
-
-                    <button type="button" onclick="resetAdminFilters()"
-                        class="px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-bold text-stone-600 transition-colors">
-                        초기화
-                    </button>
-                </div>
-            </div>
-
-            <!-- 신청자 명단 테이블 -->
-            <div class="admin-table-wrap overflow-x-auto">
-                <table class="w-full text-left border-collapse min-w-[980px]">
-                    <thead>
-                        <tr class="border-b border-stone-200/80 bg-[#FAF9F6] text-[11px] font-extrabold text-stone-500">
-                            <th class="py-3.5 px-4">인스타 ID · 입금 상태</th>
-                            <th class="py-3.5 px-4">출생연도 · 거주지</th>
-                            <th class="py-3.5 px-4">본인 키워드</th>
-                            <th class="py-3.5 px-4">희망 나이</th>
-                            <th class="py-3.5 px-4">희망 지역</th>
-                            <th class="py-3.5 px-4">상대 키워드</th>
-                            <th class="py-3.5 px-4">입금자 · 신청 시각</th>
-                            <th class="py-3.5 px-4">한 줄 소개 · 동의</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-applicants-tbody" class="divide-y divide-stone-100 text-xs">
-                        <tr>
-                            <td colspan="8" class="py-12 text-center text-stone-400 font-semibold">
-                                신청 내역을 불러오는 중입니다…
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+<div id="form-step-1" class="space-y-6 fade-in">
+<!-- 크리스마스 가랜드 장식 바 -->
+<div class="flex items-center justify-center gap-3 py-2 px-4 rounded-full xmas-card-garland border border-forest-600/15 text-sm select-none">
+<span>🎄</span>
+<span class="text-xs font-extrabold text-forest-700 tracking-wide">MERRY CHRISTMAS MATCHING</span>
+<span>🔔</span>
 </div>
-
 <!-- =========================================================
-     MODAL 1: 테마 기록 · 관리 및 보안 키 설정 모달
+SECTION 1: 기본 정보
 ========================================================== -->
-<div id="admin-theme-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-5 max-h-[90vh] overflow-y-auto">
-        <div class="flex items-center justify-between border-b border-stone-100 pb-3.5">
-            <h3 class="font-extrabold text-lg text-[#1E352B]">테마 기록 · 관리</h3>
-            <button type="button" onclick="closeThemeManagerModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500">
-                <i class="ph-bold ph-x text-base"></i>
-            </button>
-        </div>
-
-        <!-- 현재 선택 테마 상태 및 계좌 설정 -->
-        <div class="space-y-3 p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
-            <p class="text-xs font-extrabold text-forest-700">현재 선택된 테마 설정 수정</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div>
-                    <label class="block font-bold text-stone-600 mb-1">테마 이름</label>
-                    <input type="text" id="edit-theme-name" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 font-semibold">
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-600 mb-1">접수 상태</label>
-                    <select id="edit-theme-status" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 font-bold">
-                        <option value="open">접수 중 (open)</option>
-                        <option value="closed">접수 마감 (closed)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-600 mb-1">은행 / 예금주</label>
-                    <input type="text" id="edit-theme-bank" placeholder="예: 카카오뱅크 · 팝업소개팅" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 font-semibold">
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-600 mb-1">입금 계좌번호</label>
-                    <input type="text" id="edit-theme-account" placeholder="예: 3333-00-0000000" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 font-mono font-semibold">
-                </div>
-            </div>
-            <button type="button" onclick="saveCurrentThemeSettings()"
-                class="w-full py-2.5 rounded-xl bg-[#245842] hover:bg-[#1B4332] text-white text-xs font-extrabold transition-colors">
-                현재 테마 설정 저장하기
-            </button>
-        </div>
-
-        <!-- 새 이벤트 테마 추가 -->
-        <div class="space-y-3 p-4 rounded-2xl bg-cream border border-gold-200">
-            <p class="text-xs font-extrabold text-burgundy-800">새 이벤트 테마 추가</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                <div>
-                    <label class="block font-bold text-stone-600 mb-1">테마 영문 코드 (URL용)</label>
-                    <input type="text" id="new-theme-id" placeholder="예: newyear2027" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 font-mono">
-                </div>
-                <div>
-                    <label class="block font-bold text-stone-600 mb-1">새 테마 표시 이름</label>
-                    <input type="text" id="new-theme-name" placeholder="예: 2027 신년 팝업소개팅" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 font-semibold">
-                </div>
-            </div>
-            <button type="button" onclick="createNewTheme()"
-                class="w-full py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-xs font-extrabold transition-colors">
-                새 테마 생성하기
-            </button>
-        </div>
-
-        <!-- 관리자 보안 키 변경 -->
-        <div class="space-y-2.5 pt-2 border-t border-stone-100 text-xs">
-            <label class="block font-extrabold text-stone-700">관리자 보안 키 변경</label>
-            <div class="flex gap-2">
-                <input type="text" id="new-admin-secret" placeholder="새 보안 키 입력 (4자 이상)"
-                    class="flex-1 px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 font-semibold">
-                <button type="button" onclick="updateAdminSecurityKey()"
-                    class="px-4 py-2 rounded-xl bg-charcoal text-white font-bold shrink-0">
-                    키 변경
-                </button>
-            </div>
-        </div>
-    </div>
+<section class="bg-white rounded-2xl p-5 border-2 border-forest-600/20 shadow-2xs space-y-5 relative overflow-hidden">
+<div class="flex items-center justify-between border-b border-forest-600/15 pb-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-forest-700 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+<h2 class="font-bold text-base text-charcoal">기본 정보</h2>
 </div>
-
+<span class="text-base select-none" aria-hidden="true">🎄</span>
+</div>
+<!-- 성별 선택 -->
+<div>
+<label class="block text-sm font-bold text-charcoal mb-2">성별 <span class="text-burgundy-600">*</span></label>
+<div class="grid grid-cols-2 gap-2.5">
+<button type="button" id="btn-gender-male" onclick="selectGender('male')"
+class="py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-stone-600 transition-all flex items-center justify-center gap-1.5">
+<i class="ph-bold ph-gender-male text-base"></i> 남성
+</button>
+<button type="button" id="btn-gender-female" onclick="selectGender('female')"
+class="py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-stone-600 transition-all flex items-center justify-center gap-1.5">
+<i class="ph-bold ph-gender-female text-base"></i> 여성
+</button>
+</div>
+</div>
+<!-- 출생연도 (1990년생 ~ 2007년생) -->
+<div>
+<label for="birth-year" class="block text-sm font-bold text-charcoal mb-2">출생연도 <span class="text-burgundy-600">*</span></label>
+<select id="birth-year" required onchange="updatePreferredAgeDisplay()"
+class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white transition-colors">
+<option value="">출생연도를 선택해 주세요 (1990~2007년생)</option>
+</select>
+<p class="mt-2 text-xs text-stone-500 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200/60 leading-relaxed">
+※ 90년생 이전 출생분들은 다음 팝업을 기대해주세요.
+</p>
+</div>
+<!-- 만나고 싶은 선호 나이 범위 -->
+<div class="pt-2 border-t border-stone-100">
+<div class="flex items-center justify-between gap-2 mb-2.5">
+<label class="text-sm font-bold text-charcoal">만나고 싶은 나이 범위</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer select-none shrink-0">
+<input type="checkbox" id="age-any-toggle" onchange="toggleAgeAny()"
+class="w-4 h-4 rounded accent-burgundy-700">
+<span class="text-xs font-bold text-stone-600">상관없어요</span>
+</label>
+</div>
+<div id="age-stepper-wrapper" class="grid grid-cols-2 gap-2.5">
+<!-- 연상 스테퍼 -->
+<div class="p-3 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col items-center">
+<span class="text-[11px] font-bold text-stone-500 mb-1.5">연상 허용 범위</span>
+<div class="flex items-center gap-2.5">
+<button type="button" onclick="adjustAgeOffset('older', -1)" disabled id="older-less" aria-label="연상 허용 범위 줄이기"
+class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">−</button>
+<span id="older-offset-label" class="text-xs font-extrabold text-charcoal w-14 text-center">—</span>
+<button type="button" onclick="adjustAgeOffset('older', 1)" disabled id="older-more" aria-label="연상 허용 범위 늘리기"
+class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">+</button>
+</div>
+</div>
+<!-- 연하 스테퍼 -->
+<div class="p-3 rounded-xl bg-stone-50 border border-stone-200/80 flex flex-col items-center">
+<span class="text-[11px] font-bold text-stone-500 mb-1.5">연하 허용 범위</span>
+<div class="flex items-center gap-2.5">
+<button type="button" onclick="adjustAgeOffset('younger', -1)" disabled id="younger-less" aria-label="연하 허용 범위 줄이기"
+class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">−</button>
+<span id="younger-offset-label" class="text-xs font-extrabold text-charcoal w-14 text-center">—</span>
+<button type="button" onclick="adjustAgeOffset('younger', 1)" disabled id="younger-more" aria-label="연하 허용 범위 늘리기"
+class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-charcoal font-bold flex items-center justify-center hover:bg-stone-100">+</button>
+</div>
+</div>
+</div>
+<div id="calculated-age-range" aria-live="polite" class="mt-2.5 text-center text-xs font-bold text-forest-700 bg-forest-50/80 py-2 px-3 rounded-lg border border-forest-600/15">
+출생연도를 선택하면 매칭 희망 연도 범위가 표시됩니다.
+</div>
+</div>
+<!-- 거주 및 선호 지역 (서울 · 인천 · 경기) -->
+<div class="pt-3 border-t border-stone-100 space-y-4">
+<div>
+<label for="my-region" class="block text-sm font-bold text-charcoal mb-2">내 거주 지역 <span class="text-burgundy-600">*</span></label>
+<select id="my-region" required
+class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white">
+<option value="">거주 중인 지역을 선택해 주세요</option>
+</select>
+</div>
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<label class="text-sm font-bold text-charcoal">만나고 싶은 선호 지역 <span class="text-burgundy-600">*</span></label>
+<button type="button" onclick="toggleAllRegions()" id="btn-region-all"
+class="text-xs font-bold text-burgundy-700 bg-burgundy-50 px-2.5 py-1 rounded-lg border border-burgundy-200 hover:bg-burgundy-100 transition-colors shrink-0">
+수도권 전체 상관없어요
+</button>
+</div>
+<p class="text-xs text-stone-500 mb-3">복수 선택이 가능하며, 생활권이 겹치는 지역을 넓게 고를수록 매칭 확률이 높아집니다.</p>
+<div id="preferred-region-groups" class="space-y-3">
+<!-- JS로 서울 / 인천 / 경기 그룹별 칩 렌더링 -->
+</div>
+</div>
+</div>
+</section>
 <!-- =========================================================
-     MODAL 2: 접수 ID / 입금자명 일괄 확인 모달
+SECTION 2: 핵심 매칭 기준 · 키워드 정밀매칭 (2개 카테고리 x 10개 = 20개)
 ========================================================== -->
-<div id="admin-batch-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4">
-        <div class="flex items-center justify-between border-b border-stone-100 pb-3">
-            <h3 class="font-extrabold text-base text-[#1E352B]">접수 ID · 입금자 일괄 입금 확인</h3>
-            <button type="button" onclick="closeBatchVerifyModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500">
-                <i class="ph-bold ph-x text-base"></i>
-            </button>
-        </div>
-        <p class="text-xs text-stone-500 leading-relaxed">
-            입금이 확인된 분들의 <strong>인스타그램 아이디</strong> 또는 <strong>입금자명</strong>을 줄바꿈이나 쉼표(,)로 구분해 붙여넣으면 한 번에 <strong>입금 완료</strong> 처리됩니다.
-        </p>
-        <textarea id="batch-verify-textarea" rows="5" placeholder="예:&#10;popup_xmas&#10;김민준, 이서연"
-            class="w-full p-3.5 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-semibold focus:outline-none focus:border-[#245842]"></textarea>
-        <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeBatchVerifyModal()" class="px-4 py-2.5 rounded-xl border border-stone-200 text-xs font-bold text-stone-600">
-                취소
-            </button>
-            <button type="button" onclick="applyBatchVerify()" class="px-4 py-2.5 rounded-xl bg-[#245842] text-white text-xs font-extrabold">
-                일괄 입금 완료 처리
-            </button>
-        </div>
-    </div>
+<section class="bg-white rounded-2xl p-5 border-2 border-burgundy-700/25 shadow-sm space-y-6 relative overflow-hidden">
+<div class="border-b border-burgundy-200/70 pb-3.5">
+<div class="flex items-center justify-between gap-2 mb-1">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-6 h-6 rounded-lg bg-burgundy-700 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+<h2 class="font-extrabold text-base text-charcoal">키워드 정밀매칭</h2>
 </div>
-
+<span class="text-base select-none shrink-0" aria-hidden="true">🔔</span>
+</div>
+<p class="text-xs text-stone-500 leading-relaxed mt-1">
+평소 쉬는 날엔 뭘 하고, 좋아하는 사람과는 어떻게 연락하나요? 나와 상대에게 어울리는 키워드를 각각 골라 주세요.
+</p>
+</div>
+<!-- PART A: 나의 키워드 선택 (2~6개) -->
+<div class="space-y-3.5">
+<div class="flex items-center justify-between gap-2">
+<label class="text-sm font-extrabold text-charcoal">
+A. 평소 내 모습 <span class="text-burgundy-600">*</span>
+</label>
+<span id="my-kw-counter" class="text-xs font-extrabold text-burgundy-700 bg-burgundy-50 px-2.5 py-1 rounded-full shrink-0">
+0 / 2~6개 선택
+</span>
+</div>
+<div id="my-keywords-container" class="space-y-4">
+<!-- JS로 2개 카테고리 x 10개 키워드 렌더링 -->
+</div>
+</div>
+<!-- PART B: 원하는 상대 키워드 선택 -->
+<div class="pt-5 border-t border-stone-200/80 space-y-3.5">
+<div class="flex items-center justify-between gap-2">
+<label class="text-sm font-extrabold text-charcoal">
+B. 이런 상대가 좋아요 <span class="text-burgundy-600">*</span>
+</label>
+<span id="partner-kw-counter" class="text-xs font-bold text-stone-500 shrink-0">0개 선택</span>
+</div>
+<!-- 빠른 선택 유틸리티 버튼 -->
+<div class="flex flex-wrap gap-2">
+<button type="button" onclick="copyMyKeywordsToPartner()"
+class="px-3 py-1.5 rounded-lg bg-forest-50 border border-forest-600/20 text-forest-700 text-xs font-bold hover:bg-forest-100 transition-colors flex items-center gap-1">
+<i class="ph-bold ph-magic-wand"></i> 내 키워드와 같게 선택
+</button>
+<button type="button" onclick="toggleAnyPartnerKeywords()" id="btn-partner-kw-any"
+class="px-3 py-1.5 rounded-lg bg-stone-100 border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-200 transition-colors">
+키워드 상관없어요
+</button>
+</div>
+<div id="partner-keywords-container" class="space-y-4">
+<!-- JS로 상대 희망 20개 키워드 렌더링 -->
+</div>
+</div>
+</section>
+<!-- =========================================================
+SECTION 3: 가벼운 한 줄 소개
+========================================================== -->
+<section class="bg-white rounded-2xl p-5 border-2 border-forest-600/20 shadow-2xs space-y-2.5 relative overflow-hidden">
+<div class="flex items-center justify-between gap-2 border-b border-forest-600/15 pb-3">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-6 h-6 rounded-lg bg-forest-700 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+<h2 class="font-bold text-base text-charcoal">나를 표현하는 가벼운 한 줄 소개</h2>
+</div>
+<span class="text-base select-none shrink-0" aria-hidden="true">🎄</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<label for="short-intro" class="text-xs text-stone-500">부담 없이 한 줄만 남겨주셔도 충분해요.</label>
+<span id="short-intro-len" class="text-xs font-mono text-stone-400 shrink-0">0/40</span>
+</div>
+<input type="text" id="short-intro" maxlength="40" oninput="validateShortIntro()"
+placeholder="예: 주말엔 한강 산책이나 분위기 좋은 카페 가는 걸 좋아해요. 비워두셔도 키워드로 정밀 매칭됩니다."
+class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-burgundy-600 focus:bg-white transition-colors">
+<!-- 연락처/SNS 금지 실시간 경고 -->
+<div id="short-intro-warning" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-bold flex items-center gap-1.5">
+<i class="ph-fill ph-warning-circle text-sm shrink-0"></i>
+<span>한 줄 소개에는 '@' 아이디나 전화번호 등 개인 연락처를 적을 수 없습니다.</span>
+</div>
+</section>
+<!-- 1단계 → 2단계 이동 버튼 -->
+<div class="pt-1">
+<button type="button" onclick="goToStep2()"
+class="w-full py-4 rounded-2xl bg-forest-700 hover:bg-forest-600 active:scale-[0.99] text-white font-extrabold text-base shadow-lg border border-gold-500/30 transition-all flex items-center justify-center gap-2">
+<span>다음 단계로 이동하기</span>
+<i class="ph-bold ph-arrow-right"></i>
+</button>
+</div>
+</div><!-- /#form-step-1 -->
+<!-- =========================================================
+STEP 2: 인스타 조회 등록 및 신청 계좌
+========================================================== -->
+<div id="form-step-2" class="hidden space-y-6 fade-in">
+<!-- 상단 단계 이동 바 -->
+<div class="flex items-center justify-between gap-2">
+<button type="button" onclick="goToStep1()"
+class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-charcoal bg-white px-3 py-2 rounded-xl border border-stone-200 shadow-2xs transition-colors">
+<i class="ph-bold ph-arrow-left"></i>
+<span>이전 단계 수정하기</span>
+</button>
+<span class="text-xs font-extrabold text-burgundy-700 bg-burgundy-50 px-3 py-1.5 rounded-full border border-burgundy-200">
+2 / 3 · 연락처와 입금 정보
+</span>
+</div>
+<!-- 인스타 조회 등록 및 신청 계좌 -->
+<section class="bg-white rounded-2xl p-5 border-2 border-burgundy-700/20 shadow-2xs space-y-5 relative overflow-hidden">
+<div class="flex items-center justify-between border-b border-burgundy-200/70 pb-3">
+<div class="flex items-center gap-2">
+<i class="ph-fill ph-gift text-burgundy-700 text-lg shrink-0"></i>
+<h2 class="font-extrabold text-base text-charcoal">인스타 조회 등록 및 신청 계좌</h2>
+</div>
+<span class="text-base select-none" aria-hidden="true">🔔</span>
+</div>
+<!-- 인스타그램 아이디 입력 -->
+<div>
+<div class="mb-1.5">
+<label for="insta-id" class="text-sm font-bold text-charcoal">본인 인스타그램 아이디 <span class="text-burgundy-600">*</span></label>
+</div>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 font-bold text-sm">@</span>
+<input type="text" id="insta-id" required placeholder="본인의 인스타그램 ID (예: popup_xmas)"
+class="w-full pl-8 pr-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-semibold text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white">
+</div>
+<p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
+• 매칭 오픈일 전용 조회창에 <strong>본인 인스타그램 아이디를 입력하면</strong> 상대방의 매칭 프로필이 열립니다.<br/>
+• 상대방에게는 <strong>양쪽 모두 하트를 눌렀을 때만</strong> 인스타그램 아이디가 공개됩니다.
+</p>
+</div>
+<!-- 신청 입금 계좌 안내 -->
+<div class="pt-3 border-t border-stone-100 space-y-3">
+<div class="flex items-center justify-between">
+<label class="text-sm font-bold text-charcoal">신청 입금 계좌</label>
+<span class="text-xs font-extrabold text-burgundy-700">참가비 1,500원</span>
+</div>
+<div class="p-4 rounded-xl bg-cream border border-gold-200 space-y-2.5 text-xs">
+<div class="flex items-center justify-between">
+<span class="text-stone-500">은행 / 예금주</span>
+<span class="font-bold text-charcoal">카카오뱅크 · 팝업소개팅</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-stone-500">계좌번호</span>
+<div class="flex items-center gap-2">
+<span id="account-number" class="font-mono text-sm font-extrabold text-charcoal">3333-00-0000000</span>
+<button type="button" onclick="copyText(elById('account-number').textContent.trim(), '계좌번호가 복사되었습니다.')"
+class="px-2.5 py-1 rounded-lg bg-charcoal hover:bg-stone-800 text-white font-bold text-[11px] flex items-center gap-1 transition-colors shrink-0">
+<i class="ph-bold ph-copy"></i> 복사
+</button>
+</div>
+</div>
+</div>
+<div>
+<label for="depositor-name" class="block text-xs font-bold text-stone-600 mb-1.5">입금자명 <span class="text-burgundy-600">*</span></label>
+<input type="text" id="depositor-name" required placeholder="실제 입금하신 분의 성함을 입력해 주세요"
+class="w-full px-3.5 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm text-charcoal focus:outline-none focus:border-burgundy-600 focus:bg-white">
+</div>
+<!-- 입금 확인 필수 주의 문구 -->
+<div class="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200 flex items-start gap-2.5 text-xs text-burgundy-800 leading-relaxed">
+<i class="ph-fill ph-warning-circle text-burgundy-600 text-base shrink-0 mt-0.5"></i>
+<div>
+<p class="font-extrabold text-burgundy-900">입금 확인 필수 주의 안내</p>
+<p class="mt-0.5 text-burgundy-800">
+신청 폼만 작성하시고 <strong>참가비 입금 확인이 되지 않을 경우 매칭 대상에서 제외</strong>될 수 있습니다. 반드시 위 계좌로 입금을 완료하신 뒤 아래 신청 완료 버튼을 눌러주세요.
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 최종 결제 요약 및 크리스마스 선물 신청 버튼 -->
+<section class="bg-gradient-to-br from-forest-700 via-charcoal to-burgundy-800 text-white rounded-2xl p-5 shadow-md border-2 border-gold-500/40 space-y-4">
+<div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3.5">
+<div>
+<p class="text-xs text-gold-200 font-semibold">🎄 크리스마스 선물 매칭 참가비</p>
+<p class="text-xl font-extrabold mt-0.5">1,500원</p>
+</div>
+<span class="text-2xl select-none" aria-hidden="true">🎁</span>
+</div>
+<div class="space-y-2.5 text-xs text-stone-300">
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-burgundy-600 shrink-0">
+<span>[필수] 불발 시 자동 2차 리매칭 규칙 및 매칭 목적 개인정보 수집·이용에 동의합니다.</span>
+</label>
+</div>
+<p id="send-error" role="alert" style="color:#ffe6aa;font-size:14px"></p>
+<button type="submit"
+class="w-full py-4 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 active:scale-[0.99] text-white font-extrabold text-base shadow-lg border border-gold-500/40 transition-all flex items-center justify-center gap-2">
+<i class="ph-fill ph-check-circle text-gold-200 text-lg"></i>
+<span>입금 완료 · 신청 내용 확인하기</span>
+</button>
+</section>
+<button type="button" class="back" id="prev-info" onclick="goToStep1()">← 이전 화면</button>
+</div><!-- /#form-step-2 -->
+</form>
+<!-- =========================================================
+STEP 3: 최종 확인 화면 (3 / 3 · 최종 확인)
+========================================================== -->
+<section id="review" hidden aria-labelledby="review-title">
+<p id="review-stage">3 / 3 · 최종 확인</p>
+<h2 id="review-title" tabindex="-1">이대로 신청하시겠어요?</h2>
+<p id="review-caption">인스타그램 아이디와 선택한 조건을 확인해 주세요. 아래 신청 완료 버튼을 눌러야 접수돼요.</p>
+<div id="review-profile">
+<strong id="review-insta"></strong>
+<span id="review-basic"></span>
+</div>
+<div class="review-card">
+<button type="button" class="edit-link" onclick="goToStep1()">수정</button>
+<h3>내 소개</h3>
+<dl id="review-me"></dl>
+</div>
+<div class="review-card">
+<button type="button" class="edit-link" onclick="goToStep1()">수정</button>
+<h3>만나고 싶은 상대</h3>
+<dl id="review-partner"></dl>
+</div>
+<div class="review-card">
+<button type="button" class="edit-link" onclick="showPage(2)">수정</button>
+<h3>연락처와 입금 정보</h3>
+<dl id="review-pay"></dl>
+</div>
+<p id="review-error" role="alert"></p>
+<div id="review-actions">
+<button type="button" class="back" id="prev-review" onclick="showPage(2)">← 이전 화면</button>
+<button type="button" class="review-action" id="finish" onclick="finishApplication()">신청 완료</button>
+</div>
+</section>
+</main>
+<!-- 하단 푸터 -->
+<footer class="px-5 pt-8 mt-6 border-t border-stone-200/70 text-center text-[11px] text-stone-400 space-y-1">
+<p class="font-bold text-stone-500">팝업소개팅 · 🎁 올겨울 당신을 위한 크리스마스 이벤트</p>
+<p>매칭 완료일 저녁 6시 전용 조회창 오픈</p>
+</footer>
+</div>
 <!-- 토스트 알림 -->
 <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2 max-w-[90vw]">
-    <i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0"></i>
-    <span id="toast-text">알림</span>
+<i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0"></i>
+<span id="toast-text">알림</span>
 </div>
-
 <script>
-    // ==========================================
-    // 1. 전역 상태 및 기초 데이터 정의
-    // ==========================================
-    const state = {
-        gender: null,
-        olderOffset: 3,
-        youngerOffset: 3,
-        ageAny: false,
-        preferredRegions: new Set(),
-        allRegionsSelected: false,
-        myKeywords: new Set(),
-        partnerKeywords: new Set(),
-        allPartnerKwSelected: false
-    };
-
-    const REGION_GROUPS = [
-        {
-            group: '서울',
-            items: [
-                '서울 강남·서초·송파',
-                '서울 마포·홍대·신촌',
-                '서울 용산·이태원·성수',
-                '서울 영등포·여의도·구로',
-                '서울 종로·중구·동대문',
-                '서울 노원·강북·성북',
-                '서울 강서·양천·목동',
-                '서울 관악·동작·사당'
-            ]
-        },
-        {
-            group: '인천',
-            items: [
-                '인천 부평·계양',
-                '인천 송도·연수',
-                '인천 구월·남동',
-                '인천 청라·서구'
-            ]
-        },
-        {
-            group: '경기',
-            items: [
-                '경기 수원·광교',
-                '경기 성남·분당·판교',
-                '경기 용인·수지',
-                '경기 고양·일산',
-                '경기 부천',
-                '경기 안양·평촌·과천',
-                '경기 화성·동탄',
-                '경기 하남·미사',
-                '경기 남양주·구리',
-                '경기 의정부',
-                '경기 김포',
-                '경기 파주',
-                '경기 광명·시흥',
-                '경기 안산',
-                '경기 평택',
-                '경기 광주·이천',
-                '경기 군포·의왕'
-            ]
-        }
-    ];
-
-    const KEYWORD_CATEGORIES = [
-        {
-            title: "쉬는 날 즐기는 일",
-            keywords: [
-                "#카페에서 수다 떨기",
-                "#동네 맛집 찾기",
-                "#저녁 산책하기",
-                "#집에서 드라마 보기",
-                "#영화관 가기",
-                "#같이 운동하기",
-                "#노래방 가기",
-                "#게임 한 판 하기",
-                "#사진 찍으러 다니기",
-                "#근교로 드라이브 가기"
-            ]
-        },
-        {
-            title: "평소 대화와 연락 스타일",
-            keywords: [
-                "#먼저 말 거는 편",
-                "#천천히 친해지는 편",
-                "#장난기 많은 편",
-                "#웃음이 많은 편",
-                "#얘기 잘 들어주는 편",
-                "#애정 표현이 많은 편",
-                "#일상 사진 주고받기",
-                "#자기 전 통화하기",
-                "#틈틈이 카톡하기",
-                "#만나서 길게 얘기하기"
-            ]
-        }
-    ];
-
-    const elById = id => document.getElementById(id);
-
-    // ==========================================
-    // 2. 성별 & 출생연도 · 선호 나이 제어
-    // ==========================================
-    function selectGender(gender) {
-        state.gender = gender;
-        const maleBtn = document.getElementById('btn-gender-male');
-        const femaleBtn = document.getElementById('btn-gender-female');
-
-        const activeClass = 'py-3 rounded-xl border-2 border-burgundy-700 bg-burgundy-50 text-sm font-extrabold text-burgundy-800 transition-all flex items-center justify-center gap-1.5 shadow-2xs';
-        const inactiveClass = 'py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-stone-600 hover:border-stone-300 transition-all flex items-center justify-center gap-1.5';
-
-        maleBtn.className = gender === 'male' ? activeClass : inactiveClass;
-        femaleBtn.className = gender === 'female' ? activeClass : inactiveClass;
-    }
-
-    function initBirthYears() {
-        const select = document.getElementById('birth-year');
-        if (!select) return;
-        for (let year = 2007; year >= 1990; year--) {
-            const option = document.createElement('option');
-            option.value = String(year);
-            option.textContent = `${year}년생`;
-            select.appendChild(option);
-        }
-    }
-
-    function adjustAgeOffset(type, delta) {
-        if (state.ageAny || !elById('birth-year').value) return;
-        state[type + 'Offset'] += delta;
-        updatePreferredAgeDisplay();
-    }
-
-    function toggleAgeAny() {
-        state.ageAny = elById('age-any-toggle').checked;
-        updatePreferredAgeDisplay();
-    }
-
-    function updatePreferredAgeDisplay() {
-        const year = Number(elById('birth-year').value);
-        const valid = Number.isInteger(year) && year >= 1990 && year <= 2007;
-        for (const type of ['older', 'younger']) {
-            const key = type + 'Offset';
-            const older = type === 'older';
-            const max = Math.min(10, older ? year - 1990 : 2007 - year);
-            if (valid) {
-                state[key] = Math.min(max, Math.max(0, state[key]));
-            }
-            const n = state[key];
-            elById(type + '-less').disabled = !valid || state.ageAny || n === 0;
-            elById(type + '-more').disabled = !valid || state.ageAny || n >= max;
-            elById(type + '-offset-label').textContent = state.ageAny
-                ? '무관'
-                : !valid
-                    ? '—'
-                    : n === 0
-                        ? '동갑까지'
-                        : (older ? '+' : '−') + n + '살';
-        }
-        const display = elById('calculated-age-range');
-        if (state.ageAny) {
-            display.textContent = '1990~2007년생 전체에서 매칭돼요.';
-        } else if (!valid) {
-            display.textContent = '출생연도를 먼저 선택해 주세요.';
-        } else {
-            display.textContent = '매칭 희망 범위 · ' + (year - state.olderOffset) + '~' + (year + state.youngerOffset) + '년생';
-        }
-    }
-
-    // ==========================================
-    // 3. 수도권 거주 & 선호 지역 렌더링
-    // ==========================================
-    function initRegions() {
-        const myRegionSelect = document.getElementById('my-region');
-        if (!myRegionSelect) return;
-
-        REGION_GROUPS.forEach(groupObj => {
-            const optgroup = document.createElement('optgroup');
-            optgroup.label = groupObj.group;
-            groupObj.items.forEach(region => {
-                const option = document.createElement('option');
-                option.value = region;
-                option.textContent = region;
-                optgroup.appendChild(option);
-            });
-            myRegionSelect.appendChild(optgroup);
-        });
-
-        renderPreferredRegions();
-    }
-
-    function renderPreferredRegions() {
-        const container = document.getElementById('preferred-region-groups');
-        if (!container) return;
-        container.innerHTML = '';
-
-        REGION_GROUPS.forEach(groupObj => {
-            const groupWrap = document.createElement('div');
-            groupWrap.className = 'space-y-1.5';
-
-            const label = document.createElement('p');
-            label.className = 'text-[11px] font-extrabold text-stone-500';
-            label.textContent = groupObj.group;
-            groupWrap.appendChild(label);
-
-            const chipGrid = document.createElement('div');
-            chipGrid.className = 'flex flex-wrap gap-1.5';
-
-            groupObj.items.forEach(region => {
-                const isSelected = state.preferredRegions.has(region);
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = region.replace(/^(서울|인천|경기)\s/, '');
-                btn.className = isSelected
-                    ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-forest-700 text-white border border-forest-700 shadow-2xs transition-colors'
-                    : 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-stone-50 text-stone-600 border border-stone-200 hover:border-stone-300 transition-colors';
-
-                btn.onclick = () => togglePreferredRegion(region);
-                chipGrid.appendChild(btn);
-            });
-
-            groupWrap.appendChild(chipGrid);
-            container.appendChild(groupWrap);
-        });
-
-        const allBtn = document.getElementById('btn-region-all');
-        if (allBtn) {
-            allBtn.className = state.allRegionsSelected
-                ? 'text-xs font-extrabold text-white bg-burgundy-700 px-2.5 py-1 rounded-lg border border-burgundy-700 transition-colors shrink-0'
-                : 'text-xs font-bold text-burgundy-700 bg-burgundy-50 px-2.5 py-1 rounded-lg border border-burgundy-200 hover:bg-burgundy-100 transition-colors shrink-0';
-        }
-    }
-
-    function togglePreferredRegion(region) {
-        if (state.preferredRegions.has(region)) {
-            state.preferredRegions.delete(region);
-        } else {
-            state.preferredRegions.add(region);
-        }
-        const totalCount = REGION_GROUPS.reduce((acc, g) => acc + g.items.length, 0);
-        state.allRegionsSelected = state.preferredRegions.size === totalCount;
-        renderPreferredRegions();
-    }
-
-    function toggleAllRegions() {
-        const allItems = REGION_GROUPS.flatMap(g => g.items);
-        if (state.allRegionsSelected) {
-            state.preferredRegions.clear();
-            state.allRegionsSelected = false;
-        } else {
-            allItems.forEach(item => state.preferredRegions.add(item));
-            state.allRegionsSelected = true;
-        }
-        renderPreferredRegions();
-    }
-
-    // ==========================================
-    // 4. 20개 세부 키워드 렌더링 및 선택 로직
-    // ==========================================
-    function renderAllKeywords() {
-        renderMyKeywords();
-        renderPartnerKeywords();
-    }
-
-    function renderMyKeywords() {
-        const container = document.getElementById('my-keywords-container');
-        const counter = document.getElementById('my-kw-counter');
-        if (!container) return;
-
-        counter.textContent = `${state.myKeywords.size} / 2~6개 선택`;
-        container.innerHTML = '';
-
-        KEYWORD_CATEGORIES.forEach(cat => {
-            const box = document.createElement('div');
-            box.className = 'p-3.5 rounded-xl bg-stone-50/80 border border-stone-200/70 space-y-2.5';
-
-            const title = document.createElement('p');
-            title.className = 'text-xs font-extrabold text-forest-700';
-            title.textContent = cat.title;
-            box.appendChild(title);
-
-            const wrap = document.createElement('div');
-            wrap.className = 'flex flex-wrap gap-1.5';
-
-            cat.keywords.forEach(kw => {
-                const selected = state.myKeywords.has(kw);
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = kw;
-                btn.setAttribute('aria-pressed', String(selected));
-                btn.className = selected
-                    ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-burgundy-700 text-white border border-burgundy-700 shadow-2xs transition-all'
-                    : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-burgundy-300 transition-all';
-
-                btn.onclick = () => {
-                    if (state.myKeywords.has(kw)) {
-                        state.myKeywords.delete(kw);
-                    } else {
-                        if (state.myKeywords.size >= 6) {
-                            showToast('나의 키워드는 최대 6개까지 선택할 수 있어요.');
-                            return;
-                        }
-                        state.myKeywords.add(kw);
-                    }
-                    renderMyKeywords();
-                };
-                wrap.appendChild(btn);
-            });
-
-            box.appendChild(wrap);
-            container.appendChild(box);
-        });
-    }
-
-    function renderPartnerKeywords() {
-        const container = document.getElementById('partner-keywords-container');
-        const counter = document.getElementById('partner-kw-counter');
-        const anyBtn = document.getElementById('btn-partner-kw-any');
-        if (!container) return;
-
-        counter.textContent = state.allPartnerKwSelected
-            ? '전체 상관없음'
-            : `${state.partnerKeywords.size}개 선택`;
-
-        if (anyBtn) {
-            anyBtn.className = state.allPartnerKwSelected
-                ? 'px-3 py-1.5 rounded-lg bg-forest-700 border border-forest-700 text-white text-xs font-extrabold transition-colors'
-                : 'px-3 py-1.5 rounded-lg bg-stone-100 border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-200 transition-colors';
-        }
-
-        container.innerHTML = '';
-
-        KEYWORD_CATEGORIES.forEach(cat => {
-            const box = document.createElement('div');
-            box.className = 'p-3.5 rounded-xl bg-stone-50/80 border border-stone-200/70 space-y-2.5';
-
-            const title = document.createElement('p');
-            title.className = 'text-xs font-extrabold text-stone-700';
-            title.textContent = cat.title;
-            box.appendChild(title);
-
-            const wrap = document.createElement('div');
-            wrap.className = 'flex flex-wrap gap-1.5';
-
-            cat.keywords.forEach(kw => {
-                const selected = state.allPartnerKwSelected || state.partnerKeywords.has(kw);
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.textContent = kw;
-                btn.setAttribute('aria-pressed', String(selected));
-                btn.className = selected
-                    ? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-forest-700 text-white border border-forest-700 shadow-2xs transition-all'
-                    : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-forest-600/40 transition-all';
-
-                btn.onclick = () => {
-                    if (state.allPartnerKwSelected) {
-                        state.allPartnerKwSelected = false;
-                        state.partnerKeywords.clear();
-                    }
-                    if (state.partnerKeywords.has(kw)) {
-                        state.partnerKeywords.delete(kw);
-                    } else {
-                        state.partnerKeywords.add(kw);
-                    }
-                    renderPartnerKeywords();
-                };
-                wrap.appendChild(btn);
-            });
-
-            box.appendChild(wrap);
-            container.appendChild(box);
-        });
-    }
-
-    function copyMyKeywordsToPartner() {
-        if (state.myKeywords.size === 0) {
-            showToast('먼저 A. 나의 키워드를 1개 이상 선택해 주세요.');
-            return;
-        }
-        state.allPartnerKwSelected = false;
-        state.partnerKeywords = new Set(state.myKeywords);
-        renderPartnerKeywords();
-        showToast('내 키워드와 똑같이 선택했어요.');
-    }
-
-    function toggleAnyPartnerKeywords() {
-        state.allPartnerKwSelected = !state.allPartnerKwSelected;
-        if (state.allPartnerKwSelected) {
-            state.partnerKeywords.clear();
-        }
-        renderPartnerKeywords();
-    }
-
-    // ==========================================
-    // 5. 단계 전환, 한 줄 소개 필터링 & 3단계 최종 확인 제어
-    // ==========================================
-    function validateStep1() {
-        updatePreferredAgeDisplay();
-        if (!state.gender) {
-            showToast('성별을 선택해 주세요.');
-            return false;
-        }
-        if (!document.getElementById('birth-year').value) {
-            showToast('출생연도를 선택해 주세요.');
-            return false;
-        }
-        if (!document.getElementById('my-region').value) {
-            showToast('내 거주 지역을 선택해 주세요.');
-            return false;
-        }
-        if (state.preferredRegions.size === 0) {
-            showToast('만나고 싶은 선호 지역을 1곳 이상 선택해 주세요.');
-            return false;
-        }
-        if (state.myKeywords.size < 2) {
-            showToast('나의 키워드를 최소 2개 이상 선택해 주세요.');
-            return false;
-        }
-        if (!state.allPartnerKwSelected && state.partnerKeywords.size === 0) {
-            showToast('원하는 상대 키워드를 1개 이상 선택해 주세요.');
-            return false;
-        }
-        if (!validateShortIntro()) {
-            showToast('한 줄 소개에 연락처나 아이디를 지워주세요.');
-            return false;
-        }
-        return true;
-    }
-
-    let pending = null;
-    let page = 1;
-    let sending = false;
-    let received = false;
-
-    function showPage(n, top = false) {
-        if (sending || received) return;
-        page = n;
-        if (n !== 3) pending = null;
-        elById('welcome').hidden = n !== 1;
-        elById('form-step-1').classList.toggle('hidden', n !== 1);
-        elById('form-step-2').classList.toggle('hidden', n !== 2);
-        elById('popup-application-form').hidden = n === 3;
-        elById('review').hidden = n !== 3;
-        if (n === 1 && !top) {
-            elById('popup-application-form').scrollIntoView({ block: 'start' });
-        } else {
-            window.scrollTo(0, 0);
-        }
-        if (n === 3) {
-            elById('review-title').focus({ preventScroll: true });
-        }
-    }
-
-    function home() {
-        if (sending) return;
-        if (received) {
-            location.reload();
-            return;
-        }
-        showPage(1, true);
-    }
-
-    function goToStep2() {
-        if (validateStep1()) showPage(2);
-    }
-
-    function goToStep1() {
-        showPage(1);
-    }
-
-    function fillReview(id, rows) {
-        const dl = elById(id);
-        dl.replaceChildren();
-        for (const [name, value] of rows) {
-            const key = document.createElement('dt');
-            const val = document.createElement('dd');
-            key.textContent = name;
-            val.textContent = value;
-            dl.append(key, val);
-        }
-    }
-
-    function reviewApplication(d) {
-        pending = d;
-        elById('review-error').textContent = '';
-        elById('review-insta').textContent = '@' + d.insta;
-        elById('review-basic').textContent = [
-            d.gender === 'male' ? '남성' : '여성',
-            d.year + '년생',
-            d.region
-        ].join(' · ');
-
-        fillReview('review-me', [
-            ['키워드', d.myKeywords.join(' ')],
-            ['한 줄 소개', d.intro || '미작성']
-        ]);
-
-        const ages = d.ageAny
-            ? '나이 무관 (1990~2007년생)'
-            : Math.max(1990, d.year - d.olderOffset) + '~' + Math.min(2007, d.year + d.youngerOffset) + '년생 (연상 ' + d.olderOffset + '살 · 연하 ' + d.youngerOffset + '살)';
-
-        fillReview('review-partner', [
-            ['희망 나이', ages],
-            ['희망 지역', d.allRegionsSelected ? '수도권 전체 (서울 · 경기 · 인천)' : d.preferredRegions.join(', ')],
-            ['키워드', d.allPartnerKwSelected ? '무관' : d.partnerKeywords.join(' ')]
-        ]);
-
-        fillReview('review-pay', [
-            ['인스타그램', '@' + d.insta],
-            ['입금자명', d.depositor],
-            ['참가비', (window.activeThemeFee || '1,500원') + ' · ' + (window.activeThemeBank || '카카오뱅크')],
-            ['필수 동의', '개인정보 수집·이용 및 2차 리매칭 동의']
-        ]);
-
-        showPage(3);
-    }
-
-    function validateShortIntro() {
-        const input = document.getElementById('short-intro');
-        const lenEl = document.getElementById('short-intro-len');
-        const warnEl = document.getElementById('short-intro-warning');
-        const val = input.value;
-
-        lenEl.textContent = `${val.length}/40`;
-
-        const forbiddenPattern = /(@|인스타|insta|카톡|kakao|01[016789][-.\s]?\d{3,4}|\d{7,})/i;
-        if (forbiddenPattern.test(val)) {
-            warnEl.classList.remove('hidden');
-            return false;
-        } else {
-            warnEl.classList.add('hidden');
-            return true;
-        }
-    }
-
-    async function handleFormSubmit(event) {
-        event.preventDefault();
-        if (page !== 2 || received || sending) return;
-        if (!validateStep1()) {
-            goToStep1();
-            return;
-        }
-
-        const instaRaw = document.getElementById('insta-id').value.trim().replace(/^@+/, '');
-        if (!instaRaw) {
-            showToast('본인 인스타그램 아이디를 입력해 주세요.');
-            return;
-        }
-
-        const depositor = document.getElementById('depositor-name').value.trim();
-        if (!depositor) {
-            showToast('입금자명을 입력해 주세요.');
-            return;
-        }
-
-        const form = event.currentTarget;
-        const get = id => document.getElementById(id);
-        const error = get('send-error');
-        error.textContent = '';
-
-        const data = {
-            ...state,
-            themeId,
-            preferredRegions: [...state.preferredRegions],
-            myKeywords: [...state.myKeywords],
-            partnerKeywords: [...state.partnerKeywords],
-            year: +get('birth-year').value,
-            region: get('my-region').value,
-            intro: get('short-intro').value.trim(),
-            insta: instaRaw,
-            depositor,
-            consent: form.querySelector('input[required][type=checkbox]').checked
-        };
-
-        if (!data.consent || instaRaw.length > 80 || depositor.length > 60) {
-            error.textContent = '필수 동의, 인스타그램 ID(80자 이내), 입금자명(60자 이내)을 확인해 주세요.';
-            return;
-        }
-
-        reviewApplication(data);
-    }
-
-    async function finishApplication() {
-        if (!pending || page !== 3 || sending || received) return;
-        const button = elById('finish');
-        const errEl = elById('review-error');
-        errEl.textContent = '';
-        sending = true;
-        button.disabled = true;
-        button.textContent = '접수 저장 중…';
-
-        try {
-            if (!window.popupCloud || !window.popupCloud.submitApplication) {
-                throw new Error('데이터 저장 모듈이 준비되지 않았습니다.');
-            }
-            await window.popupCloud.submitApplication(pending);
-            sending = false;
-            received = true;
-            pending = null;
-            button.disabled = false;
-            document.querySelectorAll('.edit-link').forEach(b => b.hidden = true);
-            elById('review-stage').textContent = '✓ 신청 접수 완료';
-            elById('review-title').textContent = '신청이 정상적으로 접수되었어요!';
-            elById('review-caption').textContent = '입금 확인 후 매칭이 진행되며, 매칭 완료일 저녁 6시에 전용 조회창에서 결과를 확인하실 수 있어요.';
-            elById('prev-review').hidden = true;
-            button.textContent = '첫 화면으로';
-            button.onclick = home;
-            window.scrollTo(0, 0);
-            elById('review-title').focus({ preventScroll: true });
-        } catch (err) {
-            sending = false;
-            button.disabled = false;
-            button.textContent = '신청 완료';
-            errEl.textContent = err?.message || '접수 저장 중 일시적인 오류가 발생했어요. 다시 한 번 눌러주세요.';
-        }
-    }
-
-    // ==========================================
-    // 6. 테마 상태 · 마감 카운트다운 · 클립보드 & 토스트
-    // ==========================================
-    const urlParams = new URLSearchParams(window.location.search);
-    const themeId = urlParams.get('theme') ?? 'xmas2026';
-    window.activeThemeAccount = '3333-00-0000000';
-    window.activeThemeBank = '카카오뱅크';
-    window.activeThemeFee = '1,500원';
-
-    function copyAccountNumber() {
-        copyText(window.activeThemeAccount, '계좌번호가 복사되었습니다.');
-    }
-
-    function countdownText(end, now) {
-        if (now >= end) return '접수 마감';
-        const kstDay = t => Math.floor((t + 9 * 3600000) / 86400000);
-        const days = kstDay(end) - kstDay(now);
-        if (days) return 'D-' + days;
-        const seconds = Math.ceil((end - now) / 1000);
-        const clock = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
-        return 'D-DAY · ' + clock.map(n => String(n).padStart(2, '0')).join(':');
-    }
-
-    function startDeadline(theme, app, loading) {
-        if (!theme.endsAt) return;
-        const badge = elById('hero-countdown');
-        const offset = (theme.now || Date.now()) - Date.now();
-        badge.hidden = false;
-        elById('deadline-note').hidden = false;
-        if (theme.deadlineText) {
-            elById('deadline-note').textContent = theme.deadlineText;
-        }
-        const tick = () => {
-            const now = Date.now() + offset;
-            const label = countdownText(theme.endsAt, now);
-            if (badge.textContent !== label) badge.textContent = label;
-            if (now < theme.endsAt || sending) return;
-            clearInterval(timer);
-            document.removeEventListener('visibilitychange', tick);
-            if (received) return;
-            app.style.display = 'none';
-            loading.hidden = false;
-            loading.textContent = theme.name + ' 신청이 마감됐어요. 추가 입금은 하지 마세요.';
-            window.scrollTo(0, 0);
-        };
-        const timer = setInterval(tick, 1000);
-        document.addEventListener('visibilitychange', tick);
-        tick();
-    }
-
-    async function showTheme() {
-        const loading = document.getElementById('theme-loading');
-        let theme = {
-            id: themeId,
-            name: '2026 크리스마스 이벤트',
-            status: 'open',
-            now: Date.parse('2026-12-14T18:00:00+09:00'),
-            endsAt: Date.parse('2026-12-21T18:00:00+09:00'),
-            bankHolder: '카카오뱅크 · 팝업소개팅',
-            accountNumber: '3333-00-0000000'
-        };
-
-        if (window.popupCloud && window.popupCloud.fetchThemeConfig) {
-            const cloudTheme = await window.popupCloud.fetchThemeConfig(themeId);
-            if (cloudTheme) {
-                theme = { ...theme, ...cloudTheme };
-            }
-        }
-
-        if (theme.bankHolder) {
-            elById('bank-holder-display').textContent = theme.bankHolder;
-            window.activeThemeBank = theme.bankHolder.split('·')[0].trim();
-        }
-        if (theme.accountNumber) {
-            elById('account-number').textContent = theme.accountNumber;
-            window.activeThemeAccount = theme.accountNumber;
-        }
-
-        document.title = '팝업소개팅 | ' + theme.name;
-        if (theme.status !== 'open') {
-            loading.textContent = theme.name + ' 신청이 마감되었습니다.';
-            return;
-        }
-        const app = document.querySelector('.app-container');
-        if (themeId !== 'xmas2026') {
-            const walker = document.createTreeWalker(app, NodeFilter.SHOW_TEXT);
-            while (walker.nextNode()) {
-                const n = walker.currentNode;
-                n.data = n.data
-                    .replaceAll('🎄', '✦')
-                    .replaceAll('올겨울, 여러분에게 건네는 연말의 선물', '당신의 취향을 담은 만남')
-                    .replaceAll('한 해 동안 수고한 여러분께', '여러분께')
-                    .replaceAll('올겨울 ', '')
-                    .replaceAll('당신을 위한 크리스마스 이벤트', '당신을 위한 만남')
-                    .replaceAll('크리스마스 선물 매칭', '매칭')
-                    .replaceAll('크리스마스 ', '')
-                    .replaceAll('❄', '✧');
-            }
-            document.querySelector('h1').textContent = theme.name;
-            document.querySelectorAll('.snowflake').forEach(el => el.remove());
-        }
-        document.getElementById('theme-tag').textContent = (themeId === 'xmas2026' ? '🎄 ' : '') + theme.name;
-        loading.hidden = true;
-        app.style.display = '';
-        startDeadline(theme, app, loading);
-    }
-
-    function copyText(text, successMessage) {
-        try {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            tempInput.setAttribute('readonly', '');
-            tempInput.style.position = 'fixed';
-            tempInput.style.left = '-9999px';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(successMessage || '복사되었습니다!');
-        } catch (err) {
-            showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
-        }
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
-        const toast = document.getElementById('toast-msg');
-        const textEl = document.getElementById('toast-text');
-        textEl.textContent = message;
-        toast.classList.remove('hidden');
-
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-            toast.classList.add('hidden');
-        }, 2600);
-    }
-
-    // 페이지 로드 시 기초 UI 초기화 실행 (클라우드 초기화는 하단 모듈 스크립트에서 이어서 실행)
-    window.addEventListener('DOMContentLoaded', () => {
-        initBirthYears();
-        toggleAgeAny();
-        initRegions();
-        renderAllKeywords();
-    });
-</script>
-
-<!-- =========================================================
-     실시간 Firestore 데이터 연동 (미연결 시 로컬 미리보기 스토리지 자동 폴백) & 관리자 대시보드 스크립트
-========================================================== -->
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-        getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
-        collection, onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // =========================================================================
-    // [실서버 배포 설정 안내]
-    // • 현재 EXTERNAL_FIREBASE_CONFIG 가 비어 있으면 레이아웃 미리보기용 로컬 저장소로
-    //   즉시 동작하며, 나중에 Firebase 설정값을 입력하시면 실서버 Firestore로 자동 전환됩니다.
-    // =========================================================================
-    const EXTERNAL_FIREBASE_CONFIG = {
-        apiKey: "",
-        authDomain: "",
-        projectId: "",
-        storageBucket: "",
-        messagingSenderId: "",
-        appId: ""
-    };
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'popup-sogaeting-live';
-    const firebaseConfig = typeof __firebase_config !== 'undefined'
-        ? JSON.parse(__firebase_config)
-        : (EXTERNAL_FIREBASE_CONFIG.apiKey ? EXTERNAL_FIREBASE_CONFIG : null);
-
-    let firebaseApp = null;
-    let auth = null;
-    let db = null;
-
-    if (firebaseConfig) {
-        firebaseApp = initializeApp(firebaseConfig);
-        auth = getAuth(firebaseApp);
-        db = getFirestore(firebaseApp);
-    }
-
-    // 로컬 미리보기용 스토리지 헬퍼 (DB 연결 전 레이아웃/기능 검증용)
-    const LOCAL_KEYS = {
-        APPS: 'popup_preview_applications_v1',
-        THEMES: 'popup_preview_themes_v1',
-        SECRET: 'popup_preview_admin_secret_v1'
-    };
-
-    function readLocalStorage(key, fallback) {
-        try {
-            const raw = localStorage.getItem(key);
-            return raw ? JSON.parse(raw) : fallback;
-        } catch {
-            return fallback;
-        }
-    }
-
-    function writeLocalStorage(key, value) {
-        try {
-            localStorage.setItem(key, JSON.stringify(value));
-        } catch {
-            // 스토리지 제한 환경 무시
-        }
-    }
-
-    // 필수 규칙: 모든 Firestore 쿼리/쓰기 전 익명 또는 커스텀 토큰 인증 선행
-    let authPromise = null;
-    function ensureAuth() {
-        if (!auth) return Promise.resolve(null);
-        if (auth.currentUser) return Promise.resolve(auth.currentUser);
-        if (!authPromise) {
-            authPromise = (async () => {
-                try {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        const res = await signInWithCustomToken(auth, __initial_auth_token);
-                        return res.user;
-                    } else {
-                        const res = await signInAnonymously(auth);
-                        return res.user;
-                    }
-                } catch (err) {
-                    console.error('인증 오류:', err);
-                    authPromise = null;
-                    return null;
-                }
-            })();
-        }
-        return authPromise;
-    }
-
-    const getApplicationsCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'applications');
-    const getThemesCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'themes');
-    const getAdminSettingsDoc = () => doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin');
-
-    function formatKST(ts) {
-        const d = new Date(ts);
-        const pad = n => String(n).padStart(2, '0');
-        const kst = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
-        return `${kst.getFullYear()}-${pad(kst.getMonth() + 1)}-${pad(kst.getDate())} ${pad(kst.getHours())}:${pad(kst.getMinutes())}:${pad(kst.getSeconds())}`;
-    }
-
-    function formatTimeLabel(ts) {
-        const d = new Date(ts);
-        return d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-    }
-
-    // =========================================================
-    // 1. 신청서 <-> 데이터 저장 인터페이스 (Firestore 또는 로컬 미리보기)
-    // =========================================================
-    window.popupCloud = {
-        async fetchThemeConfig(id) {
-            if (!db) {
-                const localThemes = readLocalStorage(LOCAL_KEYS.THEMES, {});
-                return localThemes[id] || null;
-            }
-            const user = await ensureAuth();
-            if (!user) return null;
-            try {
-                const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'themes', id));
-                return snap.exists() ? { id: snap.id, ...snap.data() } : null;
-            } catch (err) {
-                console.error('테마 조회 오류:', err);
-                return null;
-            }
-        },
-        async submitApplication(formData) {
-            const now = Date.now();
-            const payload = {
-                themeId: formData.themeId || 'xmas2026',
-                insta: formData.insta,
-                gender: formData.gender,
-                year: formData.year,
-                olderOffset: formData.olderOffset,
-                youngerOffset: formData.youngerOffset,
-                ageAny: Boolean(formData.ageAny),
-                region: formData.region,
-                preferredRegions: Array.isArray(formData.preferredRegions) ? formData.preferredRegions : [],
-                allRegionsSelected: Boolean(formData.allRegionsSelected),
-                myKeywords: Array.isArray(formData.myKeywords) ? formData.myKeywords : [],
-                partnerKeywords: Array.isArray(formData.partnerKeywords) ? formData.partnerKeywords : [],
-                allPartnerKwSelected: Boolean(formData.allPartnerKwSelected),
-                intro: formData.intro || '',
-                depositor: formData.depositor,
-                consent: Boolean(formData.consent),
-                depositStatus: 'unpaid',
-                createdAt: now,
-                createdAtKST: formatKST(now)
-            };
-
-            if (!db) {
-                const localList = readLocalStorage(LOCAL_KEYS.APPS, []);
-                const localDoc = { id: 'local_' + now + '_' + Math.random().toString(36).slice(2, 6), ...payload };
-                localList.unshift(localDoc);
-                writeLocalStorage(LOCAL_KEYS.APPS, localList);
-                adminState.applications = localList;
-                return;
-            }
-
-            const user = await ensureAuth();
-            if (!user) {
-                throw new Error('보안 인증에 실패했습니다. 새로고침 후 다시 시도해 주세요.');
-            }
-            payload.submittedByUid = user.uid;
-            await addDoc(getApplicationsCol(), payload);
-        }
-    };
-
-    // =========================================================
-    // 2. YongDoLAB URL 해금 감지 및 하단 관리자 하이퍼링크 제어
-    // =========================================================
-    function isYongDoLABUnlocked() {
-        const href = window.location.href;
-        const params = new URLSearchParams(window.location.search);
-        const hasQueryFlag = params.has('YongDoLAB') || Array.from(params.values()).includes('YongDoLAB');
-        const hasHashFlag = window.location.hash === '#YongDoLAB' || window.location.hash.includes('YongDoLAB');
-        const hasPathFlag = /\/YongDoLAB\/?$/i.test(window.location.pathname);
-        return hasQueryFlag || hasHashFlag || hasPathFlag || /[?&#/]YongDoLAB(?:[&#/?=]|$)/i.test(href);
-    }
-
-    function syncYongDoLABFooter() {
-        const slot = document.getElementById('admin-footer-slot');
-        if (!slot) return;
-        if (isYongDoLABUnlocked()) {
-            slot.hidden = false;
-            slot.innerHTML = '<span>·</span> <a href="#YongDoLAB" onclick="event.preventDefault(); openAdminView();" class="underline underline-offset-2 text-forest-700 hover:text-burgundy-700 font-extrabold transition-colors cursor-pointer">관리자</a>';
-        } else {
-            slot.hidden = true;
-            slot.innerHTML = '';
-        }
-    }
-
-    // =========================================================
-    // 3. 관리자 뷰 상태 및 실시간/로컬 동기화 로직
-    // =========================================================
-    const DEFAULT_SECURITY_KEY = 'popup2026';
-    const DEFAULT_THEMES = {
-        xmas2026: {
-            id: 'xmas2026',
-            name: '2026 크리스마스 이벤트',
-            status: 'open',
-            bankHolder: '카카오뱅크 · 팝업소개팅',
-            accountNumber: '3333-00-0000000',
-            endsAt: Date.parse('2026-12-21T18:00:00+09:00')
-        }
-    };
-
-    const SAMPLE_APPLICANTS = [
-        {
-            id: 'sample_1',
-            isSample: true,
-            themeId: 'xmas2026',
-            insta: 'dlskdfj',
-            gender: 'male',
-            year: 1996,
-            olderOffset: 3,
-            youngerOffset: 3,
-            ageAny: true,
-            region: '서울 마포·홍대·신촌',
-            preferredRegions: ['서울 노원·강북·성북'],
-            allRegionsSelected: false,
-            myKeywords: ['#얘기 잘 들어주는 편', '#집에서 드라마 보기'],
-            partnerKeywords: ['#얘기 잘 들어주는 편', '#집에서 드라마 보기'],
-            allPartnerKwSelected: false,
-            intro: 'ㄱㄱ',
-            depositor: '줴줴이야',
-            consent: true,
-            depositStatus: 'unpaid',
-            createdAt: Date.parse('2026-12-14T20:29:08+09:00'),
-            createdAtKST: '2026-12-14 20:29:08'
-        },
-        {
-            id: 'sample_2',
-            isSample: true,
-            themeId: 'xmas2026',
-            insta: 'winter_mocha',
-            gender: 'female',
-            year: 1998,
-            olderOffset: 4,
-            youngerOffset: 2,
-            ageAny: false,
-            region: '서울 강남·서초·송파',
-            preferredRegions: ['서울 강남·서초·송파', '서울 용산·이태원·성수'],
-            allRegionsSelected: false,
-            myKeywords: ['#카페에서 수다 떨기', '#저녁 산책하기', '#웃음이 많은 편'],
-            partnerKeywords: ['#얘기 잘 들어주는 편', '#웃음이 많은 편'],
-            allPartnerKwSelected: false,
-            intro: '연말에 따뜻한 커피 한잔하며 대화 나누고 싶어요',
-            depositor: '김서연',
-            consent: true,
-            depositStatus: 'paid',
-            createdAt: Date.parse('2026-12-14T20:15:40+09:00'),
-            createdAtKST: '2026-12-14 20:15:40'
-        }
-    ];
-
-    const adminState = {
-        unlocked: false,
-        selectedThemeId: themeId || 'xmas2026',
-        themesMap: { ...DEFAULT_THEMES },
-        applications: [],
-        showSample: false,
-        depositFilter: 'all',
-        insightsOpen: false,
-        unsubApps: null,
-        unsubThemes: null
-    };
-
-    function initAdminFilterDropdowns() {
-        const regionSelect = document.getElementById('admin-filter-region');
-        const kwSelect = document.getElementById('admin-filter-keyword');
-        if (regionSelect && regionSelect.options.length <= 1) {
-            REGION_GROUPS.forEach(g => {
-                g.items.forEach(r => {
-                    const opt = document.createElement('option');
-                    opt.value = r;
-                    opt.textContent = r;
-                    regionSelect.appendChild(opt);
-                });
-            });
-        }
-        if (kwSelect && kwSelect.options.length <= 1) {
-            KEYWORD_CATEGORIES.forEach(cat => {
-                cat.keywords.forEach(kw => {
-                    const opt = document.createElement('option');
-                    opt.value = kw;
-                    opt.textContent = kw;
-                    kwSelect.appendChild(opt);
-                });
-            });
-        }
-    }
-
-    function openAdminView() {
-        if (!isYongDoLABUnlocked()) return;
-        document.getElementById('theme-loading').hidden = true;
-        document.querySelector('.app-container').style.display = 'none';
-        if (adminState.unlocked) {
-            document.getElementById('admin-login-view').hidden = true;
-            document.getElementById('admin-dashboard-view').hidden = false;
-            renderAdminDashboard();
-        } else {
-            document.getElementById('admin-dashboard-view').hidden = true;
-            document.getElementById('admin-login-view').hidden = false;
-            document.getElementById('admin-secret-input').focus();
-        }
-        window.scrollTo(0, 0);
-    }
-
-    function exitAdminToForm() {
-        document.getElementById('admin-login-view').hidden = true;
-        document.getElementById('admin-dashboard-view').hidden = true;
-        document.getElementById('theme-loading').hidden = false;
-        showTheme();
-        window.scrollTo(0, 0);
-    }
-
-    async function handleAdminLogin(event) {
-        event.preventDefault();
-        const input = document.getElementById('admin-secret-input');
-        const errEl = document.getElementById('admin-login-error');
-        const btn = document.getElementById('btn-admin-login');
-        const entered = input.value.trim();
-
-        errEl.classList.add('hidden');
-        btn.disabled = true;
-        btn.textContent = '보안 키 확인 중…';
-
-        try {
-            let validKey = DEFAULT_SECURITY_KEY;
-
-            if (!db) {
-                const savedLocalSecret = localStorage.getItem(LOCAL_KEYS.SECRET);
-                if (savedLocalSecret) validKey = savedLocalSecret;
-            } else {
-                const user = await ensureAuth();
-                if (!user) {
-                    throw new Error('인증 연결에 실패했습니다. 네트워크 상태를 확인해 주세요.');
-                }
-                const settingsSnap = await getDoc(getAdminSettingsDoc());
-                if (settingsSnap.exists() && settingsSnap.data().securityKey) {
-                    validKey = String(settingsSnap.data().securityKey);
-                } else if (entered === DEFAULT_SECURITY_KEY) {
-                    await setDoc(getAdminSettingsDoc(), {
-                        securityKey: DEFAULT_SECURITY_KEY,
-                        createdAt: Date.now()
-                    });
-                }
-            }
-
-            if (entered !== validKey) {
-                errEl.textContent = '보안 키가 일치하지 않습니다. 다시 확인해 주세요.';
-                errEl.classList.remove('hidden');
-                btn.disabled = false;
-                btn.textContent = '명단 열기';
-                return;
-            }
-
-            adminState.unlocked = true;
-            input.value = '';
-            document.getElementById('admin-login-view').hidden = true;
-            document.getElementById('admin-dashboard-view').hidden = false;
-            initAdminFilterDropdowns();
-            startAdminRealtimeSync();
-        } catch (err) {
-            errEl.textContent = err?.message || '로그인 처리 중 오류가 발생했습니다.';
-            errEl.classList.remove('hidden');
-        } finally {
-            btn.disabled = false;
-            btn.textContent = '명단 열기';
-        }
-    }
-
-    function logoutAdmin() {
-        adminState.unlocked = false;
-        if (adminState.unsubApps) {
-            adminState.unsubApps();
-            adminState.unsubApps = null;
-        }
-        if (adminState.unsubThemes) {
-            adminState.unsubThemes();
-            adminState.unsubThemes = null;
-        }
-        document.getElementById('admin-dashboard-view').hidden = true;
-        document.getElementById('admin-login-view').hidden = false;
-        showToast('관리자 로그아웃되었습니다.');
-    }
-
-    async function startAdminRealtimeSync() {
-        if (!db) {
-            const savedThemes = readLocalStorage(LOCAL_KEYS.THEMES, {});
-            adminState.themesMap = { ...DEFAULT_THEMES, ...savedThemes };
-            if (!adminState.themesMap[adminState.selectedThemeId]) {
-                adminState.selectedThemeId = Object.keys(adminState.themesMap)[0];
-            }
-            adminState.applications = readLocalStorage(LOCAL_KEYS.APPS, []);
-            renderAdminThemeSelect();
-            updateSyncTimestamp();
-            renderAdminDashboard();
-            return;
-        }
-
-        const user = await ensureAuth();
-        if (!user) return;
-
-        if (adminState.unsubThemes) adminState.unsubThemes();
-        adminState.unsubThemes = onSnapshot(
-            getThemesCol(),
-            (snapshot) => {
-                const merged = { ...DEFAULT_THEMES };
-                snapshot.forEach(docSnap => {
-                    merged[docSnap.id] = { id: docSnap.id, ...docSnap.data() };
-                });
-                adminState.themesMap = merged;
-                if (!adminState.themesMap[adminState.selectedThemeId]) {
-                    adminState.selectedThemeId = Object.keys(merged)[0];
-                }
-                renderAdminThemeSelect();
-                renderAdminDashboard();
-            },
-            (error) => {
-                console.error('테마 실시간 동기화 오류:', error);
-            }
-        );
-
-        if (adminState.unsubApps) adminState.unsubApps();
-        adminState.unsubApps = onSnapshot(
-            getApplicationsCol(),
-            (snapshot) => {
-                const list = [];
-                snapshot.forEach(docSnap => {
-                    list.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                adminState.applications = list;
-                updateSyncTimestamp();
-                renderAdminDashboard();
-            },
-            (error) => {
-                console.error('신청 명단 실시간 동기화 오류:', error);
-                document.getElementById('admin-sync-status').textContent = '연동 오류 · 권한 또는 네트워크를 확인해 주세요';
-                document.getElementById('admin-sync-dot').className = 'w-2 h-2 rounded-full bg-red-500 inline-block';
-            }
-        );
-    }
-
-    function updateSyncTimestamp() {
-        const el = document.getElementById('admin-sync-status');
-        const dot = document.getElementById('admin-sync-dot');
-        if (!db) {
-            if (el) el.textContent = `로컬 미리보기 모드 · ${formatTimeLabel(Date.now())} 갱신 (DB 연결 전)`;
-            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500 inline-block';
-            return;
-        }
-        if (el) el.textContent = `연동 중 · ${formatTimeLabel(Date.now())} 갱신`;
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
-    }
-
-    function refreshAdminSync() {
-        if (!db) {
-            adminState.applications = readLocalStorage(LOCAL_KEYS.APPS, []);
-        }
-        updateSyncTimestamp();
-        renderAdminDashboard();
-        showToast('최신 명단으로 갱신되었습니다.');
-    }
-
-    function renderAdminThemeSelect() {
-        const select = document.getElementById('admin-theme-select');
-        const badge = document.getElementById('admin-theme-status-badge');
-        if (!select) return;
-
-        select.innerHTML = '';
-        Object.values(adminState.themesMap).forEach(t => {
-            const opt = document.createElement('option');
-            opt.value = t.id;
-            opt.textContent = t.name;
-            select.appendChild(opt);
-        });
-        select.value = adminState.selectedThemeId;
-
-        const currentTheme = adminState.themesMap[adminState.selectedThemeId] || DEFAULT_THEMES.xmas2026;
-        if (badge) {
-            badge.textContent = currentTheme.status === 'open' ? '접수 중' : '접수 마감';
-            badge.className = currentTheme.status === 'open'
-                ? 'text-xs font-extrabold text-gold-200'
-                : 'text-xs font-extrabold text-rose-300';
-        }
-    }
-
-    function onAdminThemeChange() {
-        const select = document.getElementById('admin-theme-select');
-        adminState.selectedThemeId = select.value;
-        renderAdminThemeSelect();
-        renderAdminDashboard();
-    }
-
-    function copyApplicantThemeLink() {
-        const url = new URL(window.location.href);
-        url.searchParams.delete('admin');
-        url.searchParams.delete('YongDoLAB');
-        url.pathname = url.pathname.replace(/\/YongDoLAB\/?$/i, '/');
-        url.hash = '';
-        if (adminState.selectedThemeId === 'xmas2026') {
-            url.searchParams.delete('theme');
-        } else {
-            url.searchParams.set('theme', adminState.selectedThemeId);
-        }
-        copyText(url.toString(), '해당 테마의 일반 신청서 링크가 복사되었습니다.');
-    }
-
-    function toggleAdminSampleData() {
-        adminState.showSample = !adminState.showSample;
-        const btn = document.getElementById('btn-toggle-sample');
-        if (btn) {
-            btn.className = adminState.showSample
-                ? 'px-3.5 py-2.5 rounded-xl bg-burgundy-50 border border-burgundy-300 text-xs font-extrabold text-burgundy-800 shadow-2xs transition-colors'
-                : 'px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-bold text-stone-700 shadow-2xs transition-colors';
-            btn.textContent = adminState.showSample ? '예시 숨기기' : '예시 보기';
-        }
-        renderAdminDashboard();
-    }
-
-    function setAdminDepositFilter(status) {
-        adminState.depositFilter = status;
-        const styles = {
-            active: 'px-3.5 py-2 rounded-xl text-xs font-extrabold border border-[#245842] bg-forest-50 text-[#245842] transition-colors',
-            inactive: 'px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 transition-colors'
-        };
-        document.getElementById('tab-deposit-all').className = status === 'all' ? styles.active : styles.inactive;
-        document.getElementById('tab-deposit-unpaid').className = status === 'unpaid' ? styles.active : styles.inactive;
-        document.getElementById('tab-deposit-paid').className = status === 'paid' ? styles.active : styles.inactive;
-        renderAdminDashboard();
-    }
-
-    function resetAdminFilters() {
-        document.getElementById('admin-search-input').value = '';
-        document.getElementById('admin-filter-region').value = '';
-        document.getElementById('admin-filter-keyword').value = '';
-        document.getElementById('admin-sort-select').value = 'newest';
-        setAdminDepositFilter('all');
-    }
-
-    function toggleInsightsAccordion() {
-        adminState.insightsOpen = !adminState.insightsOpen;
-        document.getElementById('insights-summary-body').hidden = !adminState.insightsOpen;
-        renderAdminDashboard();
-    }
-
-    function getThemeApplicants() {
-        const realForTheme = adminState.applications.filter(item => (item.themeId || 'xmas2026') === adminState.selectedThemeId);
-        if (!adminState.showSample) return realForTheme;
-        const samples = SAMPLE_APPLICANTS.map(s => ({ ...s, themeId: adminState.selectedThemeId }));
-        return [...realForTheme, ...samples];
-    }
-
-    function getFilteredApplicants() {
-        const base = getThemeApplicants();
-        const search = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
-        const regionFilter = document.getElementById('admin-filter-region')?.value || '';
-        const kwFilter = document.getElementById('admin-filter-keyword')?.value || '';
-        const sortBy = document.getElementById('admin-sort-select')?.value || 'newest';
-
-        const filtered = base.filter(item => {
-            const dep = item.depositStatus === 'paid' ? 'paid' : 'unpaid';
-            if (adminState.depositFilter !== 'all' && dep !== adminState.depositFilter) return false;
-            if (regionFilter && item.region !== regionFilter) return false;
-            if (kwFilter && !(item.myKeywords || []).includes(kwFilter)) return false;
-
-            if (search) {
-                const haystack = [
-                    item.insta,
-                    '@' + item.insta,
-                    item.depositor,
-                    item.region,
-                    ...(item.preferredRegions || []),
-                    ...(item.myKeywords || []),
-                    ...(item.partnerKeywords || []),
-                    item.intro
-                ].join(' ').toLowerCase();
-                if (!haystack.includes(search)) return false;
-            }
-            return true;
-        });
-
-        filtered.sort((a, b) => {
-            if (sortBy === 'oldest') return (a.createdAt || 0) - (b.createdAt || 0);
-            if (sortBy === 'year') return (a.year || 0) - (b.year || 0);
-            if (sortBy === 'depositor') return (a.depositor || '').localeCompare(b.depositor || '', 'ko');
-            return (b.createdAt || 0) - (a.createdAt || 0);
-        });
-
-        return filtered;
-    }
-
-    function renderAdminDashboard() {
-        if (!adminState.unlocked) return;
-
-        const themeAll = getThemeApplicants();
-        const total = themeAll.length;
-        const males = themeAll.filter(x => x.gender === 'male').length;
-        const females = themeAll.filter(x => x.gender === 'female').length;
-        const unpaidCount = themeAll.filter(x => x.depositStatus !== 'paid').length;
-        const paidCount = themeAll.filter(x => x.depositStatus === 'paid').length;
-
-        document.getElementById('stat-total-count').textContent = String(total);
-        document.getElementById('stat-male-count').textContent = String(males);
-        document.getElementById('stat-female-count').textContent = String(females);
-        document.getElementById('stat-male-pct').textContent = total ? ((males / total) * 100).toFixed(1) + '%' : '0.0%';
-        document.getElementById('stat-female-pct').textContent = total ? ((females / total) * 100).toFixed(1) + '%' : '0.0%';
-
-        document.getElementById('tab-deposit-all').textContent = `전체 ${total}명`;
-        document.getElementById('tab-deposit-unpaid').textContent = `미입금 ${unpaidCount}명`;
-        document.getElementById('tab-deposit-paid').textContent = `입금 완료 ${paidCount}명`;
-
-        const rows = getFilteredApplicants();
-
-        // 주요 특성 요약 업데이트
-        const arrow = adminState.insightsOpen ? '▼' : '▶';
-        document.getElementById('insights-summary-title').textContent = `${arrow} 조회한 ${rows.length}명의 주요 특성`;
-
-        if (rows.length === 0) {
-            document.getElementById('insight-top-regions').textContent = '데이터 없음';
-            document.getElementById('insight-top-keywords').textContent = '데이터 없음';
-            document.getElementById('insight-age-dist').textContent = '데이터 없음';
-        } else {
-            const regionCounts = {};
-            const kwCounts = {};
-            let minY = 9999, maxY = 0;
-            rows.forEach(r => {
-                if (r.region) regionCounts[r.region] = (regionCounts[r.region] || 0) + 1;
-                (r.myKeywords || []).forEach(k => { kwCounts[k] = (kwCounts[k] || 0) + 1; });
-                if (r.year) {
-                    minY = Math.min(minY, r.year);
-                    maxY = Math.max(maxY, r.year);
-                }
-            });
-            const topRegions = Object.entries(regionCounts).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k} (${v}명)`).join(', ');
-            const topKws = Object.entries(kwCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k).join(' ');
-            document.getElementById('insight-top-regions').textContent = topRegions || '-';
-            document.getElementById('insight-top-keywords').textContent = topKws || '-';
-            document.getElementById('insight-age-dist').textContent = minY <= maxY ? `${minY}년생 ~ ${maxY}년생` : '-';
-        }
-
-        // 테이블 본문 렌더링
-        const tbody = document.getElementById('admin-applicants-tbody');
-        tbody.innerHTML = '';
-
-        if (rows.length === 0) {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td colspan="8" class="py-14 text-center text-stone-400 font-semibold">조건에 해당하는 신청 내역이 없습니다. (우측 상단 <strong>예시 보기</strong> 또는 신청서에서 직접 접수해 테스트해 보세요)</td>`;
-            tbody.appendChild(tr);
-            return;
-        }
-
-        rows.forEach(item => {
-            const tr = document.createElement('tr');
-            tr.className = 'hover:bg-stone-50/80 transition-colors align-top';
-
-            const isPaid = item.depositStatus === 'paid';
-            const genderLabel = item.gender === 'male' ? '남성' : '여성';
-            const genderColor = item.gender === 'male' ? 'text-blue-600' : 'text-burgundy-700';
-
-            const ageText = item.ageAny
-                ? '나이 무관'
-                : `${Math.max(1990, (item.year || 1995) - (item.olderOffset ?? 3))}~${Math.min(2007, (item.year || 1995) + (item.youngerOffset ?? 3))}년생`;
-
-            const prefRegionsText = item.allRegionsSelected
-                ? '수도권 전체'
-                : ((item.preferredRegions || []).join(', ') || '-');
-
-            const myKwHtml = (item.myKeywords || []).map(kw =>
-                `<span class="inline-block px-2 py-0.5 rounded-md bg-forest-50 border border-forest-600/20 text-forest-700 text-[11px] font-bold mr-1 mb-1">${escapeHtml(kw)}</span>`
-            ).join('');
-
-            const partnerKwHtml = item.allPartnerKwSelected
-                ? `<span class="inline-block px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 text-[11px] font-bold">키워드 무관</span>`
-                : (item.partnerKeywords || []).map(kw =>
-                    `<span class="inline-block px-2 py-0.5 rounded-md bg-gold-100 border border-gold-200 text-amber-900 text-[11px] font-bold mr-1 mb-1">${escapeHtml(kw)}</span>`
-                ).join('');
-
-            const sampleTag = item.isSample
-                ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-stone-200 text-stone-600 text-[10px] font-bold">예시</span>`
-                : '';
-
-            tr.innerHTML = `
-                <td class="py-4 px-4 space-y-1.5">
-                    <div class="font-extrabold text-charcoal text-[13px] flex items-center flex-wrap">
-                        <span>@${escapeHtml(item.insta || '')}</span>${sampleTag}
-                    </div>
-                    <div class="text-[11px] font-bold ${genderColor}">${genderLabel}</div>
-                    <div class="pt-0.5 flex items-center gap-1.5">
-                        <button type="button" onclick="toggleApplicantDeposit('${item.id}', ${Boolean(item.isSample)})"
-                            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-colors ${
-                                isPaid
-                                    ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                                    : 'bg-[#FCECE3] text-[#B84A14] hover:bg-[#F9DEC9]'
-                            }">
-                            ${isPaid ? '입금 완료' : '미입금'}
-                        </button>
-                        ${!item.isSample ? `
-                        <button type="button" onclick="deleteApplicantRecord('${item.id}')" title="삭제"
-                            class="p-1 rounded-lg text-stone-300 hover:text-red-600 hover:bg-red-50 transition-colors">
-                            <i class="ph-bold ph-trash text-xs"></i>
-                        </button>` : ''}
-                    </div>
-                </td>
-                <td class="py-4 px-4 space-y-1">
-                    <div class="font-extrabold text-charcoal">${item.year ? item.year + '년생' : '-'}</div>
-                    <div class="text-[11px] text-stone-500">${escapeHtml(item.region || '-')}</div>
-                </td>
-                <td class="py-4 px-4 max-w-[200px]">
-                    ${myKwHtml || '-'}
-                </td>
-                <td class="py-4 px-4 font-bold text-charcoal whitespace-nowrap">
-                    ${escapeHtml(ageText)}
-                </td>
-                <td class="py-4 px-4 max-w-[160px] text-stone-700 font-medium leading-relaxed">
-                    ${escapeHtml(prefRegionsText)}
-                </td>
-                <td class="py-4 px-4 max-w-[200px]">
-                    <div>${partnerKwHtml || '-'}</div>
-                    <p class="text-[10px] text-stone-400 mt-1">유사 키워드 매칭</p>
-                </td>
-                <td class="py-4 px-4 space-y-1 whitespace-nowrap">
-                    <div class="font-extrabold text-charcoal">${escapeHtml(item.depositor || '-')}</div>
-                    <div class="text-[11px] text-stone-400 font-mono">${escapeHtml(item.createdAtKST || formatKST(item.createdAt || Date.now()))}</div>
-                </td>
-                <td class="py-4 px-4 max-w-[180px] space-y-1">
-                    <div class="text-charcoal font-medium leading-relaxed">${escapeHtml(item.intro || '미작성')}</div>
-                    <div class="text-[11px] text-stone-400">${item.consent ? '필수 동의 완료' : '미동의'}</div>
-                </td>
-            `;
-            tbody.appendChild(tr);
-        });
-    }
-
-    function escapeHtml(str) {
-        return String(str)
-            .replaceAll('&', '&amp;')
-            .replaceAll('<', '&lt;')
-            .replaceAll('>', '&gt;')
-            .replaceAll('"', '&quot;')
-            .replaceAll("'", '&#39;');
-    }
-
-    async function toggleApplicantDeposit(docId, isSample) {
-        if (isSample) {
-            const target = SAMPLE_APPLICANTS.find(s => s.id === docId);
-            if (target) {
-                target.depositStatus = target.depositStatus === 'paid' ? 'unpaid' : 'paid';
-                renderAdminDashboard();
-                showToast('예시 데이터의 입금 상태가 변경되었습니다.');
-            }
-            return;
-        }
-
-        const target = adminState.applications.find(a => a.id === docId);
-        if (!target) return;
-        const nextStatus = target.depositStatus === 'paid' ? 'unpaid' : 'paid';
-
-        if (!db) {
-            target.depositStatus = nextStatus;
-            target.updatedAt = Date.now();
-            writeLocalStorage(LOCAL_KEYS.APPS, adminState.applications);
-            renderAdminDashboard();
-            showToast(nextStatus === 'paid' ? '입금 완료로 변경되었습니다.' : '미입금 상태로 변경되었습니다.');
-            return;
-        }
-
-        const user = await ensureAuth();
-        if (!user) return;
-        try {
-            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applications', docId), {
-                depositStatus: nextStatus,
-                updatedAt: Date.now()
-            });
-            showToast(nextStatus === 'paid' ? '입금 완료로 변경되었습니다.' : '미입금 상태로 변경되었습니다.');
-        } catch (err) {
-            showToast('상태 변경 중 오류가 발생했습니다.');
-        }
-    }
-
-    let pendingDeleteId = null;
-    async function deleteApplicantRecord(docId) {
-        if (pendingDeleteId !== docId) {
-            pendingDeleteId = docId;
-            showToast('정말 삭제하려면 휴지통 아이콘을 한 번 더 눌러주세요.');
-            setTimeout(() => { if (pendingDeleteId === docId) pendingDeleteId = null; }, 3500);
-            return;
-        }
-        pendingDeleteId = null;
-
-        if (!db) {
-            adminState.applications = adminState.applications.filter(a => a.id !== docId);
-            writeLocalStorage(LOCAL_KEYS.APPS, adminState.applications);
-            renderAdminDashboard();
-            showToast('신청 내역이 삭제되었습니다.');
-            return;
-        }
-
-        const user = await ensureAuth();
-        if (!user) return;
-        try {
-            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applications', docId));
-            showToast('신청 내역이 삭제되었습니다.');
-        } catch (err) {
-            showToast('삭제 중 오류가 발생했습니다.');
-        }
-    }
-
-    // 엑셀(CSV) 다운로드
-    function exportApplicantsCSV() {
-        const rows = getFilteredApplicants();
-        if (rows.length === 0) {
-            showToast('다운로드할 신청 내역이 없습니다.');
-            return;
-        }
-        const headers = ['신청시각', '인스타ID', '입금상태', '성별', '출생연도', '거주지역', '본인키워드', '희망나이', '희망지역', '상대키워드', '입금자명', '한줄소개', '동의여부'];
-        const csvLines = [headers.join(',')];
-
-        rows.forEach(item => {
-            const ageText = item.ageAny
-                ? '나이 무관'
-                : `${Math.max(1990, (item.year || 1995) - (item.olderOffset ?? 3))}~${Math.min(2007, (item.year || 1995) + (item.youngerOffset ?? 3))}년생`;
-            const cols = [
-                item.createdAtKST || formatKST(item.createdAt || Date.now()),
-                '@' + (item.insta || ''),
-                item.depositStatus === 'paid' ? '입금 완료' : '미입금',
-                item.gender === 'male' ? '남성' : '여성',
-                item.year ? item.year + '년생' : '',
-                item.region || '',
-                (item.myKeywords || []).join(' '),
-                ageText,
-                item.allRegionsSelected ? '수도권 전체' : (item.preferredRegions || []).join(' / '),
-                item.allPartnerKwSelected ? '무관' : (item.partnerKeywords || []).join(' '),
-                item.depositor || '',
-                item.intro || '',
-                item.consent ? '동의' : '미동의'
-            ].map(v => `"${String(v).replaceAll('"', '""')}"`);
-            csvLines.push(cols.join(','));
-        });
-
-        const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `팝업소개팅_${adminState.selectedThemeId}_신청자명단.csv`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showToast(`총 ${rows.length}명의 명단을 엑셀(CSV)로 저장했습니다.`);
-    }
-
-    // 테마 기록·관리 모달 제어
-    function openThemeManagerModal() {
-        const cur = adminState.themesMap[adminState.selectedThemeId] || DEFAULT_THEMES.xmas2026;
-        document.getElementById('edit-theme-name').value = cur.name || '';
-        document.getElementById('edit-theme-status').value = cur.status || 'open';
-        document.getElementById('edit-theme-bank').value = cur.bankHolder || '카카오뱅크 · 팝업소개팅';
-        document.getElementById('edit-theme-account').value = cur.accountNumber || '3333-00-0000000';
-        document.getElementById('admin-theme-modal').hidden = false;
-    }
-
-    function closeThemeManagerModal() {
-        document.getElementById('admin-theme-modal').hidden = true;
-    }
-
-    async function saveCurrentThemeSettings() {
-        const id = adminState.selectedThemeId;
-        const existing = adminState.themesMap[id] || {};
-        const updated = {
-            ...existing,
-            id,
-            name: document.getElementById('edit-theme-name').value.trim() || existing.name || id,
-            status: document.getElementById('edit-theme-status').value,
-            bankHolder: document.getElementById('edit-theme-bank').value.trim() || '카카오뱅크 · 팝업소개팅',
-            accountNumber: document.getElementById('edit-theme-account').value.trim() || '3333-00-0000000',
-            updatedAt: Date.now()
-        };
-
-        if (!db) {
-            adminState.themesMap[id] = updated;
-            writeLocalStorage(LOCAL_KEYS.THEMES, adminState.themesMap);
-            renderAdminThemeSelect();
-            closeThemeManagerModal();
-            showToast('테마 설정이 저장되었습니다.');
-            return;
-        }
-
-        const user = await ensureAuth();
-        if (!user) return;
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'themes', id), updated);
-        closeThemeManagerModal();
-        showToast('테마 설정이 저장되었습니다.');
-    }
-
-    async function createNewTheme() {
-        const rawId = document.getElementById('new-theme-id').value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
-        const name = document.getElementById('new-theme-name').value.trim();
-        if (!rawId || !name) {
-            showToast('테마 영문 코드와 표시 이름을 모두 입력해 주세요.');
-            return;
-        }
-
-        const newTheme = {
-            id: rawId,
-            name,
-            status: 'open',
-            bankHolder: '카카오뱅크 · 팝업소개팅',
-            accountNumber: '3333-00-0000000',
-            createdAt: Date.now()
-        };
-
-        if (!db) {
-            adminState.themesMap[rawId] = newTheme;
-            adminState.selectedThemeId = rawId;
-            writeLocalStorage(LOCAL_KEYS.THEMES, adminState.themesMap);
-            renderAdminThemeSelect();
-            renderAdminDashboard();
-            document.getElementById('new-theme-id').value = '';
-            document.getElementById('new-theme-name').value = '';
-            closeThemeManagerModal();
-            showToast(`새 테마 '${name}'가 생성되었습니다.`);
-            return;
-        }
-
-        const user = await ensureAuth();
-        if (!user) return;
-        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'themes', rawId), newTheme);
-        adminState.selectedThemeId = rawId;
-        document.getElementById('new-theme-id').value = '';
-        document.getElementById('new-theme-name').value = '';
-        closeThemeManagerModal();
-        showToast(`새 테마 '${name}'가 생성되었습니다.`);
-    }
-
-    async function updateAdminSecurityKey() {
-        const nextKey = document.getElementById('new-admin-secret').value.trim();
-        if (nextKey.length < 4) {
-            showToast('보안 키는 최소 4자 이상으로 입력해 주세요.');
-            return;
-        }
-
-        if (!db) {
-            localStorage.setItem(LOCAL_KEYS.SECRET, nextKey);
-            document.getElementById('new-admin-secret').value = '';
-            showToast('관리자 보안 키가 변경되었습니다.');
-            return;
-        }
-
-        const user = await ensureAuth();
-        if (!user) return;
-        await setDoc(getAdminSettingsDoc(), {
-            securityKey: nextKey,
-            updatedAt: Date.now()
-        });
-        document.getElementById('new-admin-secret').value = '';
-        showToast('관리자 보안 키가 변경되었습니다.');
-    }
-
-    // 일괄 입금 확인 모달 제어
-    function openBatchVerifyModal() {
-        document.getElementById('batch-verify-textarea').value = '';
-        document.getElementById('admin-batch-modal').hidden = false;
-    }
-
-    function closeBatchVerifyModal() {
-        document.getElementById('admin-batch-modal').hidden = true;
-    }
-
-    async function applyBatchVerify() {
-        const raw = document.getElementById('batch-verify-textarea').value;
-        const tokens = raw
-            .split(/[\n,\s]+/)
-            .map(s => s.trim().replace(/^@+/, '').toLowerCase())
-            .filter(Boolean);
-
-        if (tokens.length === 0) {
-            showToast('확인할 인스타 ID 또는 입금자명을 입력해 주세요.');
-            return;
-        }
-
-        const targets = getThemeApplicants().filter(item => {
-            if (item.isSample || item.depositStatus === 'paid') return false;
-            const insta = (item.insta || '').toLowerCase();
-            const dep = (item.depositor || '').toLowerCase();
-            return tokens.includes(insta) || tokens.includes(dep);
-        });
-
-        if (targets.length === 0) {
-            showToast('일치하는 미입금 신청자를 찾지 못했습니다.');
-            return;
-        }
-
-        if (!db) {
-            targets.forEach(t => {
-                t.depositStatus = 'paid';
-                t.updatedAt = Date.now();
-            });
-            writeLocalStorage(LOCAL_KEYS.APPS, adminState.applications);
-            renderAdminDashboard();
-            closeBatchVerifyModal();
-            showToast(`총 ${targets.length}명을 입금 완료 처리했습니다.`);
-            return;
-        }
-
-        const user = await ensureAuth();
-        if (!user) return;
-        await Promise.all(targets.map(t =>
-            updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applications', t.id), {
-                depositStatus: 'paid',
-                updatedAt: Date.now()
-            })
-        ));
-
-        closeBatchVerifyModal();
-        showToast(`총 ${targets.length}명을 입금 완료 처리했습니다.`);
-    }
-
-    // 전역 핸들러 연결
-    Object.assign(window, {
-        openAdminView,
-        exitAdminToForm,
-        handleAdminLogin,
-        logoutAdmin,
-        onAdminThemeChange,
-        copyApplicantThemeLink,
-        toggleAdminSampleData,
-        refreshAdminSync,
-        exportApplicantsCSV,
-        toggleInsightsAccordion,
-        setAdminDepositFilter,
-        resetAdminFilters,
-        renderAdminDashboard,
-        toggleApplicantDeposit,
-        deleteApplicantRecord,
-        openThemeManagerModal,
-        closeThemeManagerModal,
-        saveCurrentThemeSettings,
-        createNewTheme,
-        updateAdminSecurityKey,
-        openBatchVerifyModal,
-        closeBatchVerifyModal,
-        applyBatchVerify
-    });
-
-    // 초기 진입 분기 (URL에 YongDoLAB이 포함된 경우에만 하단 관리자 하이퍼링크 활성화)
-    window.addEventListener('hashchange', syncYongDoLABFooter);
-    (async () => {
-        syncYongDoLABFooter();
-        await ensureAuth();
-        await showTheme();
-    })();
+// ==========================================
+// 1. 전역 상태 및 기초 데이터 정의
+// ==========================================
+const state = {
+gender: null,
+olderOffset: 3,
+youngerOffset: 3,
+ageAny: false,
+preferredRegions: new Set(),
+allRegionsSelected: false,
+myKeywords: new Set(),
+partnerKeywords: new Set(),
+allPartnerKwSelected: false
+};
+const REGION_GROUPS = [
+{
+group: '서울',
+items: [
+'서울 강남·서초·송파',
+'서울 마포·홍대·신촌',
+'서울 용산·이태원·성수',
+'서울 영등포·여의도·구로',
+'서울 종로·중구·동대문',
+'서울 노원·강북·성북',
+'서울 강서·양천·목동',
+'서울 관악·동작·사당'
+]
+},
+{
+group: '인천',
+items: [
+'인천 부평·계양',
+'인천 송도·연수',
+'인천 구월·남동',
+'인천 청라·서구'
+]
+},
+{
+group: '경기',
+items: [
+'경기 수원·광교',
+'경기 성남·분당·판교',
+'경기 용인·수지',
+'경기 고양·일산',
+'경기 부천',
+'경기 안양·평촌·과천',
+'경기 화성·동탄',
+'경기 하남·미사',
+'경기 남양주·구리',
+'경기 의정부',
+'경기 김포',
+'경기 파주',
+'경기 광명·시흥',
+'경기 안산',
+'경기 평택',
+'경기 광주·이천',
+'경기 군포·의왕'
+]
+}
+];
+const KEYWORD_CATEGORIES = [
+{
+title: "쉬는 날 즐기는 일",
+keywords: [
+"#카페에서 수다 떨기",
+"#동네 맛집 찾기",
+"#저녁 산책하기",
+"#집에서 드라마 보기",
+"#영화관 가기",
+"#같이 운동하기",
+"#노래방 가기",
+"#게임 한 판 하기",
+"#사진 찍으러 다니기",
+"#근교로 드라이브 가기"
+]
+},
+{
+title: "평소 대화와 연락 스타일",
+keywords: [
+"#먼저 말 거는 편",
+"#천천히 친해지는 편",
+"#장난기 많은 편",
+"#웃음이 많은 편",
+"#얘기 잘 들어주는 편",
+"#애정 표현이 많은 편",
+"#일상 사진 주고받기",
+"#자기 전 통화하기",
+"#틈틈이 카톡하기",
+"#만나서 길게 얘기하기"
+]
+}
+];
+const elById = id => document.getElementById(id);
+// ==========================================
+// 2. 성별 & 출생연도 · 선호 나이 제어
+// ==========================================
+function selectGender(gender) {
+state.gender = gender;
+const maleBtn = document.getElementById('btn-gender-male');
+const femaleBtn = document.getElementById('btn-gender-female');
+const activeClass = 'py-3 rounded-xl border-2 border-burgundy-700 bg-burgundy-50 text-sm font-extrabold text-burgundy-800 transition-all flex items-center justify-center gap-1.5 shadow-2xs';
+const inactiveClass = 'py-3 rounded-xl border-2 border-stone-200 text-sm font-bold text-stone-600 hover:border-stone-300 transition-all flex items-center justify-center gap-1.5';
+maleBtn.className = gender === 'male' ? activeClass : inactiveClass;
+femaleBtn.className = gender === 'female' ? activeClass : inactiveClass;
+}
+function initBirthYears() {
+const select = document.getElementById('birth-year');
+if (!select) return;
+for (let year = 2007; year >= 1990; year--) {
+const option = document.createElement('option');
+option.value = String(year);
+option.textContent = `${year}년생`;
+select.appendChild(option);
+}
+}
+function adjustAgeOffset(type, delta) {
+if (state.ageAny || !elById('birth-year').value) return;
+state[type + 'Offset'] += delta;
+updatePreferredAgeDisplay();
+}
+function toggleAgeAny() {
+state.ageAny = elById('age-any-toggle').checked;
+updatePreferredAgeDisplay();
+}
+function updatePreferredAgeDisplay() {
+const year = Number(elById('birth-year').value);
+const valid = Number.isInteger(year) && year >= 1990 && year <= 2007;
+for (const type of ['older', 'younger']) {
+const key = type + 'Offset';
+const older = type === 'older';
+const max = Math.min(10, older ? year - 1990 : 2007 - year);
+if (valid) {
+state[key] = Math.min(max, Math.max(0, state[key]));
+}
+const n = state[key];
+elById(type + '-less').disabled = !valid || state.ageAny || n === 0;
+elById(type + '-more').disabled = !valid || state.ageAny || n >= max;
+elById(type + '-offset-label').textContent = state.ageAny
+? '무관'
+: !valid
+? '—'
+: n === 0
+? '동갑까지'
+: (older ? '+' : '−') + n + '살';
+}
+const display = elById('calculated-age-range');
+if (state.ageAny) {
+display.textContent = '1990~2007년생 전체에서 매칭돼요.';
+} else if (!valid) {
+display.textContent = '출생연도를 먼저 선택해 주세요.';
+} else {
+display.textContent = '매칭 희망 범위 · ' + (year - state.olderOffset) + '~' + (year + state.youngerOffset) + '년생';
+}
+}
+// ==========================================
+// 3. 수도권 거주 & 선호 지역 렌더링
+// ==========================================
+function initRegions() {
+const myRegionSelect = document.getElementById('my-region');
+if (!myRegionSelect) return;
+REGION_GROUPS.forEach(groupObj => {
+const optgroup = document.createElement('optgroup');
+optgroup.label = groupObj.group;
+groupObj.items.forEach(region => {
+const option = document.createElement('option');
+option.value = region;
+option.textContent = region;
+optgroup.appendChild(option);
+});
+myRegionSelect.appendChild(optgroup);
+});
+renderPreferredRegions();
+}
+function renderPreferredRegions() {
+const container = document.getElementById('preferred-region-groups');
+if (!container) return;
+container.innerHTML = '';
+REGION_GROUPS.forEach(groupObj => {
+const groupWrap = document.createElement('div');
+groupWrap.className = 'space-y-1.5';
+const label = document.createElement('p');
+label.className = 'text-[11px] font-extrabold text-stone-500';
+label.textContent = groupObj.group;
+groupWrap.appendChild(label);
+const chipGrid = document.createElement('div');
+chipGrid.className = 'flex flex-wrap gap-1.5';
+groupObj.items.forEach(region => {
+const isSelected = state.preferredRegions.has(region);
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = region.replace(/^(서울|인천|경기)\s/, '');
+btn.className = isSelected
+? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-forest-700 text-white border border-forest-700 shadow-2xs transition-colors'
+: 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-stone-50 text-stone-600 border border-stone-200 hover:border-stone-300 transition-colors';
+btn.onclick = () => togglePreferredRegion(region);
+chipGrid.appendChild(btn);
+});
+groupWrap.appendChild(chipGrid);
+container.appendChild(groupWrap);
+});
+const allBtn = document.getElementById('btn-region-all');
+if (allBtn) {
+allBtn.className = state.allRegionsSelected
+? 'text-xs font-extrabold text-white bg-burgundy-700 px-2.5 py-1 rounded-lg border border-burgundy-700 transition-colors shrink-0'
+: 'text-xs font-bold text-burgundy-700 bg-burgundy-50 px-2.5 py-1 rounded-lg border border-burgundy-200 hover:bg-burgundy-100 transition-colors shrink-0';
+}
+}
+function togglePreferredRegion(region) {
+if (state.preferredRegions.has(region)) {
+state.preferredRegions.delete(region);
+} else {
+state.preferredRegions.add(region);
+}
+const totalCount = REGION_GROUPS.reduce((acc, g) => acc + g.items.length, 0);
+state.allRegionsSelected = state.preferredRegions.size === totalCount;
+renderPreferredRegions();
+}
+function toggleAllRegions() {
+const allItems = REGION_GROUPS.flatMap(g => g.items);
+if (state.allRegionsSelected) {
+state.preferredRegions.clear();
+state.allRegionsSelected = false;
+} else {
+allItems.forEach(item => state.preferredRegions.add(item));
+state.allRegionsSelected = true;
+}
+renderPreferredRegions();
+}
+// ==========================================
+// 4. 20개 세부 키워드 렌더링 및 선택 로직
+// ==========================================
+function renderAllKeywords() {
+renderMyKeywords();
+renderPartnerKeywords();
+}
+function renderMyKeywords() {
+const container = document.getElementById('my-keywords-container');
+const counter = document.getElementById('my-kw-counter');
+if (!container) return;
+counter.textContent = `${state.myKeywords.size} / 2~6개 선택`;
+container.innerHTML = '';
+KEYWORD_CATEGORIES.forEach(cat => {
+const box = document.createElement('div');
+box.className = 'p-3.5 rounded-xl bg-stone-50/80 border border-stone-200/70 space-y-2.5';
+const title = document.createElement('p');
+title.className = 'text-xs font-extrabold text-forest-700';
+title.textContent = cat.title;
+box.appendChild(title);
+const wrap = document.createElement('div');
+wrap.className = 'flex flex-wrap gap-1.5';
+cat.keywords.forEach(kw => {
+const selected = state.myKeywords.has(kw);
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = kw;
+btn.setAttribute('aria-pressed', String(selected));
+btn.className = selected
+? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-burgundy-700 text-white border border-burgundy-700 shadow-2xs transition-all'
+: 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-burgundy-300 transition-all';
+btn.onclick = () => {
+if (state.myKeywords.has(kw)) {
+state.myKeywords.delete(kw);
+} else {
+if (state.myKeywords.size >= 6) {
+showToast('나의 키워드는 최대 6개까지 선택할 수 있어요.');
+return;
+}
+state.myKeywords.add(kw);
+}
+renderMyKeywords();
+};
+wrap.appendChild(btn);
+});
+box.appendChild(wrap);
+container.appendChild(box);
+});
+}
+function renderPartnerKeywords() {
+const container = document.getElementById('partner-keywords-container');
+const counter = document.getElementById('partner-kw-counter');
+const anyBtn = document.getElementById('btn-partner-kw-any');
+if (!container) return;
+counter.textContent = state.allPartnerKwSelected
+? '전체 상관없음'
+: `${state.partnerKeywords.size}개 선택`;
+if (anyBtn) {
+anyBtn.className = state.allPartnerKwSelected
+? 'px-3 py-1.5 rounded-lg bg-forest-700 border border-forest-700 text-white text-xs font-extrabold transition-colors'
+: 'px-3 py-1.5 rounded-lg bg-stone-100 border border-stone-200 text-stone-600 text-xs font-bold hover:bg-stone-200 transition-colors';
+}
+container.innerHTML = '';
+KEYWORD_CATEGORIES.forEach(cat => {
+const box = document.createElement('div');
+box.className = 'p-3.5 rounded-xl bg-stone-50/80 border border-stone-200/70 space-y-2.5';
+const title = document.createElement('p');
+title.className = 'text-xs font-extrabold text-stone-700';
+title.textContent = cat.title;
+box.appendChild(title);
+const wrap = document.createElement('div');
+wrap.className = 'flex flex-wrap gap-1.5';
+cat.keywords.forEach(kw => {
+const selected = state.allPartnerKwSelected || state.partnerKeywords.has(kw);
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = kw;
+btn.setAttribute('aria-pressed', String(selected));
+btn.className = selected
+? 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-forest-700 text-white border border-forest-700 shadow-2xs transition-all'
+: 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-forest-600/40 transition-all';
+btn.onclick = () => {
+if (state.allPartnerKwSelected) {
+state.allPartnerKwSelected = false;
+state.partnerKeywords.clear();
+}
+if (state.partnerKeywords.has(kw)) {
+state.partnerKeywords.delete(kw);
+} else {
+state.partnerKeywords.add(kw);
+}
+renderPartnerKeywords();
+};
+wrap.appendChild(btn);
+});
+box.appendChild(wrap);
+container.appendChild(box);
+});
+}
+function copyMyKeywordsToPartner() {
+if (state.myKeywords.size === 0) {
+showToast('먼저 A. 나의 키워드를 1개 이상 선택해 주세요.');
+return;
+}
+state.allPartnerKwSelected = false;
+state.partnerKeywords = new Set(state.myKeywords);
+renderPartnerKeywords();
+showToast('내 키워드와 똑같이 선택했어요.');
+}
+function toggleAnyPartnerKeywords() {
+state.allPartnerKwSelected = !state.allPartnerKwSelected;
+if (state.allPartnerKwSelected) {
+state.partnerKeywords.clear();
+}
+renderPartnerKeywords();
+}
+// ==========================================
+// 5. 단계 전환, 한 줄 소개 필터링 & 3단계 최종 확인 제어
+// ==========================================
+function validateStep1() {
+updatePreferredAgeDisplay();
+if (!state.gender) {
+showToast('성별을 선택해 주세요.');
+return false;
+}
+if (!document.getElementById('birth-year').value) {
+showToast('출생연도를 선택해 주세요.');
+return false;
+}
+if (!document.getElementById('my-region').value) {
+showToast('내 거주 지역을 선택해 주세요.');
+return false;
+}
+if (state.preferredRegions.size === 0) {
+showToast('만나고 싶은 선호 지역을 1곳 이상 선택해 주세요.');
+return false;
+}
+if (state.myKeywords.size < 2) {
+showToast('나의 키워드를 최소 2개 이상 선택해 주세요.');
+return false;
+}
+if (!state.allPartnerKwSelected && state.partnerKeywords.size === 0) {
+showToast('원하는 상대 키워드를 1개 이상 선택해 주세요.');
+return false;
+}
+if (!validateShortIntro()) {
+showToast('한 줄 소개에 연락처나 아이디를 지워주세요.');
+return false;
+}
+return true;
+}
+let pending = null;
+let page = 1;
+let sending = false;
+let received = false;
+function showPage(n, top = false) {
+if (sending || received) return;
+page = n;
+if (n !== 3) pending = null;
+elById('welcome').hidden = n !== 1;
+elById('form-step-1').classList.toggle('hidden', n !== 1);
+elById('form-step-2').classList.toggle('hidden', n !== 2);
+elById('popup-application-form').hidden = n === 3;
+elById('review').hidden = n !== 3;
+if (n === 1 && !top) {
+elById('popup-application-form').scrollIntoView({ block: 'start' });
+} else {
+window.scrollTo(0, 0);
+}
+if (n === 3) {
+elById('review-title').focus({ preventScroll: true });
+}
+}
+function home() {
+if (sending) return;
+if (received) {
+location.reload();
+return;
+}
+showPage(1, true);
+}
+function goToStep2() {
+if (validateStep1()) showPage(2);
+}
+function goToStep1() {
+showPage(1);
+}
+function fillReview(id, rows) {
+const dl = elById(id);
+dl.replaceChildren();
+for (const [name, value] of rows) {
+const key = document.createElement('dt');
+const val = document.createElement('dd');
+key.textContent = name;
+val.textContent = value;
+dl.append(key, val);
+}
+}
+function reviewApplication(d) {
+pending = d;
+elById('finish').textContent = '신청 완료';
+elById('review-error').textContent = '';
+elById('review-insta').textContent = '@' + d.insta;
+elById('review-basic').textContent = [
+d.gender === 'male' ? '남성' : '여성',
+d.year + '년생',
+d.region
+].join(' · ');
+fillReview('review-me', [
+['키워드', d.myKeywords.join(' ')],
+['한 줄 소개', d.intro || '미작성']
+]);
+const ages = d.ageAny
+? '나이 무관 (1990~2007년생)'
+: Math.max(1990, d.year - d.olderOffset) + '~' + Math.min(2007, d.year + d.youngerOffset) + '년생 (연상 ' + d.olderOffset + '살 · 연하 ' + d.youngerOffset + '살)';
+fillReview('review-partner', [
+['희망 나이', ages],
+['희망 지역', d.allRegionsSelected ? '수도권 전체 (서울 · 경기 · 인천)' : d.preferredRegions.join(', ')],
+['키워드', d.allPartnerKwSelected ? '무관' : d.partnerKeywords.join(' ')]
+]);
+fillReview('review-pay', [
+['인스타그램', '@' + d.insta],
+['입금자명', d.depositor],
+['참가비', '1,500원 · 카카오뱅크'],
+['필수 동의', '개인정보 수집·이용 및 2차 리매칭 동의']
+]);
+showPage(3);
+}
+function validateShortIntro() {
+const input = document.getElementById('short-intro');
+const lenEl = document.getElementById('short-intro-len');
+const warnEl = document.getElementById('short-intro-warning');
+const val = input.value;
+lenEl.textContent = `${val.length}/40`;
+const forbiddenPattern = /(@|인스타|insta|카톡|kakao|01[016789][-.\s]?\d{3,4}|\d{7,})/i;
+if (forbiddenPattern.test(val)) {
+warnEl.classList.remove('hidden');
+return false;
+} else {
+warnEl.classList.add('hidden');
+return true;
+}
+}
+async function handleFormSubmit(event) {
+event.preventDefault();
+if (page !== 2 || received || sending) return;
+if (!validateStep1()) {
+goToStep1();
+return;
+}
+const instaRaw = document.getElementById('insta-id').value.trim().replace(/^@+/, '');
+if (!instaRaw) {
+showToast('본인 인스타그램 아이디를 입력해 주세요.');
+return;
+}
+const depositor = document.getElementById('depositor-name').value.trim();
+if (!depositor) {
+showToast('입금자명을 입력해 주세요.');
+return;
+}
+const form = event.currentTarget;
+const get = id => document.getElementById(id);
+const error = get('send-error');
+error.textContent = '';
+const data = {
+...state,
+themeId,
+preferredRegions: [...state.preferredRegions],
+myKeywords: [...state.myKeywords],
+partnerKeywords: [...state.partnerKeywords],
+year: +get('birth-year').value,
+region: get('my-region').value,
+intro: get('short-intro').value.trim(),
+insta: instaRaw,
+depositor,
+consent: form.querySelector('input[required][type=checkbox]').checked
+};
+if (!data.consent || instaRaw.length > 80 || depositor.length > 60) {
+error.textContent = '필수 동의, 인스타그램 ID(80자 이내), 입금자명(60자 이내)을 확인해 주세요.';
+return;
+}
+reviewApplication(data);
+}
+const bridgeURL = 'https://popspot.quiet-angel-5929.chatgpt.site';
+const adminURL = 'https://popup-xmas-desk.quiet-angel-5929.chatgpt.site/api/receive';
+async function postApplication(url, body) {
+const controller = new AbortController();
+const timer = setTimeout(() => controller.abort(), 23000);
+try {
+const response = await fetch(url, {
+method: 'POST',
+credentials: 'omit',
+redirect: 'error',
+headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+body,
+signal: controller.signal
+});
+const result = await response.json();
+if (!response.ok) {
+if (response.status === 410) throw Error('closed');
+if (response.status === 400) throw Error('invalid');
+throw Error('failed');
+}
+return {status: response.status, result};
+} finally {
+clearTimeout(timer);
+}
+}
+async function finishApplication() {
+if (!pending || page !== 3 || sending || received) return;
+const button = elById('finish');
+const error = elById('review-error');
+const controls = document.querySelectorAll('#review button, #brand-home');
+sending = true;
+controls.forEach(b => b.disabled = true);
+error.textContent = '';
+button.textContent = '저장 중…';
+try {
+let reply = await postApplication(bridgeURL + '/api/submit', JSON.stringify(pending));
+if (reply.status === 202 && typeof reply.result.packet === 'string') {
+// 관리자 서버의 저장 확인이 누락되면 같은 접수 번호로 한 번 더 확인한다.
+const packet = reply.result.packet;
+const expected = JSON.parse(JSON.parse(packet).body).id;
+reply = await postApplication(adminURL, packet);
+if (reply.result.id !== expected) throw Error('failed');
+}
+if (reply.status !== 200 || reply.result.saved !== true ||
+!/^frm-[0-9a-f]{64}$/.test(reply.result.id)) throw Error('failed');
+received = true;
+pending = null;
+} catch (e) {
+error.textContent = e.message === 'closed' ? '접수가 마감됐어요. 추가 입금은 하지 마세요.' :
+e.message === 'invalid' ? '입력한 내용과 선택 항목을 다시 확인해 주세요.' :
+'저장 여부를 확인하지 못했어요. 다시 입금하지 말고, 입력 내용을 그대로 두고 다시 시도해 주세요.';
+button.textContent = '다시 시도';
+return;
+} finally {
+sending = false;
+controls.forEach(b => b.disabled = false);
+}
+document.querySelectorAll('.edit-link').forEach(b => b.hidden = true);
+elById('review-stage').textContent = '✓ 신청 접수 완료';
+elById('review-title').textContent = '신청이 정상적으로 접수되었어요!';
+elById('review-caption').textContent = '입금 확인 후 매칭이 진행되며, 매칭 완료일 저녁 6시에 전용 조회창에서 결과를 확인하실 수 있어요.';
+elById('prev-review').hidden = true;
+button.textContent = '첫 화면으로';
+button.onclick = home;
+window.scrollTo(0, 0);
+elById('review-title').focus({ preventScroll: true });
+}
+// ==========================================
+// 6. 테마 상태 · 마감 카운트다운 · 클립보드 & 토스트
+// ==========================================
+const themeId = new URLSearchParams(window.location.search).get('theme') ?? 'xmas2026';
+function countdownText(end, now) {
+if (now >= end) return '접수 마감';
+const kstDay = t => Math.floor((t + 9 * 3600000) / 86400000);
+const days = kstDay(end) - kstDay(now);
+if (days) return 'D-' + days;
+const seconds = Math.ceil((end - now) / 1000);
+const clock = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+return 'D-DAY · ' + clock.map(n => String(n).padStart(2, '0')).join(':');
+}
+function startDeadline(theme,app,loading){
+if(!theme.endsAt)return
+const badge=elById('hero-countdown')
+const offset=theme.now-Date.now()
+badge.hidden=false
+elById('deadline-note').hidden=false
+const tick=()=>{
+const now=Date.now()+offset
+const label=countdownText(theme.endsAt,now)
+if(badge.textContent!==label)badge.textContent=label
+if(now<theme.endsAt||sending)return
+clearInterval(timer)
+document.removeEventListener('visibilitychange',tick)
+if(received)return
+app.style.display='none'
+loading.hidden=false
+loading.textContent=theme.name+' 신청은 12월 21일 오후 6시에 마감됐어요. 추가 입금은 하지 마세요.'
+window.scrollTo(0,0)
+}
+const timer=setInterval(tick,1000)
+document.addEventListener('visibilitychange',tick)
+tick()
+}
+async function showTheme(){
+const loading=document.getElementById('theme-loading')
+const query='?theme='+encodeURIComponent(themeId)
+let theme
+for(const path of [adminURL,bridgeURL+'/api/theme']){
+try{
+const res=await fetch(path+query,{cache:'no-store',credentials:'omit',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(9000):undefined})
+const t=await res.json()
+if(res.status===404){loading.textContent='유효하지 않거나 아직 열리지 않은 신청 링크입니다.';return}
+if(res.ok&&t.id===themeId){theme=t;break}
+}catch{}
+}
+if(!theme){loading.textContent='접수 상태를 확인하지 못했어요. 새로고침해 주세요.';return}
+document.title='팝업소개팅 | '+theme.name
+if(theme.status!=='open'){loading.textContent=theme.name+' 신청이 마감되었습니다.';return}
+const app=document.querySelector('.app-container')
+if(themeId!=='xmas2026'){
+const walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT)
+while(walker.nextNode()){
+const n=walker.currentNode
+n.data=n.data.replaceAll('🎄','✦').replaceAll('올겨울, 여러분에게 건네는 연말의 선물','당신의 취향을 담은 만남').replaceAll('한 해 동안 수고한 여러분께','여러분께').replaceAll('올겨울 ','').replaceAll('당신을 위한 크리스마스 이벤트','당신을 위한 만남').replaceAll('크리스마스 선물 매칭','매칭').replaceAll('크리스마스 ','').replaceAll('❄','✧')
+}
+document.querySelector('h1').textContent=theme.name
+document.querySelectorAll('.snowflake').forEach(el=>el.remove())
+}
+document.getElementById('theme-tag').textContent=(themeId==='xmas2026'?'🎄 ':'')+theme.name
+loading.hidden=true
+app.style.display=''
+startDeadline(theme,app,loading)
+}
+function copyText(text, successMessage) {
+try {
+const tempInput = document.createElement('textarea');
+tempInput.value = text;
+tempInput.setAttribute('readonly', '');
+tempInput.style.position = 'fixed';
+tempInput.style.left = '-9999px';
+document.body.appendChild(tempInput);
+tempInput.select();
+const copied = document.execCommand('copy');
+document.body.removeChild(tempInput);
+if (!copied) throw Error('copy');
+showToast(successMessage || '복사되었습니다!');
+} catch (err) {
+showToast('복사에 실패했습니다. 계좌번호를 직접 선택해 복사해 주세요.');
+}
+}
+let toastTimeout = null;
+function showToast(message) {
+const toast = document.getElementById('toast-msg');
+const textEl = document.getElementById('toast-text');
+textEl.textContent = message;
+toast.classList.remove('hidden');
+if (toastTimeout) clearTimeout(toastTimeout);
+toastTimeout = setTimeout(() => {
+toast.classList.add('hidden');
+}, 2600);
+}
+// 페이지 로드 시 전체 초기화 실행
+window.addEventListener('DOMContentLoaded', () => {
+initBirthYears();
+toggleAgeAny();
+initRegions();
+renderAllKeywords();
+showTheme();
+});
 </script>
 </body>
 </html>
